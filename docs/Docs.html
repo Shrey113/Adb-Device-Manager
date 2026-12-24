@@ -9,7 +9,7 @@
 
     <!-- Primary SEO Description -->
     <meta name="description"
-        content="ADB Device Manager Documentation — Complete guide to ADB Mode, App Mode, screen mirroring, notifications sync, desktop multi-window, file manager, and cross-device connectivity.">
+        content="Documentation of ADB Device Manager for Windows, Linux and macOS: screen and audio, phone apps in windows, notifications, calls, messages, files, shortcuts and Android on the PC.">
 
     <!-- Keywords -->
     <meta name="keywords"
@@ -19,34 +19,34 @@
     <meta name="robots" content="index, follow">
 
     <!-- Canonical -->
-    <link rel="canonical" href="https://shrey113.github.io/Adb-Device-Manager-2/docs/Docs.html">
+    <link rel="canonical" href="https://shrey113.github.io/Adb-Device-Manager/docs/Docs.html">
 
     <!-- ========================= TITLE ========================== -->
-    <title>ADB Device Manager — Official Documentation & User Guide</title>
+    <title>ADB Device Manager: documentation</title>
 
     <!-- ========================= OPEN GRAPH (SOCIAL SHARE) ========================== -->
-    <meta property="og:title" content="ADB Device Manager — Documentation & User Guide">
+    <meta property="og:title" content="ADB Device Manager: documentation">
     <meta property="og:description"
-        content="Full documentation for ADB Device Manager including setup guide, features, ADB Mode, App Mode, screen mirroring, notifications sync, media control and more.">
+        content="All features, shortcuts, permissions and answers to common questions.">
     <meta property="og:type" content="article">
-    <meta property="og:url" content="https://shrey113.github.io/Adb-Device-Manager-2/docs">
-    <meta property="og:image" content="https://shrey113.github.io/Adb-Device-Manager-2/images/app_png.png">
+    <meta property="og:url" content="https://shrey113.github.io/Adb-Device-Manager/docs/Docs.html">
+    <meta property="og:image" content="https://shrey113.github.io/Adb-Device-Manager/images/app_png.png">
     <meta property="og:site_name" content="ADB Device Manager">
 
     <!-- ========================= TWITTER CARD ========================== -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ADB Device Manager — Documentation">
+    <meta name="twitter:title" content="ADB Device Manager: documentation">
     <meta name="twitter:description"
-        content="Explore ADB Device Manager Documentation — Setup guide, features, and troubleshooting.">
-    <meta name="twitter:image" content="https://shrey113.github.io/Adb-Device-Manager-2/images/app_png.png">
+        content="All features, shortcuts, permissions and answers to common questions.">
+    <meta name="twitter:image" content="https://shrey113.github.io/Adb-Device-Manager/images/app_png.png">
 
     <!-- ========================= STRUCTURED DATA (Docs Page) ========================== -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
-      "headline": "ADB Device Manager — Official Documentation",
-      "description": "Complete documentation for ADB Device Manager including features, ADB Mode, App Mode, screen mirroring, notifications, multi-window, and Desktop integration.",
+      "headline": "ADB Device Manager: documentation",
+      "description": "All features, shortcuts, permissions and answers to common questions.",
       "author": {
         "@type": "Organization",
         "name": "ADB Device Manager"
@@ -56,10 +56,10 @@
         "name": "ADB Device Manager",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://shrey113.github.io/Adb-Device-Manager-2/images/app_png.png"
+          "url": "https://shrey113.github.io/Adb-Device-Manager/images/app_png.png"
         }
       },
-      "mainEntityOfPage": "https://shrey113.github.io/Adb-Device-Manager-2/docs"
+      "mainEntityOfPage": "https://shrey113.github.io/Adb-Device-Manager/docs/Docs.html"
     }
     </script>
 
@@ -95,7 +95,7 @@
     <header class="header">
         <div class="header-content">
             <a href="../index.html" class="logo">
-                <img src="https://cdn.jsdelivr.net/gh/shrey113/Adb-Device-Manager-2@latest/images/app_webp_50.webp"
+                <img src="https://cdn.jsdelivr.net/gh/shrey113/Adb-Device-Manager@latest/images/app_webp_50.webp"
                     class="logo-icon" alt="ADB Device Manager" width="32" height="32">
                 <span>ADB Device Manager</span>
             </a>
@@ -153,6 +153,7 @@
                         <span>Device Operations</span>
                     </a>
                     <ul class="nav-subsection">
+                        <li><a href="#app-manager">App Manager</a></li>
                         <li><a href="#app-installer">App Installer</a></li>
                         <li><a href="#camera-view">Camera View</a></li>
                         <li><a href="#contacts">Contacts</a></li>
@@ -162,13 +163,25 @@
                 </div>
 
                 <div class="nav-section">
+                    <a href="#virtual-android" class="nav-section-link">
+                        <i data-lucide="app-window" class="sidebar-icon"></i>
+                        <span>Android on your PC</span>
+                    </a>
+                    <ul class="nav-subsection">
+                        <li><a href="#hyper-v-android">Hyper-V Android</a></li>
+                        <li><a href="#google-emulator">Google Android Emulator</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
                     <a href="#desktop-integration" class="nav-section-link">
                         <i data-lucide="laptop" class="sidebar-icon"></i>
                         <span>Desktop Integration</span>
                     </a>
                     <ul class="nav-subsection">
+                        <li><a href="#keyboard-shortcuts">Keyboard Shortcuts</a></li>
+                        <li><a href="#bluetooth-pairing">Bluetooth Audio</a></li>
                         <li><a href="#file-sharing-system">File Sharing System</a></li>
-                        <li><a href="#bluetooth-pairing">Bluetooth Pairing</a></li>
                     </ul>
                 </div>
 
@@ -181,6 +194,7 @@
                     <ul class="nav-subsection">
                         <li><a href="#known-limitations">Known Limitations</a></li>
                         <li><a href="#security-privacy">Security &amp; Privacy</a></li>
+                        <li><a href="#troubleshooting">Connection Problems</a></li>
                         <li><a href="#faq">FAQ</a></li>
                     </ul>
                 </div>
@@ -193,14 +207,14 @@
             <article class="intro-section">
                 <h1>ADB Device Manager Documentation</h1>
                 <p class="intro-text">
-                    Complete feature reference for ADB Device Manager. Features work in two modes:
-                    <strong>ADB Mode</strong> (requires USB debugging) and <strong>APP Mode</strong> (requires companion
-                    app).
-                    Some features support both modes for flexibility.
+                    Feature reference for ADB Device Manager 2.1 on Windows, Linux and macOS. Features work in two
+                    modes: <strong>ADB Mode</strong> (needs USB or wireless debugging) and <strong>APP Mode</strong>
+                    (needs the companion app). Some features work in both modes. Parts marked <strong>2.1</strong> are
+                    not in version 2.0.
                 </p>
                 <a href="installation.html" class="btn-primary">
                     <i data-lucide="rocket" class="btn-icon"></i>
-                    Get Started with Installation Guide
+                    Open the installation guide
                 </a>
             </article>
 
@@ -208,11 +222,11 @@
             <div class="mode-legend">
                 <div class="legend-item">
                     <span class="mode-badge adb">ADB</span>
-                    <span>Requires USB Debugging</span>
+                    <span>Needs USB or wireless debugging</span>
                 </div>
                 <div class="legend-item">
                     <span class="mode-badge app">APP</span>
-                    <span>Requires Companion App</span>
+                    <span>Needs the companion app</span>
                 </div>
                 <div class="legend-item">
                     <span class="mode-badge hybrid">ADB + APP</span>
@@ -220,7 +234,7 @@
                 </div>
                 <div class="legend-item">
                     <span class="mode-badge desktop">Desktop APP</span>
-                    <span>For Desktop functionality</span>
+                    <span>Works on the PC itself</span>
                 </div>
             </div>
 
@@ -231,8 +245,8 @@
                     Device Projection &amp; Interactive Control
                 </h2>
                 <p class="section-intro">
-                    Mirror your Android screen, stream audio, and control your device directly from your Desktop PC with
-                    low-latency performance.
+                    See your phone screen, hear its sound and control it from your PC. These tools use scrcpy 5.1, which
+                    comes with the app.
                 </p>
 
                 <!-- Screen Mirroring -->
@@ -240,14 +254,18 @@
                     <div class="feature-header">
                         <h3>Screen Mirroring</h3>
                         <div class="feature-badges">
-                            <span class="mode-badge adb">ADB</span>
+                            <span class="mode-badge hybrid">ADB + APP</span>
                             <span class="hotkey-badge">Alt + S</span>
                         </div>
                     </div>
                     <p>
-                        Mirror your Android screen onto Desktop using low-latency scrcpy with full mouse and keyboard
-                        control.
-                        Perfect for presentations, demos, and remote device management.
+                        Shows your phone screen in a window on your PC. Use your mouse and keyboard in it, resize it, and copy and paste between the phone and the PC. Works with Android 5.0 or newer.
+                    </p>
+                    <p>
+                        <strong>Without ADB:</strong> Android Streaming in APP Mode shows the screen over Wi-Fi. It works on Windows, and the phone asks for your permission each time.
+                    </p>
+                    <p>
+                        <strong>Your own options:</strong> the Scrcpy settings page takes extra scrcpy options for the screen, audio and input tools and saves them for each phone.
                     </p>
                     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                         data-src="../images/section_1/Screen Mirroring.gif" class="feature-image lazy"
@@ -257,15 +275,17 @@
                 <!-- Audio Mirroring -->
                 <div id="audio-mirroring" class="feature-detail">
                     <div class="feature-header">
-                        <h3>Audio Mirroring</h3>
+                        <h3>Audio Streaming</h3>
                         <div class="feature-badges">
                             <span class="mode-badge adb">ADB</span>
                             <span class="hotkey-badge">Alt + A</span>
                         </div>
                     </div>
                     <p>
-                        Stream device audio directly to Desktop in real time. Listen to music, app sounds, or any audio
-                        from your Android device through your PC speakers.
+                        Plays the sound of your phone on your PC speakers, without a mirroring window. It needs Android 11 or newer.
+                    </p>
+                    <p>
+                        The sound of a single app works on Android 13 or newer, so each app window in Desktop Mode can play its own sound.
                     </p>
                     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                         data-src="../images/section_1/Audio Streaming.gif" class="feature-image lazy"
@@ -282,8 +302,7 @@
                         </div>
                     </div>
                     <p>
-                        Use your PC keyboard and mouse to control your Android device. Type messages, navigate apps, and
-                        interact with your device using familiar desktop peripherals.
+                        Use your PC keyboard and mouse on the phone without showing the phone screen on the PC. Useful when the phone stands next to your monitor.
                     </p>
                     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                         data-src="../images/section_1/Keyboard &amp; Mouse Control.gif" class="feature-image lazy"
@@ -296,13 +315,17 @@
                         <h3>Android Dex</h3>
                         <div class="feature-badges">
                             <span class="mode-badge adb">ADB</span>
-                            <span class="hotkey-badge">Alt + Shift + D</span>
+                            <span class="hotkey-badge">Alt + Shift + A</span>
                         </div>
                     </div>
                     <p>
-                        A desktop-style Android environment similar to Samsung DeX. Transform your phone into a full
-                        desktop experience with multi-window support,
-                        virtual displays (1080p-4K), and three performance modes (60-120 FPS).
+                        Opens a desktop made of your phone apps in its own window. You choose between two modes:
+                    </p>
+                    <p>
+                        <strong>Default Android Dex</strong> works on most phones. The app downloads it from the <a href="https://github.com/Shrey113/Android-Dex" target="_blank" rel="noopener">Android-Dex project</a> the first time you open it.
+                    </p>
+                    <p>
+                        <strong>Samsung Dex</strong> uses the DeX of your Samsung phone on a virtual screen, from 1600x900 to 3840x2160 or a size you enter.
                     </p>
                     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                         data-src="../images/section_1/Android Dex.gif" class="feature-image lazy"
@@ -315,12 +338,14 @@
                         <h3>Desktop Mode (Multi-App Running)</h3>
                         <div class="feature-badges">
                             <span class="mode-badge adb">ADB</span>
-                            <span class="hotkey-badge">Alt + D</span>
+                            <span class="hotkey-badge">Alt + Shift + D</span>
                         </div>
                     </div>
                     <p>
-                        Run multiple Android apps at once with independent audio channels. Each app window runs
-                        separately, allowing true multitasking on your desktop.
+                        Opens a launcher over your desktop with all apps of your phone. Search for an app, press Enter, and it opens in its own window on a virtual screen while the phone stays free. Works with Android 10 or newer.
+                    </p>
+                    <p>
+                        For each app you choose a normal, resizable or flex window, its text size, and whether it stays on top. You can mark favorites, put a shortcut on your desktop and give an app a key from Alt + 1 to Alt + 9.
                     </p>
                     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                         data-src="../images/section_1/Multi-App Running.gif" class="feature-image lazy"
@@ -332,25 +357,26 @@
             <section id="companion-services" class="doc-section">
                 <h2 class="section-title">
                     <i data-lucide="smartphone" class="section-icon"></i>
-                    Real-Time Companion Services
+                    Companion Services
                 </h2>
                 <p class="section-intro">
-                    Features powered by the companion app for real-time synchronization and advanced functionality over
-                    Wi-Fi.
+                    These features use the companion app on your phone. Phone and PC must be on the same Wi-Fi.
                 </p>
 
                 <!-- Music Control -->
                 <div id="music-control" class="feature-detail">
                     <div class="feature-header">
-                        <h3>Music Control</h3>
+                        <h3>Media Control</h3>
                         <div class="feature-badges">
                             <span class="mode-badge app">APP</span>
                             <span class="hotkey-badge">Alt + M</span>
                         </div>
                     </div>
                     <p>
-                        Control media playback with album art and track info. Play, pause, skip tracks, and adjust
-                        volume directly from your Desktop.
+                        Shows the song that plays on your phone with its cover, and lets you play, pause, skip and change the volume. The player on your desktop comes in the styles Island, Large, Medium, Small and In-App.
+                    </p>
+                    <p>
+                        On Windows it can also show the music that plays in Windows itself, and on Windows 11 it can sit in the taskbar.
                     </p>
                     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                         data-src="../images/section_2/Synchronized Media Playback.gif " class="feature-image lazy"
@@ -360,15 +386,14 @@
                 <!-- Notification Center -->
                 <div id="notification-center" class="feature-detail">
                     <div class="feature-header">
-                        <h3>Notification Center</h3>
+                        <h3>Notifications</h3>
                         <div class="feature-badges">
                             <span class="mode-badge app">APP</span>
                             <span class="hotkey-badge">Alt + N</span>
                         </div>
                     </div>
                     <p>
-                        Receive and manage notifications from Android in real time. View all your phone notifications on
-                        your PC, reply to messages, and dismiss alerts.
+                        Shows the notifications of your phone on your PC, as a panel on the desktop, inside the app or as normal Windows notifications. You can reply to messages, use the buttons of a notification and dismiss it. You choose which apps may show notifications.
                     </p>
                     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                         data-src="../images/section_2/Cross-Device Notifications.gif" class="feature-image lazy"
@@ -384,22 +409,20 @@
                         </div>
                     </div>
                     <p>
-                        Browse device photos via Wi-Fi using the helper app. View, download, and manage your phone's
-                        photo library directly from your Desktop PC.
+                        Browse the photos and videos on your phone by date or album, search your favorites, copy a picture to the clipboard and save what you select to your PC. Videos play on the PC directly from the phone.
                     </p>
                 </div>
 
                 <!-- Device Files -->
                 <div id="device-files" class="feature-detail">
                     <div class="feature-header">
-                        <h3>Device Files</h3>
+                        <h3>File Explorer</h3>
                         <div class="feature-badges">
-                            <span class="mode-badge app">APP</span>
+                            <span class="mode-badge hybrid">ADB + APP</span>
                         </div>
                     </div>
                     <p>
-                        Transfer files quickly from Desktop to Android over local Wi-Fi. Drag and drop files to send
-                        them to your phone without cables or complicated setup.
+                        Browse the storage of your phone like a folder on your PC. Search, preview, copy, cut, paste, rename and delete files, create folders, send files from the PC and download files to it. It works over ADB and over the companion app.
                     </p>
                 </div>
             </section>
@@ -411,21 +434,36 @@
                     Core Device Operations &amp; Utilities
                 </h2>
                 <p class="section-intro">
-                    Essential device management features including app installation, camera access, contacts, call
-                    history, and SMS management.
+                    Manage apps, use the camera, and work with contacts, calls and messages from your PC.
                 </p>
 
-                <!-- App Installer -->
-                <div id="app-installer" class="feature-detail">
+                <!-- App Manager -->
+                <div id="app-manager" class="feature-detail">
                     <div class="feature-header">
-                        <h3>App Installer (APK Install)</h3>
+                        <h3>App Manager</h3>
                         <div class="feature-badges">
                             <span class="mode-badge adb">ADB</span>
                         </div>
                     </div>
                     <p>
-                        Install APK files directly from your PC. Drag and drop APK files or browse to install apps on
-                        your Android device without transferring files manually.
+                        A list of all apps on the phone. See the details of an app, change its permissions, clear its
+                        data, enable or disable it, and uninstall it.
+                    </p>
+                </div>
+
+                <!-- App Installer -->
+                <div id="app-installer" class="feature-detail">
+                    <div class="feature-header">
+                        <h3>App Installer</h3>
+                        <div class="feature-badges">
+                            <span class="mode-badge adb">ADB</span>
+                        </div>
+                    </div>
+                    <p>
+                        Installs app files from your PC on the phone. Choose one or more files, check the app name, version and permissions, set options like granting all permissions or allowing an older version, and install.
+                    </p>
+                    <p>
+                        <strong>2.1:</strong> besides APK files, the app installs XAPK, APKM and APKS files. It picks the parts that fit your phone and copies the game data (OBB). In Windows you can open these files with a double click.
                     </p>
                     <img src="../images/section_3/App Installer.png" class="feature-image" alt="App Installer">
                 </div>
@@ -433,14 +471,16 @@
                 <!-- Camera View -->
                 <div id="camera-view" class="feature-detail">
                     <div class="feature-header">
-                        <h3>Camera View</h3>
+                        <h3>Camera</h3>
                         <div class="feature-badges">
                             <span class="mode-badge adb">ADB</span>
                         </div>
                     </div>
                     <p>
-                        View the Android camera feed on Desktop. Use your phone as a webcam, security camera, or for any
-                        purpose requiring remote camera access.
+                        Shows the cameras of your phone on your PC. Choose the camera, size, frame rate and quality, turn on the torch, and mirror or rotate the picture. It needs Android 12 or newer.
+                    </p>
+                    <p>
+                        <strong>As a webcam:</strong> video call apps like Zoom, Meet and Teams can use the picture. This works through OBS Virtual Camera or UnityCapture on Windows, OBS on macOS and v4l2loopback on Linux.
                     </p>
                     <img src="../images/section_3/Remote Camera Access.png" class="feature-image"
                         alt="Camera View Feature">
@@ -455,22 +495,20 @@
                         </div>
                     </div>
                     <p>
-                        ADB extracts system-level contacts from your device. APP mode loads them faster with a rich UI.
-                        View, search, and manage your contacts from your PC.
+                        Search the contacts on your phone and start a call or a message from there. The app keeps a copy of the list on your PC, so that it opens faster the next time.
                     </p>
                 </div>
 
                 <!-- Call History -->
                 <div id="call-history" class="feature-detail">
                     <div class="feature-header">
-                        <h3>Call History</h3>
+                        <h3>Calls and call history</h3>
                         <div class="feature-badges">
                             <span class="mode-badge hybrid">ADB + APP</span>
                         </div>
                     </div>
                     <p>
-                        Retrieve and view call logs efficiently. ADB pulls call logs from your device, while APP mode
-                        provides instant API-based results with a polished interface.
+                        Read the call log of your phone and start a call on the phone. With the companion app you also see who is calling on your PC, and can answer or end the call. The sound of the call stays on the phone.
                     </p>
                     <img src="../images/section_3/Call History.png" class="feature-image" alt="Call History">
                 </div>
@@ -484,8 +522,62 @@
                         </div>
                     </div>
                     <p>
-                        ADB extracts SMS messages from your device. APP mode shows conversations in real time with a
-                        messaging-style interface for easy browsing.
+                        Read your conversations and send messages from your PC. In ADB Mode and in APP Mode the message goes out through your phone and its SIM card.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ===================== Android on the PC ===================== -->
+            <section id="virtual-android" class="doc-section">
+                <h2 class="section-title">
+                    <i data-lucide="app-window" class="section-icon"></i>
+                    Android on your PC
+                </h2>
+                <p class="section-intro">
+                    New in 2.1. Run Android on the PC itself, without a phone. The app connects to it like to a phone,
+                    so most tools on this page work with it too.
+                </p>
+
+                <!-- Hyper-V Android -->
+                <div id="hyper-v-android" class="feature-detail">
+                    <div class="feature-header">
+                        <h3>Hyper-V Android</h3>
+                        <div class="feature-badges">
+                            <span class="mode-badge desktop">Windows 11</span>
+                        </div>
+                    </div>
+                    <p>
+                        Runs Android 16 or Android 17 with the virtualization of Windows 11. Every Android app opens in
+                        its own Windows window.
+                    </p>
+                    <p>
+                        <strong>Setup:</strong> the app checks your PC and turns on what is missing, installs the tools
+                        and downloads the Android image. The image is about 1.5 GB for Android 16 and 1.8 GB for
+                        Android 17. Windows may need a restart after the check.
+                    </p>
+                    <ul>
+                        <li><strong>Google services:</strong> Play Store, Google verification, other stores and apps from a file</li>
+                        <li><strong>Files:</strong> Windows folders that you share with Android</li>
+                        <li><strong>Game mode:</strong> keyboard and mouse mapping for each game, and gamepads</li>
+                        <li><strong>Backup and reset:</strong> encrypted backups on your PC with a recovery key</li>
+                        <li><strong>Widgets:</strong> Android widgets on the Windows desktop</li>
+                        <li><strong>ARM apps:</strong> a translator for apps that were made only for ARM phones</li>
+                        <li><strong>System security:</strong> virtualization inside Android and protected video</li>
+                    </ul>
+                </div>
+
+                <!-- Google Android Emulator -->
+                <div id="google-emulator" class="feature-detail">
+                    <div class="feature-header">
+                        <h3>Google Android Emulator</h3>
+                        <div class="feature-badges">
+                            <span class="mode-badge desktop">Windows, Linux, macOS</span>
+                        </div>
+                    </div>
+                    <p>
+                        Uses the official Android Emulator and Android images from Google. The app downloads them from
+                        Google after you accept Google's license. It works on most PCs, but not on Windows or Linux PCs
+                        with an ARM processor.
                     </p>
                 </div>
             </section>
@@ -494,12 +586,96 @@
             <section id="desktop-integration" class="doc-section">
                 <h2 class="section-title">
                     <i data-lucide="laptop" class="section-icon"></i>
-                    Desktop Integration Services
+                    Desktop Integration
                 </h2>
                 <p class="section-intro">
-                    Deep integration features designed specifically for Desktop users, enabling seamless connectivity
-                    and file sharing between your Android device and PC.
+                    Parts of the app that work on the PC side.
                 </p>
+
+                <!-- Keyboard shortcuts -->
+                <div id="keyboard-shortcuts" class="feature-detail">
+                    <div class="feature-header">
+                        <h3>Keyboard Shortcuts</h3>
+                        <div class="feature-badges">
+                            <span class="mode-badge desktop">Desktop APP</span>
+                        </div>
+                    </div>
+                    <p>
+                        These are the default keys. They work in every program while the app runs. On the hotkey page of
+                        the app you can change each key or turn it off. On Linux with Wayland they work only while the
+                        app window is in front.
+                    </p>
+                </div>
+                <div class="permissions-table">
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + S</span>
+                        <span class="permission-reason">Screen mirroring</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + A</span>
+                        <span class="permission-reason">Audio streaming</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + I</span>
+                        <span class="permission-reason">Input control</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + Shift + D</span>
+                        <span class="permission-reason">Desktop Mode</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + Shift + A</span>
+                        <span class="permission-reason">Android Dex</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + N</span>
+                        <span class="permission-reason">Notifications</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + M</span>
+                        <span class="permission-reason">Media controller</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + Space</span>
+                        <span class="permission-reason">Play or pause</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + Left / Right</span>
+                        <span class="permission-reason">Previous or next song</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + Up / Down</span>
+                        <span class="permission-reason">Phone volume</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + O</span>
+                        <span class="permission-reason">Show or hide the app window</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + Home</span>
+                        <span class="permission-reason">Home on the phone</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + Backspace</span>
+                        <span class="permission-reason">Back on the phone</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + Page Up</span>
+                        <span class="permission-reason">Recent apps on the phone</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + B</span>
+                        <span class="permission-reason">Bluetooth on the phone</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + Shift + S</span>
+                        <span class="permission-reason">Screenshot tool</span>
+                    </div>
+                    <div class="permission-item">
+                        <span class="permission-name">Alt + 1 to Alt + 9</span>
+                        <span class="permission-reason">Open the app you gave this key</span>
+                    </div>
+                </div>
 
                 <!-- File Sharing System -->
                 <div id="file-sharing-system" class="feature-detail">
@@ -510,11 +686,10 @@
                         </div>
                     </div>
                     <p>
-                        Handles all file transfers between the app and the Desktop software.
-                        This system includes a built-in browser-based interface that allows users without the mobile app
-                        to transfer files easily.
-                        By scanning a QR code, users can open a secure web link to upload or download files directly
-                        over the local network.
+                        File sharing in the browser is now its own project and is no longer part of this app. See <a href="https://github.com/Shrey113/file-sharing-system" target="_blank" rel="noopener">File Sharing System</a> on GitHub.
+                    </p>
+                    <p>
+                        To move files between your phone and your PC inside the app, use the <a href="#device-files">File Explorer</a>.
                     </p>
                     <img src="../images/section_4/Seamless File Sharing.png" class="feature-image"
                         alt="File Sharing System">
@@ -523,15 +698,14 @@
                 <!-- Bluetooth Pairing System -->
                 <div id="bluetooth-pairing" class="feature-detail">
                     <div class="feature-header">
-                        <h3>Bluetooth Pairing System</h3>
+                        <h3>Bluetooth Audio</h3>
                         <div class="feature-badges">
-                            <span class="mode-badge desktop">Desktop APP</span>
+                            <span class="mode-badge desktop">Windows</span>
+                            <span class="hotkey-badge">Alt + B</span>
                         </div>
                     </div>
                     <p>
-                        Enables wireless audio streaming from any Android device to Desktop via Bluetooth.
-                        Your PC functions as an audio receiver, allowing your phone to stream media, calls, and
-                        notification sounds directly to the desktop.
+                        Pairs your phone with your PC over Bluetooth, so that the PC plays the sound of the phone like a Bluetooth speaker. It works on Windows. Alt + B turns Bluetooth on the phone on or off.
                     </p>
                     <img src="../images/section_4/Bluetooth Audio Streaming.png" class="feature-image"
                         alt="Bluetooth Pairing System">
@@ -552,15 +726,11 @@
                     <div class="feature-header">
                         <h3>
                             <i data-lucide="lock" class="limit-icon"></i>
-                            Android 14+ Background Restrictions
+                            Android 14 and newer: restricted settings
                         </h3>
                     </div>
                     <p>
-                        Android 14 and newer versions impose stricter background process limitations. Sideloaded apps
-                        may require
-                        manual permission grants via "Allow restricted settings". Some real-time features may be
-                        affected when
-                        the companion app is in background.
+                        Android limits what an app may do in the background, and more so when the app did not come from a store. If Android refuses notification access or accessibility for the companion app, open its app info, choose "Allow restricted settings" and try again.
                     </p>
                 </div>
 
@@ -568,13 +738,11 @@
                     <div class="feature-header">
                         <h3>
                             <i data-lucide="volume-2" class="limit-icon"></i>
-                            Audio Mirroring Delay
+                            Audio delay
                         </h3>
                     </div>
                     <p>
-                        Audio mirroring may have a slight delay (50-200ms) especially over Wi-Fi. This is inherent to
-                        the streaming
-                        process. For synchronization-critical tasks, use USB connection which provides lower latency.
+                        Sound arrives a little later than on the phone, more so over Wi-Fi. A USB cable gives the shortest delay.
                     </p>
                 </div>
 
@@ -582,13 +750,11 @@
                     <div class="feature-header">
                         <h3>
                             <i data-lucide="message-square" class="limit-icon"></i>
-                            SMS Access Varies by Brand
+                            SMS access depends on the phone brand
                         </h3>
                     </div>
                     <p>
-                        Some Android manufacturers (especially Xiaomi MIUI, Samsung One UI) restrict SMS access to
-                        system apps.
-                        ADB extraction works on most devices, but APP Mode SMS sync may be limited on certain brands.
+                        Some brands, like Xiaomi and Samsung, limit which apps may read messages. If one mode shows no messages, try the other mode.
                     </p>
                 </div>
 
@@ -596,14 +762,11 @@
                     <div class="feature-header">
                         <h3>
                             <i data-lucide="layers" class="limit-icon"></i>
-                            Multi-Window Behavior
+                            App windows depend on the Android version
                         </h3>
                     </div>
                     <p>
-                        Multi-window display behavior varies significantly between Android versions and OEM
-                        implementations.
-                        Split-screen and freeform modes may not be supported on all devices. Best experience is on
-                        Android 12+.
+                        Apps in their own windows need Android 10 or newer, and phone brands handle them differently. A few apps always open on the phone screen. The sound of a single app needs Android 13 or newer.
                     </p>
                 </div>
 
@@ -611,14 +774,11 @@
                     <div class="feature-header">
                         <h3>
                             <i data-lucide="wifi" class="limit-icon"></i>
-                            Wi-Fi Stability
+                            Wi-Fi quality
                         </h3>
                     </div>
                     <p>
-                        Wireless connections depend on your network quality. Unstable Wi-Fi, router issues, or network
-                        congestion
-                        can cause disconnections. For the most stable experience, use USB connection or ensure a strong
-                        Wi-Fi signal.
+                        A weak or busy Wi-Fi can end the connection or make the picture stutter. A USB cable is the most stable connection.
                     </p>
                 </div>
 
@@ -626,14 +786,11 @@
                     <div class="feature-header">
                         <h3>
                             <i data-lucide="bell-off" class="limit-icon"></i>
-                            Notification Actions Limited
+                            Notification buttons depend on the app
                         </h3>
                     </div>
                     <p>
-                        While you can view and dismiss notifications, interactive notification actions (like "Reply" or
-                        "Mark as read")
-                        may not work on all apps due to Android security restrictions on third-party notification
-                        listeners.
+                        You can reply and use buttons only when the app on the phone offers them in its notification.
                     </p>
                 </div>
 
@@ -641,13 +798,25 @@
                     <div class="feature-header">
                         <h3>
                             <i data-lucide="cpu" class="limit-icon"></i>
-                            Hardware Codec Support
+                            Video quality depends on the phone
                         </h3>
                     </div>
                     <p>
-                        Screen mirroring uses hardware video encoding. Some older devices or devices with limited codec
-                        support may
-                        experience reduced frame rates or quality. scrcpy falls back to software encoding when needed.
+                        The phone encodes the picture with its own chip. On older phones a smaller size or a lower frame rate can work better.
+                    </p>
+                </div>
+
+                <div class="feature-detail">
+                    <div class="feature-header">
+                        <h3>
+                            <i data-lucide="monitor-off" class="limit-icon"></i>
+                            Differences between Windows, Linux and macOS
+                        </h3>
+                    </div>
+                    <p>
+                        Some parts exist only on Windows: Hyper-V Android (Windows 11), Android Streaming, Bluetooth
+                        audio and the taskbar player. On macOS some panels on the desktop are missing. On Linux with
+                        Wayland the shortcuts work only while the app window is in front.
                     </p>
                 </div>
             </section>
@@ -658,34 +827,31 @@
                     <i data-lucide="shield" class="section-icon"></i>
                     Security &amp; Privacy
                 </h2>
-                <p class="section-subtitle">Your data stays with you. Here's how we protect your privacy.</p>
+                <p class="section-subtitle">What the app does with your data, in short.</p>
 
                 <div class="security-grid">
                     <div class="security-card">
                         <div class="card-icon">
                             <i data-lucide="database" style="width: 18px; height: 18px;"></i>
                         </div>
-                        <h4>100% Local Storage</h4>
-                        <p>All your data stays on your devices. We never upload contacts, messages, notifications, or
-                            any personal information to external servers.</p>
+                        <h4>Your data stays on your devices</h4>
+                        <p>Contacts, messages, notifications, photos and files go only from your phone to your PC. The app has no server that receives them.</p>
                     </div>
 
                     <div class="security-card">
                         <div class="card-icon">
                             <i data-lucide="wifi-off" style="width: 18px; height: 18px;"></i>
                         </div>
-                        <h4>No Cloud Required</h4>
-                        <p>The app works entirely over your local network (LAN/Wi-Fi). There's no cloud service, no
-                            account creation, and no data harvesting.</p>
+                        <h4>No sign-in needed</h4>
+                        <p>You can use everything without signing in. At its first start the companion app needs the internet once, because it makes an anonymous account by itself. Sign-in with Google or GitHub is optional. The desktop app goes online only for downloads you start and links you open.</p>
                     </div>
 
                     <div class="security-card">
                         <div class="card-icon">
                             <i data-lucide="shuffle" style="width: 18px; height: 18px;"></i>
                         </div>
-                        <h4>Direct Device-to-PC</h4>
-                        <p>Communication happens directly between your Android device and Desktop PC using TCP/WebSocket
-                            over your local network.</p>
+                        <h4>Use a network you trust</h4>
+                        <p>APP Mode uses an access token, but the traffic on your local network is not encrypted. Use your own Wi-Fi or a USB cable, not a public network.</p>
                     </div>
                 </div>
 
@@ -694,101 +860,66 @@
                     <h4>
                         <i data-lucide="clipboard-list"
                             style="width: 18px; height: 18px; display: inline-block; vertical-align: middle; margin-right: 6px;"></i>
-                        Why We Need These Permissions
+                        Permissions of the companion app
                     </h4>
-                    <!-- Notifications -->
                     <div class="permission-item">
-                        <span class="permission-name">Notification Access</span>
-                        <span class="permission-reason">To sync and show your phone notifications on your PC.</span>
+                        <span class="permission-name">Notification access</span>
+                        <span class="permission-reason">Shows your phone notifications on your PC, and the song that is playing.</span>
                     </div>
 
-                    <!-- Calls -->
                     <div class="permission-item">
-                        <span class="permission-name">Phone &amp; Call Controls</span>
-                        <span class="permission-reason">Lets the app detect incoming calls, show caller info, and allow
-                            call answer/decline actions from the PC.</span>
+                        <span class="permission-name">Phone and call log</span>
+                        <span class="permission-reason">Shows incoming calls and the call log, and lets you answer, end and start calls.</span>
                     </div>
 
-                    <!-- Contacts -->
                     <div class="permission-item">
-                        <span class="permission-name">Contacts Access</span>
-                        <span class="permission-reason">Shows your saved contacts for call logs, SMS display, and
-                            communication features.</span>
+                        <span class="permission-name">Contacts</span>
+                        <span class="permission-reason">Shows names instead of numbers, and the contact list.</span>
                     </div>
 
-                    <!-- SMS -->
                     <div class="permission-item">
-                        <span class="permission-name">SMS Access</span>
-                        <span class="permission-reason">To view, send, and sync text messages between your phone and
-                            Desktop.</span>
+                        <span class="permission-name">SMS</span>
+                        <span class="permission-reason">Reads your messages and sends new ones.</span>
                     </div>
 
-                    <!-- Storage / Files -->
                     <div class="permission-item">
-                        <span class="permission-name">Storage Access</span>
-                        <span class="permission-reason">Enables fast file transfer between your Android device and
-                            Desktop.</span>
+                        <span class="permission-name">Files and media</span>
+                        <span class="permission-reason">For the File Explorer and the Photo Gallery.</span>
                     </div>
 
-                    <!-- Special File Management -->
                     <div class="permission-item">
-                        <span class="permission-name">Manage All Files (Android 11+)</span>
-                        <span class="permission-reason">Needed for full file-explorer functionality and unrestricted
-                            media access.</span>
+                        <span class="permission-name">All files access (Android 11 or newer)</span>
+                        <span class="permission-reason">Lets the File Explorer open all folders, not only photos and videos.</span>
                     </div>
 
-                    <!-- Camera -->
                     <div class="permission-item">
-                        <span class="permission-name">Camera Access</span>
-                        <span class="permission-reason">For QR code pairing and optional remote camera streaming.</span>
+                        <span class="permission-name">Camera</span>
+                        <span class="permission-reason">Scans the QR code that connects the phone to your PC.</span>
                     </div>
 
-                    <!-- Media & Music -->
                     <div class="permission-item">
-                        <span class="permission-name">Media Control</span>
-                        <span class="permission-reason">Allows Desktop to control your phone’s music playback.</span>
+                        <span class="permission-name">Microphone and screen capture</span>
+                        <span class="permission-reason">For the sound and the picture of Android Streaming. Android asks you each time.</span>
                     </div>
 
-                    <!-- Wallpaper -->
                     <div class="permission-item">
-                        <span class="permission-name">Wallpaper Access</span>
-                        <span class="permission-reason">To fetch or set wallpapers during personalization
-                            features.</span>
+                        <span class="permission-name">Accessibility</span>
+                        <span class="permission-reason">Lets you control the phone from the PC in Android Streaming.</span>
                     </div>
 
-                    <!-- Audio -->
                     <div class="permission-item">
-                        <span class="permission-name">Audio Recording</span>
-                        <span class="permission-reason">Required for features like screen/audio streaming and
-                            voice-related tools.</span>
+                        <span class="permission-name">Wallpaper</span>
+                        <span class="permission-reason">Shows your wallpaper on the PC and can set a new one.</span>
                     </div>
 
-                    <!-- Projection -->
                     <div class="permission-item">
-                        <span class="permission-name">Screen Casting</span>
-                        <span class="permission-reason">Used for screen sharing, screen mirroring, and display
-                            capture.</span>
+                        <span class="permission-name">Nearby devices and Wi-Fi</span>
+                        <span class="permission-reason">Finds your PC on the same Wi-Fi.</span>
                     </div>
 
-                    <!-- Multicast / Network -->
                     <div class="permission-item">
-                        <span class="permission-name">Local Network Discovery</span>
-                        <span class="permission-reason">Helps your phone auto-detect the Desktop app on the same
-                            WiFi.</span>
-                    </div>
-
-                    <!-- Boot Start -->
-                    <div class="permission-item">
-                        <span class="permission-name">Auto-Start on Boot</span>
-                        <span class="permission-reason">Ensures the app reconnects to Desktop automatically after
-                            restarting the phone.</span>
-                    </div>
-
-                    <!-- Battery -->
-                    <div class="permission-item">
-                        <span class="permission-name">Battery Optimization Ignore</span>
-                        <span class="permission-reason">Prevents the app from being killed in the background for stable
-                            connection.</span>
+                        <span class="permission-name">No battery limits</span>
+                        <span class="permission-reason">Keeps the connection alive while the screen is off.</span>
                     </div>
                 </div>
 
@@ -796,11 +927,56 @@
                 <div class="alert-box tip" style="margin-top: 2rem;">
                     <i data-lucide="shield-check" class="alert-icon"></i>
                     <div class="alert-content">
-                        <div class="alert-title">Our Privacy Commitment</div>
-                        <p class="alert-text">We will <strong>never</strong>
-                            sell, share, or monetize your personal data. ADB Device Manager is designed as a
-                            productivity tool that respects your privacy completely.</p>
+                        <div class="alert-title">Read more</div>
+                        <p class="alert-text">You can refuse every permission. Only the feature that needs it stops working.
+                            The companion app contains Google Firebase, which can send basic usage data to Google. The
+                            <a href="../security/privacy_policy.html">privacy policy</a> has the details.</p>
                     </div>
+                </div>
+            </section>
+
+            <!-- ===================== TROUBLESHOOTING SECTION ===================== -->
+            <section id="troubleshooting" class="doc-section">
+                <h2 class="section-title">
+                    <i data-lucide="plug" class="section-icon"></i>
+                    Connection Problems
+                </h2>
+                <p class="section-intro">What to check when the phone does not connect.</p>
+
+                <div class="feature-detail">
+                    <div class="feature-header">
+                        <h3>The phone does not show up over USB</h3>
+                    </div>
+                    <p>
+                        Turn on USB debugging in the developer options, unlock the phone and allow the PC when Android asks. Some cables only charge, so try another one. On Windows a few brands need their USB driver. On Linux install the udev rules, see the <a href="installation.html#linux">installation guide</a>.
+                    </p>
+                </div>
+
+                <div class="feature-detail">
+                    <div class="feature-header">
+                        <h3>Wireless debugging does not connect</h3>
+                    </div>
+                    <p>
+                        Phone and PC must be on the same Wi-Fi, and wireless debugging must be on. Android changes the port when you turn it off and on, so scan a new QR code or enter the new address. Guest networks often keep devices apart.
+                    </p>
+                </div>
+
+                <div class="feature-detail">
+                    <div class="feature-header">
+                        <h3>APP Mode does not connect</h3>
+                    </div>
+                    <p>
+                        Check that both devices are on the same Wi-Fi and that the firewall of the PC allows ADB Device Manager on private networks. The companion app and the desktop app must have the same version. Reinstall it from the Companion App Manager if they differ.
+                    </p>
+                </div>
+
+                <div class="feature-detail">
+                    <div class="feature-header">
+                        <h3>Hyper-V Android does not start</h3>
+                    </div>
+                    <p>
+                        It needs Windows 11 with virtualization turned on in the BIOS. After the setup turned on a Windows feature, restart the PC once before you go on.
+                    </p>
                 </div>
             </section>
 
@@ -814,95 +990,82 @@
 
                 <div class="feature-detail">
                     <div class="feature-header">
-                        <h3>Why does audio sometimes lag during mirroring?</h3>
+                        <h3>Why is the sound late?</h3>
                     </div>
                     <p>
-                        Audio streaming involves encoding on the phone, transmitting over USB/Wi-Fi, and decoding on
-                        Desktop.
-                        Network latency, encoding overhead, and buffer settings all contribute to delay. Try using USB
-                        for lower latency,
-                        or adjust the audio buffer in settings if available.
+                        The phone encodes the sound, sends it, and the PC plays it. Use a USB cable for the shortest delay. If the sound breaks up instead, add <code>--audio-buffer=100</code> to the audio options on the Scrcpy settings page.
                     </p>
                 </div>
 
                 <div class="feature-detail">
                     <div class="feature-header">
-                        <h3>Why does my wireless connection keep disconnecting?</h3>
+                        <h3>Why does the wireless connection drop?</h3>
                     </div>
                     <p>
-                        Wireless ADB connections can drop due to: unstable Wi-Fi, phone going to sleep, battery
-                        optimization killing
-                        the app, or network changes. Disable battery optimization for the companion app and keep your
-                        phone's
-                        "Stay awake while charging" option enabled in Developer Options.
+                        Common reasons are weak Wi-Fi, a phone that goes to sleep, or battery saving that stops the companion app. Turn off battery limits for the companion app and keep the phone and the PC on the same Wi-Fi.
                     </p>
                 </div>
 
                 <div class="feature-detail">
                     <div class="feature-header">
-                        <h3>Why aren't my notifications showing on PC?</h3>
+                        <h3>Why do I not see my notifications on the PC?</h3>
                     </div>
                     <p>
-                        Check that Notification Access permission is granted in Android Settings → Apps → Special Access
-                        → Notification Access.
-                        On Android 14+, you may also need to "Allow restricted settings" for the companion app. Ensure
-                        the app is
-                        not being killed by battery optimization.
+                        Notifications need the companion app and its notification access. Check it in the Android settings under notification access. On Android 14 or newer you may have to choose "Allow restricted settings" in the app info first. Also check that the app is not on your list of blocked apps.
                     </p>
                 </div>
 
                 <div class="feature-detail">
                     <div class="feature-header">
-                        <h3>Why does APP Mode require so many permissions?</h3>
+                        <h3>Why does the companion app ask for so many permissions?</h3>
                     </div>
                     <p>
-                        App Mode provides deep integration: notifications require Notification Listener, automation
-                        features use
-                        Accessibility Service, file transfer needs Storage access, etc. Each permission directly maps to
-                        a feature.
-                        We only request what's needed for functionality — no data is collected or sent anywhere.
+                        Each permission belongs to one feature, like notifications, calls, messages or files. You can refuse any of them, and only that feature stops working. The <a href="#security-privacy">list above</a> says what each one is for.
                     </p>
                 </div>
 
                 <div class="feature-detail">
                     <div class="feature-header">
-                        <h3>Why does scrcpy ask for confirmation on my phone?</h3>
+                        <h3>Why does my phone ask me to allow something?</h3>
                     </div>
                     <p>
-                        This is an Android security feature. When ADB tries to access screen capture or audio, Android
-                        shows a
-                        permission dialog. This is normal and expected — simply accept to allow mirroring. The prompt
-                        may appear
-                        each time you start mirroring on some devices.
+                        The first time you connect a PC, Android asks "Allow USB debugging?". Check the box to always allow this computer. Android Streaming in APP Mode is different: Android asks each time before an app may capture the screen.
                     </p>
                 </div>
 
                 <div class="feature-detail">
                     <div class="feature-header">
-                        <h3>Can I use this app without the companion Android app?</h3>
+                        <h3>Can I use the app without the companion app?</h3>
                     </div>
                     <p>
-                        Yes! ADB Mode features (screen mirroring, audio, APK install, camera) work with just USB
-                        Debugging enabled —
-                        no companion app needed. The companion app is only required for APP Mode features like
-                        notifications,
-                        media control, and real-time file sync.
+                        Yes. Screen, audio, input, Desktop Mode, camera, files and the App Manager work over ADB alone. You need the companion app for notifications, media control, incoming calls and Android Streaming.
                     </p>
                 </div>
 
                 <div class="feature-detail">
                     <div class="feature-header">
-                        <h3>Is my data safe? Where does it go?</h3>
+                        <h3>Where does my data go?</h3>
                     </div>
                     <p>
-                        All data stays completely local. Communication happens directly between your Android device and
-                        your Desktop PC
-                        over your local network or USB. There is no cloud, no external servers, and no data
-                        collection.
-                        See our <a href="#security-privacy"
-                            style="color: var(--color-primary); text-decoration: none; font-weight: 500;">Security &amp;
-                            Privacy</a> section for
-                        details.
+                        From your phone to your PC, over the cable or your local network. The app has no server in between. See <a href="#security-privacy">Security &amp; Privacy</a> and the <a href="../security/privacy_policy.html">privacy policy</a>.
+                    </p>
+                </div>
+
+                <div class="feature-detail">
+                    <div class="feature-header">
+                        <h3>Where do I get the companion app?</h3>
+                    </div>
+                    <p>
+                        It is inside the desktop app. Connect the phone with ADB once, and the desktop app installs the version that fits. If you see a message about a different version, open the Companion App Manager and choose reinstall.
+                    </p>
+                </div>
+
+                <div class="feature-detail">
+                    <div class="feature-header">
+                        <h3>Can I run Android without a phone?</h3>
+                    </div>
+                    <p>
+                        Yes, from version 2.1. Use <a href="#hyper-v-android">Hyper-V Android</a> on Windows 11 or the <a href="#google-emulator">Google Android Emulator</a> on Windows, Linux and macOS.
                     </p>
                 </div>
             </section>
@@ -916,7 +1079,7 @@
             <div class="footer-contact-section">
                 <h3 class="footer-column-title">Contact</h3>
                 <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager-2" class="footer-contact-item"
+                    <a href="https://github.com/Shrey113/Adb-Device-Manager" class="footer-contact-item"
                         target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none">
                             <path
@@ -927,7 +1090,7 @@
                     </a>
                 </div>
                 <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager-2/issues" class="footer-contact-item"
+                    <a href="https://github.com/Shrey113/Adb-Device-Manager/issues" class="footer-contact-item"
                         target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none">
                             <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
@@ -937,7 +1100,7 @@
                     </a>
                 </div>
                 <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager-2/releases" class="footer-contact-item"
+                    <a href="https://github.com/Shrey113/Adb-Device-Manager/releases" class="footer-contact-item"
                         target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none">
                             <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"
@@ -985,7 +1148,7 @@
 
         <!-- Footer Bottom -->
         <div class="footer-bottom">
-            <p class="footer-copyright">© 2025 <a href="https://github.com/Shrey113">Shrey113</a>. All rights reserved.
+            <p class="footer-copyright">© 2026 <a href="https://github.com/Shrey113">Shrey113</a>. All rights reserved.
             </p>
             <div class="footer-bottom-links">
                 <a href="../security/privacy_policy.html">Privacy Policy</a>

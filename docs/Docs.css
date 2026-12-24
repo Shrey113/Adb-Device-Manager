@@ -595,6 +595,14 @@ body {
     margin: 0;
 }
 
+.feature-detail ul {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    color: var(--color-text-body);
+    line-height: 1.7;
+    font-size: 13px;
+}
+
 /* Feature Images */
 .image-wrapper {
     position: relative;

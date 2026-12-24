@@ -1,33 +1,39 @@
-# ⌨️ App Shortcuts — ADB Device Manager  
-All shortcuts in one combined .
+# App Shortcuts
 
-## 📌 Note  
-All shortcuts are **global hotkeys** and work even when the app is minimized.
+The default keys of ADB Device Manager. On the hotkey page of the app you can change each key or turn it off.
 
----
+## Note
 
-## 🔥 Complete Shortcut Table
-
-| Feature               | Shortcut                 | Description |
-|-----------------------|--------------------------|-------------|
-| Take Screenshot       | **Alt + Shift + D**      | Android-Dex. |
-| Screen Mirroring      | **Alt + S**              | Start screen mirroring. |
-| Audio Streaming       | **Alt + A**              | Stream device audio to PC. |
-| Input Control         | **Alt + I**              | Enable mouse & keyboard control. |
-| Desktop Mode          | **Alt + D**              | Launch Android desktop-style mode. |
-| Voice Assistant       | **Alt + V**              | Open the device voice assistant. |
-| Take Screenshot       | **Alt + Shift + S**      | Capture device screenshot. |
-| Power Toggle          | **Alt + P**              | Turn device screen on/off. |
-| Bluetooth Toggle      | **Alt + B**              | Toggle Bluetooth on device. |
-| Toggle App Window     | **Alt + O**              | Show/Hide ADB Device Manager window. |
-| Home Button           | **Alt + Home**           | Send Home action. |
-| Back Button           | **Alt + Back**           | Send Back action. |
-| Play/Pause Media      | **Alt + Space**          | Play or pause current media. |
-| Increase Volume       | **Alt + ↑ (Arrow Up)**   | Raise device volume. |
-| Decrease Volume       | **Alt + ↓ (Arrow Down)** | Lower device volume. |
-| Previous Track        | **Alt + ← (Left Arrow)** | Go to previous track. |
-| Next Track            | **Alt + → (Right Arrow)**| Skip to next track. |
+The keys are global and work in every program while ADB Device Manager runs. On Linux with Wayland they work only while the app window is in front.
 
 ---
 
+## All Shortcuts
 
+| Feature | Shortcut | Description |
+|---------|----------|-------------|
+| Screen mirroring | **Alt + S** | Start or stop screen mirroring |
+| Audio streaming | **Alt + A** | Play the sound of the phone on the PC |
+| Input control | **Alt + I** | Use the PC keyboard and mouse on the phone |
+| Desktop Mode | **Alt + Shift + D** | Open the app launcher |
+| Android Dex | **Alt + Shift + A** | Open Android Dex |
+| Open an app | **Alt + 1 to Alt + 9** | Open the phone app you gave this key |
+| Notifications | **Alt + N** | Show or hide the notifications |
+| Media controller | **Alt + M** | Show or hide the player |
+| Play or pause | **Alt + Space** | Play or pause the media on the phone |
+| Previous song | **Alt + Left** | Go to the previous song |
+| Next song | **Alt + Right** | Go to the next song |
+| Volume up | **Alt + Up** | Raise the volume of the phone |
+| Volume down | **Alt + Down** | Lower the volume of the phone |
+| Home | **Alt + Home** | Home on the phone |
+| Back | **Alt + Backspace** | Back on the phone |
+| Recent apps | **Alt + Page Up** | Open the recent apps on the phone |
+| Bluetooth | **Alt + B** | Turn Bluetooth on the phone on or off |
+| Screen capture | **Alt + Shift + S** | Open the screenshot tool |
+| App window | **Alt + O** | Show or hide the ADB Device Manager window |
+
+In Hyper-V Android, the key of an app also hides its window and shows it again. You can turn this off on the hotkey page.
+
+---
+
+[← Back to README](../README.md#official-documentation--resources)
