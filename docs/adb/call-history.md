@@ -1,25 +1,21 @@
-# 📞 Call History
+# Call History
 
-Retrieve and view call logs from your Android device.
+Read the call log of your phone and start calls from your PC.
 
 <img src="../../images/section_3/Call%20History.png" width="600">
 
 ## Features
 
-- **Complete Call Logs** — View incoming, outgoing, and missed calls
-- **Search & Filter** — Find specific calls quickly
-- **Date & Duration** — Full call details
-- **ADB Extraction** — Direct system access
+- **Call log**: incoming, outgoing, missed and rejected calls with date and length
+- **Search**: find a call by name or number
+- **Call**: start a call on the phone from the PC
 
-## Supported Data
+To see who is calling and to answer from the PC, use the [companion app](../app/calls.md).
 
-| Type | Description |
-|------|-------------|
-| Incoming | Received calls |
-| Outgoing | Made calls |
-| Missed | Unanswered calls |
-| Rejected | Declined calls |
+## Requirements
+
+- The phone connected over USB or wireless debugging
 
 ---
 
-[← Back to Documentation](../../README.md#-documentation)
+[← Back to README](../../README.md#official-documentation--resources)

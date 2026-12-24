@@ -1,34 +1,30 @@
-# 🔊 Audio Streaming
+# Audio Streaming
 
-Stream Android audio to Windows in real-time with ultra-low latency.
+Play the sound of your phone on your PC speakers.
 
 <img src="../../images/section_1/Audio%20Streaming.gif" width="600">
 
 ## Features
 
-- **Fast Mode** — Optimized for low latency playback
-- **High Mode** — Studio-quality sound output
-- **Perfect Sync** — Audio stays synchronized with screen mirroring
-- **System Audio Capture** — Streams all device audio
+- **Whole phone**: all sounds of the phone except calls
+- **Single app**: on Android 13 or newer, each app window in Desktop Mode can play its own sound
+- **Your own options**: set the bit rate, codec or buffer on the Scrcpy settings page
 
-## Audio Modes
+## If the Sound Breaks Up
 
-| Mode | Latency | Quality |
-|------|---------|---------|
-| Fast | ~50ms | Good |
-| High | ~150ms | Excellent |
+Use a USB cable, or add `--audio-buffer=100` to the audio options on the Scrcpy settings page.
 
 ## Keyboard Shortcut
 
 | Shortcut | Action |
 |----------|--------|
-| `Alt + A` | Toggle Audio Mirroring |
+| `Alt + A` | Turn audio streaming on or off |
 
 ## Requirements
 
-- Android 10+ for system audio capture
-- ADB connection (USB or Wi-Fi)
+- Android 11 or newer
+- The phone connected over USB or wireless debugging
 
 ---
 
-[← Back to Documentation](../../README.md#-documentation)
+[← Back to README](../../README.md#official-documentation--resources)

@@ -1,18 +1,17 @@
-# 💬 SMS (ADB)
+# SMS (ADB)
 
-Extract and view SMS messages from your Android device via ADB.
+Read and send messages over ADB, without the companion app.
 
 ## Features
 
-- **Message Extraction** — Pull SMS from device
-- **Conversation View** — Browse message threads
-- **Search** — Find specific messages
-- **No App Required** — Direct ADB access
+- **Conversations**: read your messages by contact
+- **Search**: find a message or a contact
+- **Send**: the message goes out through your phone and its SIM card
 
-## How It Works
+## Requirements
 
-ADB mode extracts SMS messages directly from the Android system database. This provides complete access to your message history without requiring any additional apps.
+- The phone connected over USB or wireless debugging
 
 ---
 
-[← Back to Documentation](../../README.md#-user-documentation)
+[← Back to README](../../README.md#official-documentation--resources)

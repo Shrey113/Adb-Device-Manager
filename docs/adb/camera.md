@@ -1,22 +1,29 @@
-# 📷 Camera View
+# Camera
 
-View the Android camera feed on Windows via ADB.
+Use the cameras of your phone on your PC.
 
 <img src="../../images/section_3/Remote%20Camera%20Access.png" width="600">
 
 ## Features
 
-- **Live Camera Feed** — Stream your phone camera to PC
-- **Webcam Mode** — Use your phone as a webcam
-- **Front/Back Switch** — Toggle between cameras
-- **Low Latency** — Real-time video streaming
+- **Live picture**: choose the camera, size, frame rate, quality and video format
+- **Webcam**: video call apps like Zoom, Meet and Teams can use the picture
+- **Tools**: torch, mirror, rotate and high speed video, if the phone has them
+- **Microphone**: send the sound of the phone microphone too
 
-## Use Cases
+## As a Webcam
 
-- Use as webcam for video calls
-- Security camera monitoring
-- Remote camera access
+| System | Works through |
+|--------|---------------|
+| Windows | OBS Virtual Camera or UnityCapture |
+| macOS | OBS |
+| Linux | v4l2loopback |
+
+## Requirements
+
+- Android 12 or newer
+- The phone connected over USB or wireless debugging
 
 ---
 
-[← Back to Documentation](../../README.md#-documentation)
+[← Back to README](../../README.md#official-documentation--resources)

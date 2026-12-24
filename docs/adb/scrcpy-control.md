@@ -1,12 +1,28 @@
-# Scrcpy Control
+# Scrcpy Settings
 
-## About
+Add your own scrcpy options for the tools of the app. The app comes with its own build of scrcpy 5.1.
 
-This feature provides a centralized interface to manage and customize the underlying Scrcpy commands used for **Screen Mirroring**, **Audio Streaming**, and **Input Control**.
+## Features
 
-Instead of relying on default settings, you can:
-- Customize the generated code and arguments for Scrcpy.
-- Fine-tune command parameters for performance or quality.
-- Manage how the Scrcpy process is initiated and controlled.
+- **Three groups**: one set of options each for screen mirroring, audio streaming and input control
+- **For each phone**: the options are saved for the phone and used the next time
+- **Command**: you see the options that the tool will use
 
-This gives you full transparency and control over exactly how your device is being mirrored and controlled via ADB.
+## Examples
+
+| Option | What it does |
+|--------|--------------|
+| `--max-size=1280` | Smaller picture for slow connections |
+| `--max-fps=60` | Limits the frame rate |
+| `--video-bit-rate=4M` | Lower quality, less data |
+| `--audio-buffer=100` | Steadier sound with more delay |
+
+All options are in the [scrcpy documentation](https://github.com/Genymobile/scrcpy).
+
+## Requirements
+
+- The phone connected over USB or wireless debugging
+
+---
+
+[← Back to README](../../README.md#official-documentation--resources)

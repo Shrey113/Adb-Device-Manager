@@ -1,18 +1,17 @@
-# 📇 Contacts (ADB)
+# Contacts (ADB)
 
-Extract and view contacts from your Android device via ADB.
+Look up the contacts of your phone over ADB, without the companion app.
 
 ## Features
 
-- **System-Level Extraction** — Direct access to contact database
-- **Search & Browse** — Find contacts quickly
-- **Export Support** — Save contacts to your PC
-- **No App Required** — Works without companion app
+- **Search**: find a contact by name or number
+- **Call and write**: start a call or a message from a contact
+- **Copy on the PC**: the app keeps the list on your PC so that it opens faster. Remove it with the stored data of the device
 
-## How It Works
+## Requirements
 
-ADB mode extracts contacts directly from the Android system. This provides complete access to your contact list without requiring any additional apps installed.
+- The phone connected over USB or wireless debugging
 
 ---
 
-[← Back to Documentation](../../README.md#-user-documentation)
+[← Back to README](../../README.md#official-documentation--resources)

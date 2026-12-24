@@ -1,29 +1,28 @@
-# 🪟 Desktop Mode
+# Desktop Mode
 
-Transform your Android into a full desktop experience with virtual display and multi-window control.
+Open phone apps in their own windows on your PC.
 
 <img src="../../images/section_1/Multi-App%20Running.gif" width="600">
 
 ## Features
 
-- **Virtual Display** — Create secondary Android displays on Windows
-- **Multi-Window** — Launch and control 2+ Android apps simultaneously
-- **Multi-Monitor** — Extend virtual Android windows across multiple monitors
-- **Independent Audio** — Each app window runs with separate audio channels
-- **True Multitasking** — Desktop-style productivity
+- **Launcher**: search all apps of your phone over your desktop. Your favorites come first
+- **Own screen**: each app runs on a virtual screen, so the phone stays free
+- **Window types**: normal, resizable or flex, with its own text size, and always on top if you want
+- **Own sound**: each window can play the sound of its app (Android 13 or newer)
+- **Quick start**: give an app a key from Alt + 1 to Alt + 9, or put a shortcut on your desktop
 
 ## Keyboard Shortcut
 
 | Shortcut | Action |
 |----------|--------|
-| `Alt + D` | Launch Desktop Mode |
+| `Alt + Shift + D` | Open the launcher |
 
-## Use Cases
+## Requirements
 
-- Run multiple productivity apps side-by-side
-- Extend your Android workspace to external monitors
-- Use Android apps in windowed mode on PC
+- Android 10 or newer
+- The phone connected over USB or wireless debugging
 
 ---
 
-[← Back to Documentation](../../README.md#-documentation)
+[← Back to README](../../README.md#official-documentation--resources)

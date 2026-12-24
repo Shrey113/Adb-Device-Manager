@@ -1,27 +1,26 @@
-# ⌨️ Input Control
+# Input Control
 
-Full keyboard, mouse, and gesture control for your Android device.
+Use your PC keyboard and mouse on the phone, without showing the phone screen on the PC.
 
 <img src="../../images/section_1/Keyboard%20%26%20Mouse%20Control.gif" width="600">
 
 ## Features
 
-- **Keyboard Input** — Type directly on Android from Windows keyboard
-- **Mouse Control** — Click, scroll, and drag with your mouse
-- **Touch Gestures** — Swipe, pinch, and multi-touch support
-- **Navigation Keys** — Home, Back, Recent apps buttons
-- **Media Keys** — Volume, play/pause control
+- **Keyboard**: type on the phone with your PC keyboard
+- **Mouse**: click, scroll and drag on the phone
+- **Phone keys**: Home, Back, recent apps and volume have their own hotkeys, see [all shortcuts](../shortcuts.md)
 
-## Keyboard Shortcuts
+## Keyboard Shortcut
 
 | Shortcut | Action |
 |----------|--------|
-| `Alt + I` | Toggle Input Control |
-| `Alt + H` | Home |
-| `Alt + B` | Back |
-| `Alt + R` | Recent Apps |
-| `Alt + Enter` | Toggle Fullscreen |
+| `Alt + I` | Turn input control on or off |
+
+## Requirements
+
+- The phone connected over USB or wireless debugging
+- On some brands: "USB debugging (Security settings)" turned on in the developer options
 
 ---
 
-[← Back to Documentation](../../README.md#-documentation)
+[← Back to README](../../README.md#official-documentation--resources)

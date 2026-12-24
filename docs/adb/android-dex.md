@@ -1,31 +1,26 @@
-# 🖥️ Android Dex
+# Android Dex
 
-Desktop-style Android experience inside ADB Device Manager — fast, smooth, and inspired by Samsung Dex.
+A desktop made of your phone apps, in its own window on your PC.
 
 <img src="../../images/section_1/Android%20Dex.gif" width="600">
 
 ## Features
 
-- **Auto APK Install** — Automatically installs android_clone.apk
-- **Full Input Support** — Gestures, navigation keys, and media events
-- **Keyboard & Mouse** — Complete desktop-style control
-- **Multi-Window** — Run multiple Android apps simultaneously
-- **Virtual Display** — 1080p to 4K resolution support
-
-## Performance Modes
-
-| Mode | Codec | FPS | Quality |
-|------|-------|-----|---------|
-| Fast | H.264 | ~60 | Low latency |
-| Normal | H.264 | ~90 | Balanced |
-| High | H.265 | ~120 | High quality |
+- **Default Android Dex**: works on most phones. The app downloads it from the [Android-Dex project](https://github.com/Shrey113/Android-Dex) the first time you open it and shows when there is a new version
+- **Samsung Dex**: uses the DeX of your Samsung phone on a virtual screen
+- **Screen sizes for Samsung Dex**: 1600x900, 1920x1080, 2560x1440, 3840x2160 or a size you enter
+- **Keyboard and mouse**: use the ones of your PC
 
 ## Keyboard Shortcut
 
 | Shortcut | Action |
 |----------|--------|
-| `Alt + Shift + D` | Launch Android Dex |
+| `Alt + Shift + A` | Open Android Dex |
+
+## Requirements
+
+- The phone connected over USB or wireless debugging
 
 ---
 
-[← Back to Documentation](../../README.md#-documentation)
+[← Back to README](../../README.md#official-documentation--resources)

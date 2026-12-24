@@ -1,27 +1,27 @@
-# 📲 Screen Mirroring
+# Screen Mirroring
 
-Real-time Android screen mirroring powered by **scrcpy**.
+See and control your phone screen in a window on your PC. Powered by **scrcpy**.
 
 <img src="../../images/section_1/Screen%20Mirroring.gif" width="600">
 
 ## Features
 
-- **USB & Wi-Fi Support** — Connect via USB cable or wireless ADB
-- **Ultra-Low Latency** — Optimized for 60 FPS smooth playback
-- **Dynamic Resolution** — Auto-adjusts bitrate and resolution
-- **Full Input Control** — Mouse, keyboard, and touch events
+- **Cable or Wi-Fi**: works over USB and over wireless debugging
+- **Control**: mouse, keyboard and scrolling
+- **Clipboard**: copy on one side and paste on the other
+- **Your own options**: change size, frame rate and quality on the [Scrcpy settings](scrcpy-control.md) page
 
 ## Keyboard Shortcut
 
 | Shortcut | Action |
 |----------|--------|
-| `Alt + S` | Start Screen Mirroring |
+| `Alt + S` | Turn screen mirroring on or off |
 
 ## Requirements
 
-- ADB debugging enabled on Android device
-- USB cable or Wi-Fi connection on same network
+- Android 5.0 or newer
+- The phone connected over USB or wireless debugging
 
 ---
 
-[← Back to Documentation](../../README.md#-documentation)
+[← Back to README](../../README.md#official-documentation--resources)
