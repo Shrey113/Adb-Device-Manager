@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report an issue with the ADB Device Manager Windows app or Android companion app
+about: Report an issue with the ADB Device Manager desktop app or the Android companion app
 title: ''
 labels: bug
 assignees: ''
@@ -37,12 +37,13 @@ What you expected to happen instead.
 
 ---
 
-## 💻 Windows System Information
+## 💻 PC Information
 Please complete the following details:
 
-- Windows Version: (e.g., Windows 11 23H2)
-- App Version (.exe): (e.g., v1.1-prebuild)
-- Connection Type: USB / Wi-Fi
+- System: (e.g., Windows 11 24H2, Ubuntu 24.04, macOS 15)
+- App Version: (e.g., 2.0)
+- Package: (e.g., setup, portable, Microsoft Store, .deb, .dmg)
+- Connection Type: USB / Wireless debugging / Companion app
 - Firewall or Antivirus Enabled? (Yes / No)
 
 ---
@@ -52,9 +53,10 @@ Please complete the following:
 
 - Device Model: (e.g., Pixel 8, Samsung S21)
 - Android Version: (e.g., Android 14)
-- App Version (.apk): (e.g., v1.1-prebuild)
+- Companion App Version, if installed: (e.g., 2.0)
 - USB Debugging Enabled? (Yes / No)
 - Using App Mode or ADB Mode?
+- Problem with Android on your PC? Hyper-V Android or Google Android Emulator, and the Android version
 
 ---
 

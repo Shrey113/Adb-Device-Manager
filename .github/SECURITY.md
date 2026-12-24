@@ -1,6 +1,6 @@
 # 🔐 Security Policy
 
-ADB Device Manager 2 is distributed as a compiled binary (.exe / .apk).  
+ADB Device Manager is distributed as finished packages for Windows, Linux, macOS and Android.  
 The project is not open-source, and security updates are delivered through new releases.
 
 ---
@@ -8,9 +8,9 @@ The project is not open-source, and security updates are delivered through new r
 ## 🛡 Supported Versions
 We only support the **latest public release** of the application.
 
-[For more](https://shrey113.github.io/Adb-Device-Manager-2/docs/Docs.html#security-privacy)
+[For more](https://shrey113.github.io/Adb-Device-Manager/docs/Docs.html#security-privacy)
 
-Older versions may contain bugs or security issues and should be updated immediately.
+Older versions may contain bugs or security issues so please update.
 
 | Version | Status              |
 |--------|----------------------|
@@ -21,11 +21,13 @@ Older versions may contain bugs or security issues and should be updated immedia
 
 ## 🐞 Reporting a Security Issue
 
-If you believe you’ve found a security vulnerability in the Windows app or Android companion:
+If you believe you’ve found a security vulnerability in the desktop app or the Android companion app:
 
-🐞 Issues: https://github.com/Shrey113/Adb-Device-Manager-2/issues
+Please do not write the details in a public issue. Open an issue that only says you found a security problem, and we will agree on a private way to send them:
 
-Please include:
+🐞 Issues: https://github.com/Shrey113/Adb-Device-Manager/issues
+
+Have this ready:
 
 - A description of the issue  
 - Steps to reproduce  
@@ -33,7 +35,7 @@ Please include:
 - Your device and OS information  
 
 We take security seriously.  
-Valid reports will be reviewed quickly, and fixes will be released in upcoming updates.
+We check valid reports and fix them in a new release.
 
 ---
 

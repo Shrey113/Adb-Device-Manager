@@ -1,8 +1,10 @@
-# 🧠 Pull Request — ADB Device Manager 2
+# 🧠 Pull Request — ADB Device Manager
+
+> This repository has the website, guides and releases. The source code of the app is not here.
 
 ## 📋 Summary
 <!-- Briefly describe what this PR does -->
-_Example: Added multi-device ADB pairing support for Windows build._
+_Example: Fixed a wrong download link in the installation guide._
 
 ---
 
@@ -25,18 +27,16 @@ Fixes # (issue number)
 
 ## ⚙️ Changes Introduced
 <!-- Describe what’s been modified -->
-- Added new `AudioRouter` sync logic for Android <-> Windows  
-- Improved `Scrcpy_Control_Service` state handling  
-- Updated UI icons and animations for feature cards  
+- Fixed the link on the Linux download page  
+- Updated the list of shortcuts  
 
 ---
 
 ## 🧪 How to Test
 <!-- Step-by-step testing instructions -->
-1. Run `flutter run -d windows`  
-2. Connect Android device via USB or Wi-Fi  
-3. Verify that ADB and App Mode toggle correctly  
-4. Confirm new tool icons and status indicators appear as expected  
+1. Open the changed page in a browser  
+2. Check the text and the links  
+3. Check the page in the light and the dark theme  
 
 ---
 
@@ -48,7 +48,7 @@ _Add screenshots here_
 
 ## ✅ Checklist
 - [ ] My code follows the project’s [Code of Conduct](./CODE_OF_CONDUCT.md)  
-- [ ] I’ve tested my changes on Windows and Android  
+- [ ] I’ve checked my changes in a browser  
 - [ ] I’ve updated the documentation where necessary  
 - [ ] I’ve added meaningful commit messages  
 - [ ] My PR title follows the format: `type: short description`

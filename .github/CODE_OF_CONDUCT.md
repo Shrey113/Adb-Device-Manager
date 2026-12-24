@@ -1,6 +1,6 @@
 # Code of Conduct
 
-ADB Device Manager 2 is a closed-source software project that provides binaries (.exe and .apk) for end users.
+ADB Device Manager is a closed-source project. This repository has the releases for Windows, Linux, macOS and Android, and the guides.
 
 We do not accept code contributions or pull requests.  
 This document simply outlines how users should communicate respectfully when requesting support or reporting issues.
@@ -13,7 +13,7 @@ When contacting support or opening an issue:
 
 ## Support Contact
 If you need help, please use:
-🐞 Issues: https://github.com/Shrey113/Adb-Device-Manager-2/issues
+🐞 Issues: https://github.com/Shrey113/Adb-Device-Manager/issues
 
 ## Purpose
 This is not a community-driven open-source project.  
