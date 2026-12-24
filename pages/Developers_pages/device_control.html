@@ -38,14 +38,12 @@
                 <div class="hero-text">
                     <h1>Device Control<br>Service</h1>
                     <p class="hero-desc">
-                        Granular control over device interaction subsystems. Independently manage screen mirroring,
-                        audio
-                        forwarding, and input peripherals.
+                        Screen, sound and input are three separate tools. You can use one, two or all of them at the same time.
                     </p>
                     <div class="tech-stack-pills">
-                        <span class="pill">Scrcpy_Control_Service</span>
-                        <span class="pill">Dart Stream/Process</span>
-                        <span class="pill">Low Latency</span>
+                        <span class="pill">scrcpy 5.1</span>
+                        <span class="pill">Own Process for Each Tool</span>
+                        <span class="pill">ADB Mode</span>
                     </div>
                 </div>
 
@@ -82,21 +80,21 @@
                         <span class="status-toggle">Toggle</span>
                     </div>
                     <p class="service-desc">
-                        High-performance visual mirroring with configurable bitrate and resolution scaling.
+                        Shows the phone screen in a window and lets you control it.
                     </p>
                     <div class="feature-list">
                         <div class="feature-item">
-                            <span class="check">✓</span> <span>H.264/H.265 Decoding</span>
+                            <span class="check">✓</span> <span>H.264, H.265 or AV1</span>
                         </div>
                         <div class="feature-item">
-                            <span class="check">✓</span> <span>Stateless Window Management</span>
+                            <span class="check">✓</span> <span>Your own scrcpy options</span>
                         </div>
                         <div class="feature-item">
-                            <span class="check">✓</span> <span>Frame Buffer Optimization</span>
+                            <span class="check">✓</span> <span>Shared clipboard</span>
                         </div>
                     </div>
                     <div class="code-preview">
-                        <code>toggleScreenMirror(device)</code>
+                        <code>toggleMirroring(device)</code>
                     </div>
                 </div>
 
@@ -108,21 +106,21 @@
                         <span class="status-toggle">Toggle</span>
                     </div>
                     <p class="service-desc">
-                        Independent audio stream processing using Opus codec for ultra-low latency.
+                        Plays the sound of the phone without a window. Needs Android 11 or newer.
                     </p>
                     <div class="feature-list">
                         <div class="feature-item">
-                            <span class="check">✓</span> <span>Opus Codec (192Kbps)</span>
+                            <span class="check">✓</span> <span>--no-window</span>
                         </div>
                         <div class="feature-item">
-                            <span class="check">✓</span> <span>No-Video Mode</span>
+                            <span class="check">✓</span> <span>--no-power-on</span>
                         </div>
                         <div class="feature-item">
-                            <span class="check">✓</span> <span>Buffer Config (10ms-50ms)</span>
+                            <span class="check">✓</span> <span>Sound of one app (Android 13+)</span>
                         </div>
                     </div>
                     <div class="code-preview">
-                        <code>toggleAudioControl(device)</code>
+                        <code>toggleAudio(device)</code>
                     </div>
                 </div>
 
@@ -134,22 +132,21 @@
                         <span class="status-toggle">Toggle</span>
                     </div>
                     <p class="service-desc">
-                        UHID-based peripheral injection for seamless mouse and keyboard control without physical
-                        connection.
+                        Uses the mouse and keyboard of the PC on the phone, without showing its screen.
                     </p>
                     <div class="feature-list">
                         <div class="feature-item">
-                            <span class="check">✓</span> <span>UHID Mouse Injection</span>
+                            <span class="check">✓</span> <span>UHID keyboard and mouse (-K -M)</span>
                         </div>
                         <div class="feature-item">
-                            <span class="check">✓</span> <span>Keyboard Event Mapping</span>
+                            <span class="check">✓</span> <span>--no-video</span>
                         </div>
                         <div class="feature-item">
-                            <span class="check">✓</span> <span>Shortcut Modifiers</span>
+                            <span class="check">✓</span> <span>--no-audio</span>
                         </div>
                     </div>
                     <div class="code-preview">
-                        <code>toggleInputControl(device)</code>
+                        <code>toggleControl(device)</code>
                     </div>
                 </div>
 
@@ -157,7 +154,7 @@
 
             <!-- Implementation Details -->
             <section class="implementation-section">
-                <h2 class="section-title">Backend Implementation</h2>
+                <h2 class="section-title">How It Works</h2>
                 <div class="impl-container">
                     <div class="impl-sidebar">
                         <div class="step-dot active">1</div>
@@ -168,20 +165,16 @@
                     </div>
                     <div class="impl-content">
                         <div class="impl-step">
-                            <h3>Process Management</h3>
-                            <p>Each service runs in an isolated <code>Process.start()</code> instance. This prevents a
-                                crash in one subsystem (e.g., Audio) from affecting others (e.g., Screen Mirroring).</p>
+                            <h3>One Process for Each Tool</h3>
+                            <p>Each tool runs in its own scrcpy process. If one stops, the others go on.</p>
                         </div>
                         <div class="impl-step">
-                            <h3>State Broadcasting</h3>
-                            <p>A central <code>ValueNotifier</code> emits real-time state changes for UI updates across
-                                the application.</p>
-                            <div class="code-mini">StateNotifier&lt;Map&lt;String, bool&gt;&gt;</div>
+                            <h3>State</h3>
+                            <p>The app knows for each phone which tools run, and shows it in its window and in the companion app.</p>
                         </div>
                         <div class="impl-step">
-                            <h3>Resource Cleanup</h3>
-                            <p>Strict <code>exitCode</code> listeners ensure PID termination and resource release when
-                                services are toggled off.</p>
+                            <h3>End</h3>
+                            <p>When you turn a tool off or the phone disconnects, its process ends.</p>
                         </div>
                     </div>
                 </div>

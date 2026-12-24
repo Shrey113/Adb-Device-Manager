@@ -38,11 +38,10 @@
                 <div class="hero-content">
                     <h1>Device<br>Connectivity</h1>
                     <p class="hero-desc">
-                        The gateway to device management. Choose between the standard <strong>ADB Protocol</strong> for
-                        engineering control or the <strong>Companion App</strong> for seamless wireless integration.
+                        Connect a phone with <strong>ADB</strong>, with the <strong>companion app</strong>, or with both.
                     </p>
                     <div class="tech-stack-pills">
-                        <span class="pill">Mdns Service</span>
+                        <span class="pill">mDNS</span>
                         <span class="pill">TCP/IP</span>
                     </div>
                 </div>
@@ -50,7 +49,7 @@
                     <div class="connection-diagram">
                         <div class="node pc-node">
                             <span class="icon">💻</span>
-                            <span class="label">Windows</span>
+                            <span class="label">PC</span>
                         </div>
                         <div class="lines">
                             <div class="line adb-line"><span>ADB</span></div>
@@ -103,9 +102,9 @@
                             <div class="card-icon">📷</div>
                             <div class="card-content">
                                 <h3>QR Quick-Connect</h3>
-                                <p>Scan-to-pair functionality. Parses payload automatically.</p>
+                                <p>Scan the code on the PC with the wireless debugging page of the phone.</p>
                                 <div class="tag-row">
-                                    <span class="tag">Zero-Config</span>
+                                    <span class="tag">Android 11+</span>
                                     <span class="tag">Fast</span>
                                 </div>
                             </div>
@@ -115,10 +114,10 @@
                         <div class="feature-card">
                             <div class="card-icon">🔌</div>
                             <div class="card-content">
-                                <h3>USB Tethering</h3>
-                                <p>Legacy wired connection with auto-initialization.</p>
+                                <h3>USB Cable</h3>
+                                <p>Turn on USB debugging and allow the PC on the phone. The app finds the phone by itself.</p>
                                 <div class="tag-row">
-                                    <span class="tag">Fallback</span>
+                                    <span class="tag">All Versions</span>
                                     <span class="tag">Stable</span>
                                 </div>
                             </div>
@@ -132,7 +131,7 @@
                             <span class="term-title">Developer Direct Connect</span>
                         </div>
                         <div class="terminal-body">
-                            <p class="comment"># Bypass pairing UI for known IPs</p>
+                            <p class="comment"># Connect to a known address</p>
                             <div class="code-line">
                                 <span class="cmd">adb connect</span>
                                 <span class="arg">&lt;device_ip_address&gt;</span>
@@ -140,8 +139,8 @@
                             <div class="assumption-box">
                                 <strong>⚠️ Pre-requisites:</strong>
                                 <ul>
-                                    <li>Device in Debug Mode</li>
-                                    <li>Port 5555 Open</li>
+                                    <li>USB debugging is on</li>
+                                    <li>ADB over TCP/IP is on (port 5555)</li>
                                 </ul>
                             </div>
                         </div>
@@ -159,7 +158,7 @@
                         </div>
                         <div class="track-info">
                             <h2>App Mode</h2>
-                            <p>Companion App Wireless Bridge.</p>
+                            <p>The companion app over your local network.</p>
                         </div>
                     </div>
 
@@ -169,7 +168,7 @@
                             <div class="card-icon">🌐</div>
                             <div class="card-content">
                                 <h3>Companion Bridge</h3>
-                                <p>Proprietary TCP/HTTP handshake protocol.</p>
+                                <p>The phone finds the PC and connects over HTTP, WebSocket and TCP.</p>
                                 <ul class="specs-list">
                                     <span class="tag">Auto-Discovery</span>
                                     <span class="tag">Auto-Connect</span>
@@ -182,9 +181,9 @@
                             <div class="card-icon">📲</div>
                             <div class="card-content">
                                 <h3>Installation</h3>
-                                <p>Integrated deep-linking and QR generation to fetch the companion app.</p>
+                                <p>The desktop app installs the companion app over ADB, or shows a QR code for it.</p>
                                 <ul class="specs-list">
-                                    <span class="tag">Deep-Linking</span>
+                                    <span class="tag">ADB</span>
                                     <span class="tag">QR-Code</span>
                                 </ul>
                             </div>
@@ -193,8 +192,8 @@
 
                     <div class="info-widget">
                         <div class="widget-icon">💡</div>
-                        <p><strong>Did you know?</strong> App Mode can bypass some ADB restrictions by acting as a
-                            normal network client.</p>
+                        <p><strong>Did you know?</strong> App Mode works without USB debugging. It is not encrypted, so use it
+                            only in networks you trust.</p>
                     </div>
                 </section>
 

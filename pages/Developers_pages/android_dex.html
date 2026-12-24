@@ -38,13 +38,12 @@
                 <div class="hero-content">
                     <h1>Desktop<br>Experience</h1>
                     <p class="hero-desc">
-                        Transform your device into a powerhouse. A full desktop environment simulation mirroring Android
-                        DeX, with multi-window support and advanced audio routing.
+                        A desktop made of your phone apps, in its own window on the PC. It uses the separate project Android-Dex, or DeX from a Samsung phone.
                     </p>
                     <div class="tech-stack-pills">
-                        <span class="pill">lib/Android_Dex/</span>
-                        <span class="pill">Fullscreen</span>
-                        <span class="pill">Launcher Integration</span>
+                        <span class="pill">Android-Dex</span>
+                        <span class="pill">Samsung DeX</span>
+                        <span class="pill">ADB Mode</span>
                     </div>
                 </div>
                 <div class="hero-visual-dex">
@@ -58,156 +57,141 @@
 
             <!-- Workflow Visualizer: Vertical Tech Pipeline -->
             <div class="workflow-container">
-                <h2 class="section-title">Execution Pipeline</h2>
+                <h2 class="section-title">How It Starts</h2>
                 <div class="vertical-pipeline">
-
-                    <!-- Step 1: Handshake -->
                     <div class="v-step">
                         <div class="v-marker"></div>
                         <div class="v-content">
                             <div class="step-header">
                                 <span class="step-num">01</span>
-                                <h3>Package Verification</h3>
+                                <h3>Choose the Type</h3>
                             </div>
-                            <p>ADB verifies the helper package existence & status.</p>
+                            <p>Default Android Dex works on most phones. Samsung Dex needs a Samsung phone with DeX.</p>
                             <div class="code-block-mini">
-                                <code>adb shell cmd package resolve-activity com.example.android_clone</code>
+                                <code>Alt + Shift + A</code>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Step 2: Display Injection -->
                     <div class="v-step">
                         <div class="v-marker"></div>
                         <div class="v-content">
                             <div class="step-header">
                                 <span class="step-num">02</span>
-                                <h3>Virtual Display Injection</h3>
+                                <h3>Get Android Dex</h3>
                             </div>
-                            <p>Spawns a secondary display surface managed by Scrcpy. It can change according to the
-                                selected mode.</p>
+                            <p>The first time, the app downloads it from its GitHub release page. Later it shows when there is a new version.</p>
                             <div class="code-block-mini">
-                                <code>scrcpy --new-display=1920x1080/280 -f --start-app=com.example.android_clone  --no-audio --window-title=AndroidDex</code>
+                                <code>github.com/Shrey113/Android-Dex</code>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Step 3: Input Bridge -->
                     <div class="v-step">
                         <div class="v-marker"></div>
                         <div class="v-content">
                             <div class="step-header">
                                 <span class="step-num">03</span>
-                                <h3>Input Service Handshake</h3>
+                                <h3>Default Android Dex</h3>
                             </div>
-                            <p>Enables the accessibility service for touch injection.</p>
+                            <p>The app starts Android Dex as its own program and tells it which phone to use.</p>
                             <div class="code-block-mini">
-                                <code>adb shell settings put secure enabled_accessibility_services ...GlobalTouchService</code>
+                                <code>--auto-start=&lt;device&gt;</code>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Step 4: Session Loop -->
                     <div class="v-step">
                         <div class="v-marker"></div>
                         <div class="v-content">
                             <div class="step-header">
                                 <span class="step-num">04</span>
-                                <h3>Event Loop & Audio</h3>
+                                <h3>Samsung Dex</h3>
                             </div>
-                            <p>Establishes TCP socket for real-time control events.</p>
-                            <div class="data-badge-row">
-                                <span class="d-badge">TCP: 5555</span>
-                                <span class="d-badge">Audio: H.265</span>
-                                <span class="d-badge">Input: HID</span>
+                            <p>The app opens a virtual screen with scrcpy, and the phone shows DeX on it.</p>
+                            <div class="code-block-mini">
+                                <code>scrcpy -s &lt;device&gt; --new-display=1920x1080/200 --window-title="Samsung DeX (My phone)"</code>
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
 
             <!-- Technical Specifications Grid -->
             <div class="features-grid spec-grid">
 
-                <!-- Performance Profiles -->
+                <!-- Screen Sizes -->
                 <div class="feature-card large-card perf-card">
                     <div class="card-header">
-                        <span class="icon-box">⚡</span>
-                        <h3>Performance Profiles</h3>
+                        <span class="icon-box">🖥️</span>
+                        <h3>Screen Sizes for Samsung Dex</h3>
                     </div>
                     <table class="spec-table">
                         <thead>
                             <tr>
-                                <th>Profile</th>
-                                <th>Res/FPS</th>
-                                <th>Encoder</th>
-                                <th>Bitrate</th>
+                                <th>Size</th>
+                                <th>Good For</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Fast</strong></td>
-                                <td>1080p / 60</td>
-                                <td><span class="arg-pill">h264</span></td>
-                                <td>4M</td>
+                                <td><strong>1600x900</strong></td>
+                                <td>Small screens</td>
                             </tr>
                             <tr>
-                                <td><strong>Normal</strong></td>
-                                <td>1080p / 90</td>
-                                <td><span class="arg-pill">h264</span></td>
-                                <td>Default</td>
+                                <td><strong>1920x1080</strong></td>
+                                <td>Full HD, the usual choice</td>
                             </tr>
                             <tr>
-                                <td><strong>High</strong></td>
-                                <td>1080p / 120</td>
-                                <td><span class="arg-pill">h265</span></td>
-                                <td>40M</td>
+                                <td><strong>2560x1440</strong></td>
+                                <td>QHD monitors</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3840x2160</strong></td>
+                                <td>4K monitors and fast connections</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Your own size</strong></td>
+                                <td>Any width, height and text size</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
-                <!-- Input Mapping -->
+                <!-- Shortcuts -->
                 <div class="feature-card input-map-card">
                     <div class="card-header">
-                        <span class="icon-box">🎮</span>
-                        <h3>Input Bridge Map</h3>
+                        <span class="icon-box">⌨️</span>
+                        <h3>Shortcuts</h3>
                     </div>
                     <div class="input-map">
                         <div class="key-combo">
-                            <span class="k-box">Alt</span> + <span class="k-box">Shift</span> + <span
-                                class="k-box">D</span>
+                            <span class="k-box">Alt</span> + <span class="k-box">Shift</span> + <span class="k-box">A</span>
                             <span class="arrow">➜</span>
-                            <span class="action">Launch Dex</span>
+                            <span class="action">Open Android Dex</span>
                         </div>
                         <div class="key-combo">
-                            <span class="k-box">Ctrl</span> + <span class="k-box">H</span>
+                            <span class="k-box">Alt</span> + <span class="k-box">Home</span>
                             <span class="arrow">➜</span>
-                            <span class="action">Go Home</span>
+                            <span class="action">Home</span>
                         </div>
                         <div class="key-combo">
-                            <span class="k-box">Ctrl</span> + <span class="k-box">B</span>
+                            <span class="k-box">Alt</span> + <span class="k-box">Backspace</span>
                             <span class="arrow">➜</span>
-                            <span class="action">Go Back</span>
+                            <span class="action">Back</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Integration Architecture -->
+                <!-- One phone, one session -->
                 <div class="feature-card desktop-integration">
                     <div class="card-header">
-                        <span class="icon-box">�</span>
-                        <h3>Scrcpy Arg Injection</h3>
+                        <span class="icon-box">📱</span>
+                        <h3>More Than One Phone</h3>
                     </div>
-                    <p>Runtime argument construction based on selected profile.</p>
+                    <p>Each phone has its own session, type and screen size. You can use Android Dex with several phones at the same time.</p>
                     <div class="code-snippet-card">
-                        <code>--display-ime-policy=local</code><br>
-                        <code>--no-vd-system-decorations</code><br>
-                        <code>--shortcut-mod=lctrl</code>
+                        <code>useSamsungDex</code><br>
+                        <code>samsungDexResolution</code>
                     </div>
                 </div>
-
             </div>
         </main>
     </div>

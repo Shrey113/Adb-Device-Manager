@@ -38,13 +38,12 @@
                 <div class="hero-text">
                     <h1>Device Camera<br>Mirroring</h1>
                     <p class="hero-desc">
-                        Direct video feed access from device camera hardware. Supports high-speed capture, multiple
-                        resolutions, and physical camera selection via Scrcpy V2+.
+                        Shows the camera of the phone on the PC, or uses it as a webcam. Needs Android 12 or newer.
                     </p>
                     <div class="tech-stack-pills">
-                        <span class="pill">Scrcpy V2+</span>
-                        <span class="pill">Video4Linux2</span>
-                        <span class="pill">H.264/AVC</span>
+                        <span class="pill">scrcpy 5.1</span>
+                        <span class="pill">Webcam</span>
+                        <span class="pill">Android 12+</span>
                     </div>
                 </div>
 
@@ -68,7 +67,7 @@
                         </svg>
                     </div>
                     <h3>Multi-Resolution</h3>
-                    <p>Dynamic resolution switching from 176x144 up to 4K (4096x3072) based on hardware capability.</p>
+                    <p>All sizes that the camera of the phone offers.</p>
                 </div>
 
                 <div class="feature-card">
@@ -79,7 +78,7 @@
                         </svg>
                     </div>
                     <h3>High FPS Capture</h3>
-                    <p>Support for high-speed capture modes (60, 120, 240, 480 fps) for supported resolutions.</p>
+                    <p>High speed video with 120 frames per second or more, if the phone has it.</p>
                 </div>
 
                 <div class="feature-card">
@@ -91,8 +90,7 @@
                         </svg>
                     </div>
                     <h3>Source Selection</h3>
-                    <p>Toggle between back and front-facing cameras with ID-based selection (Camera 0, Camera 1, etc.).
-                    </p>
+                    <p>Front, back and other cameras of the phone, with torch, mirror and rotate.</p>
                 </div>
             </div>
 
@@ -180,7 +178,7 @@
                         <span class="arg">--camera-id=0</span>
                         <span class="arg">--camera-size=1920x1080</span>
                         <span class="arg">--camera-fps=60</span>
-                        <span class="arg">--window-title="Camera 0"</span>
+                        <span class="arg">--camera-torch</span>
                     </div>
                 </div>
             </section>

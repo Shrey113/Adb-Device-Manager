@@ -38,31 +38,29 @@
                 <div class="hero-text">
                     <h1>Live Sync<br>Engine</h1>
                     <p class="hero-desc">
-                        Advanced IPC architecture using secondary executables for dedicated socket bridging.
-                        Facilitates high-performance, bidirectional event streaming between Android services and
-                        Windows.
+                        Two connections between the companion app and the desktop app: one for the media player and one for notifications.
                     </p>
                     <div class="tech-stack-pills">
-                        <span class="pill">ADB Intent Trigger</span>
-                        <span class="pill">Reverse TCP Socket</span>
-                        <span class="pill">Lifecycle Binding</span>
+                        <span class="pill">TCP 9632 and 9633</span>
+                        <span class="pill">JSON Lines</span>
+                        <span class="pill">App Mode</span>
                     </div>
                 </div>
 
                 <div class="process-visual">
                     <div class="proc-node main-proc">
                         <span class="proc-icon">⚡</span>
-                        <span class="proc-name">adb_devices.exe</span>
+                        <span class="proc-name">Desktop App</span>
                     </div>
-                    <div class="proc-arrow">Spawns</div>
+                    <div class="proc-arrow">Listens</div>
                     <div class="child-processes">
                         <div class="proc-node child-proc media-proc">
                             <span class="proc-icon">🎵</span>
-                            <span class="proc-name">media_server.exe</span>
+                            <span class="proc-name">Media 9632</span>
                         </div>
                         <div class="proc-node child-proc notif-proc">
                             <span class="proc-icon">🔔</span>
-                            <span class="proc-name">notification_server.exe</span>
+                            <span class="proc-name">Notifications 9633</span>
                         </div>
                     </div>
                 </div>
@@ -72,78 +70,49 @@
             <section class="tech-architecture">
                 <div class="arch-container">
                     <div class="arch-box execution-flow">
-                        <h3><span class="icon">⚙️</span> Process Lifecycle & Initialization</h3>
+                        <h3><span class="icon">⚙️</span> How the Connection Works</h3>
                         <p>
-                            To maintain stability and non-blocking UI in the main application, media and notification
-                            listeners are offloaded to separate child processes.
+                            The desktop app itself opens both ports. Older versions used separate programs for this.
                         </p>
                         <br>
                         <div class="timeline-steps">
-                            <!-- Step 1 -->
                             <div class="step">
                                 <span class="step-num">01</span>
                                 <div class="step-content">
-                                    <h4>Process Orchestration</h4>
-                                    <p>The main engine <code>adb_devices.exe</code> spawns two dedicated
-                                        child executables: <strong><code>media_server.exe</code></strong>
-                                        and <strong><code>notification_server.exe</code></strong> <br>
-                                        This isolation ensures the main UI remains non-blocking.</p>
+                                    <h4>The PC Listens</h4>
+                                    <p>When the desktop app starts, it opens port <code>9632</code> for media and port <code>9633</code> for notifications.</p>
                                 </div>
                             </div>
-
-                            <!-- Step 2 -->
                             <div class="step">
                                 <span class="step-num">02</span>
                                 <div class="step-content">
-                                    <h4>Socket Initialization</h4>
-                                    <p>Both child processes immediately initialize their own independent <strong>TCP
-                                            Socket Servers</strong> on distinct ports and enter a listening state,
-                                        awaiting incoming connections.</p>
+                                    <h4>The Phone Connects</h4>
+                                    <p>The companion app connects to both ports as soon as it knows the PC. Its first message has the ID of the phone.</p>
                                 </div>
                             </div>
-
-                            <!-- Step 3 -->
                             <div class="step">
                                 <span class="step-num">03</span>
                                 <div class="step-content">
-                                    <h4>Android Handshake Trigger</h4>
-                                    <p>
-                                        Once the Windows application is ready and listening, it sends explicit
-                                        handshake commands to the Android device. These commands instruct the
-                                        Android background services to establish socket connections and begin
-                                        streaming data.
-                                    </p>
-                                    <code class="cmd-block">http://$android_ip:$port/start_socket_io_for_media_sessions
-http://$android_ip:$port/start_socket_io_for_notifications</code>
+                                    <h4>Full List First</h4>
+                                    <p>The phone sends all notifications and players once, and then only changes. Each message is one line of JSON.</p>
                                 </div>
                             </div>
-
-
-                            <!-- Step 4 -->
                             <div class="step">
                                 <span class="step-num">04</span>
                                 <div class="step-content">
-                                    <h4>Reverse Connection</h4>
-                                    <p>Android receives the request and immediately establishes a <strong>TCP
-                                            Connection</strong> back to the respective sub-executable (Media → Media
-                                        Server, Notif → Notif Server).</p>
+                                    <h4>Commands Go Back</h4>
+                                    <p>Play, seek, reply and dismiss use the same connection.</p>
                                 </div>
                             </div>
-
-                            <!-- Step 5 -->
                             <div class="step">
                                 <span class="step-num">05</span>
                                 <div class="step-content">
-                                    <h4>Auto-Optimization & Lifecycle</h4>
-                                    <p><strong>Fail-Safe Closure:</strong> If the device disconnects, goes offline, or
-                                        detects a network change (e.g., WiFi switch), the connection is automatically
-                                        terminated on both sides. The Windows executables self-close to free up system
-                                        resources instantly.</p>
+                                    <h4>The Phone Leaves</h4>
+                                    <p>When the connection ends, the player and notifications of this phone go away on the PC. The phone connects again by itself when the PC is back.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
-
                 </div>
             </section>
 
@@ -168,7 +137,8 @@ http://$android_ip:$port/start_socket_io_for_notifications</code>
                             </div>
                             <div class="json-box">
                                 <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"notification"</span>,
-<span class="j-key">"notification_id"</span>: <span class="j-str">"pkg|title|text"</span>,
+<span class="j-key">"notification_id"</span>: <span class="j-str">"..."</span>,
+<span class="j-key">"app_package_name"</span>: <span class="j-str">"com.whatsapp"</span>,
 <span class="j-key">"app_name"</span>: <span class="j-str">"WhatsApp"</span>,
 <span class="j-key">"title"</span>: <span class="j-str">"Meta AI"</span>,
 <span class="j-key">"text"</span>: <span class="j-str">"Hello world"</span>,
@@ -193,18 +163,6 @@ http://$android_ip:$port/start_socket_io_for_notifications</code>
                             <div class="json-box">
                                 <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"notification_list"</span>,
 <span class="j-key">"notifications"</span>: [ <span class="j-cmt">/* Array of notification objects */</span> ]</pre>
-                            </div>
-                        </div>
-
-                        <!-- Notification Update -->
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">notification_update</span>
-                                <span class="ep-desc">Sent when an existing notification becomes richer.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"notification_update"</span>,
-<span class="j-key">"notification"</span>: { <span class="j-cmt">/* Full object */</span> }</pre>
                             </div>
                         </div>
 
@@ -261,6 +219,27 @@ http://$android_ip:$port/start_socket_io_for_notifications</code>
                                 <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"action_click"</span>,
 <span class="j-key">"notification_id"</span>: <span class="j-str">"..."</span>,
 <span class="j-key">"title"</span>: <span class="j-str">"Mark as read"</span></pre>
+                            </div>
+                        </div>
+
+                        <div class="endpoint-card">
+                            <div class="endpoint-header">
+                                <span class="ep-title">dismiss_notification</span>
+                                <span class="ep-desc">Remove one notification on the phone.</span>
+                            </div>
+                            <div class="json-box">
+                                <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"dismiss_notification"</span>,
+<span class="j-key">"notification_key"</span>: <span class="j-str">"..."</span></pre>
+                            </div>
+                        </div>
+
+                        <div class="endpoint-card">
+                            <div class="endpoint-header">
+                                <span class="ep-title">clear_all_notifications</span>
+                                <span class="ep-desc">Remove all notifications that can be removed.</span>
+                            </div>
+                            <div class="json-box">
+                                <pre class="json-pre">{ <span class="j-key">"type"</span>: <span class="j-str">"clear_all_notifications"</span> }</pre>
                             </div>
                         </div>
                     </div>
@@ -362,12 +341,14 @@ http://$android_ip:$port/start_socket_io_for_notifications</code>
                                 <pre class="json-pre"><span class="j-cmt">// SEEK</span>
 {
   <span class="j-key">"type"</span>: <span class="j-str">"seek_update"</span>,
+  <span class="j-key">"package_name"</span>: <span class="j-str">"com.spotify.music"</span>,
   <span class="j-key">"cmd"</span>: <span class="j-str">"seek_to"</span>,
   <span class="j-key">"position"</span>: <span class="j-num">60000</span>
 }
 <span class="j-cmt">// SKIP</span>
 {
   <span class="j-key">"type"</span>: <span class="j-str">"seek_update"</span>,
+  <span class="j-key">"package_name"</span>: <span class="j-str">"com.spotify.music"</span>,
   <span class="j-key">"cmd"</span>: <span class="j-str">"skip"</span>,
   <span class="j-key">"value"</span>: <span class="j-num">10000</span>
 }</pre>

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>App Orchestration — ADB Device Manager</title>
+    <title>Desktop Mode — ADB Device Manager</title>
     <link rel="icon" type="image/x-icon" href="../../images/app_icon_100.ico">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
@@ -36,26 +36,25 @@
             <!-- Hero Section -->
             <div class="hero-section">
                 <div class="hero-text">
-                    <h1>App<br>Orchestration</h1>
+                    <h1>Desktop<br>Mode</h1>
                     <p class="hero-desc">
-                        Advanced per-app window management. Run individual Android applications in isolated virtual
-                        displays with independent audio streams.
+                        Opens phone apps in their own windows. Each app runs on its own virtual screen, so the phone stays free.
                     </p>
                     <div class="tech-stack-pills">
-                        <span class="pill">lib/Android_Desktop/</span>
+                        <span class="pill">scrcpy 5.1</span>
                         <span class="pill">Virtual Display</span>
-                        <span class="pill">Sqlite DB</span>
+                        <span class="pill">Android 10+</span>
                     </div>
                 </div>
 
                 <div class="hero-stats">
                     <div class="stat-card">
-                        <span class="stat-value">Isolated</span>
-                        <span class="stat-label">Environment</span>
+                        <span class="stat-value">Own</span>
+                        <span class="stat-label">Screen</span>
                     </div>
                     <div class="stat-card">
                         <span class="stat-value">Per-App</span>
-                        <span class="stat-label">Configs</span>
+                        <span class="stat-label">Settings</span>
                     </div>
                 </div>
             </div>
@@ -71,8 +70,8 @@
                     </svg>
                 </div>
                 <div class="agreement-content">
-                    <h3>Protocol: First-Run Agreement</h3>
-                    <p>Mandatory user responsibility acceptance required before module initialization.</p>
+                    <h3>The Phone Needs ADB</h3>
+                    <p>Desktop Mode works over USB or wireless debugging, on Android 10 or newer. Some apps do not allow a second screen.</p>
                 </div>
                 <div class="agreement-status">
                     <span class="status-pill pending">Required</span>
@@ -84,23 +83,23 @@
 
                 <!-- LEFT COLUMN: Workflow -->
                 <section class="workflow-column">
-                    <h2 class="section-heading">Lifecycle Architecture</h2>
+                    <h2 class="section-heading">How It Works</h2>
 
                     <div class="timeline">
                         <!-- Step 1 -->
                         <div class="timeline-item">
                             <div class="timeline-marker">1</div>
                             <div class="timeline-content">
-                                <h3>Initialization Strategy</h3>
-                                <p>One-time deep fetch operation.</p>
+                                <h3>Read the Apps</h3>
+                                <p>The app reads the list of installed apps from the phone.</p>
                                 <div class="code-block-mini">
-                                    <code>ADB Shell</code> <span class="arrow">→</span> <code>Parse Manifest</code>
-                                    <span class="arrow">→</span> <code>Insert DB</code>
+                                    <code>ADB</code> <span class="arrow">→</span> <code>App List</code>
+                                    <span class="arrow">→</span> <code>Files on the PC</code>
                                 </div>
                                 <ul class="step-details">
-                                    <li>Fetches Icon (Base64)</li>
-                                    <li>Parses Package Name</li>
-                                    <li>Stores in <span class="highlight-text">DeviceApp</span> Model</li>
+                                    <li>Name, package and version</li>
+                                    <li>Icon</li>
+                                    <li>Stored for each phone, see <span class="highlight-text">Data Models</span></li>
                                 </ul>
                             </div>
                         </div>
@@ -109,14 +108,14 @@
                         <div class="timeline-item">
                             <div class="timeline-marker active">2</div>
                             <div class="timeline-content">
-                                <h3>Runtime Execution</h3>
-                                <p>Cached loading for instant performance.</p>
+                                <h3>Open the Launcher</h3>
+                                <p>Alt + Shift + D opens a search over your desktop. Favorites come first.</p>
                                 <div class="flow-diagram-mini">
-                                    <span class="box">Local DB</span>
+                                    <span class="box">Launcher</span>
                                     <span class="line"></span>
-                                    <span class="box">Grid UI</span>
+                                    <span class="box">App</span>
                                     <span class="line"></span>
-                                    <span class="box active">Launch</span>
+                                    <span class="box active">Window</span>
                                 </div>
                             </div>
                         </div>
@@ -125,8 +124,8 @@
                         <div class="timeline-item">
                             <div class="timeline-marker launch">🚀</div>
                             <div class="timeline-content">
-                                <h3>Virtual Launch</h3>
-                                <p>Scrcpy isolation command execution.</p>
+                                <h3>Start the Window</h3>
+                                <p>Each window is its own scrcpy process.</p>
                                 <div class="terminal-box">
                                     <div class="terminal-header">
                                         <span class="terminal-lang">bash</span>
@@ -144,7 +143,10 @@
                                     <div class="terminal-snippet">
                                         <span class="cmd">scrcpy</span>
                                         <span class="arg">--new-display</span>
-                                        <span class="arg">--start-app=com.example.android_clone</span>
+                                        <span class="arg">--start-app=com.whatsapp</span>
+                                        <span class="arg">--video-codec=h265</span>
+                                        <span class="arg">--flex-display</span>
+                                        <span class="arg">--display-ime-policy=local</span>
 
                                     </div>
                                 </div>
@@ -155,53 +157,53 @@
 
                 <!-- RIGHT COLUMN: Configuration -->
                 <section class="config-column">
-                    <h2 class="section-heading">Instance Configuration</h2>
+                    <h2 class="section-heading">Settings of Each App</h2>
 
                     <div class="config-grid">
                         <div class="config-card">
                             <div class="cf-icon">📺</div>
                             <div class="cf-info">
-                                <h4>Resolution</h4>
-                                <p>Custom viewport size per app.</p>
+                                <h4>Window Type</h4>
+                                <p>Normal, resizable or flex.</p>
                             </div>
                         </div>
 
                         <div class="config-card">
                             <div class="cf-icon">🎬</div>
                             <div class="cf-info">
-                                <h4>Bitrate</h4>
-                                <p>Quality modulation.</p>
+                                <h4>Video Format</h4>
+                                <p>H.265 by default, or another codec.</p>
                             </div>
                         </div>
 
                         <div class="config-card">
-                            <div class="cf-icon">⚡</div>
+                            <div class="cf-icon">🔠</div>
                             <div class="cf-info">
-                                <h4>Frame Rate</h4>
-                                <p>FPS capping for stability.</p>
+                                <h4>Text Size and Always on Top</h4>
+                                <p>DPI of the virtual screen, and keep the window in front.</p>
                             </div>
                         </div>
 
                         <div class="config-card highlight">
                             <div class="cf-icon">🔊</div>
                             <div class="cf-info">
-                                <h4>Audio Routing</h4>
-                                <p>Multi-stream audio support (Android 11+).</p>
+                                <h4>Sound</h4>
+                                <p>Play the sound of this app only (Android 13+).</p>
                             </div>
                         </div>
                     </div>
 
                     <div class="comparison-widget">
-                        <h3>Dex vs Desktop</h3>
+                        <h3>Android Dex or Desktop Mode</h3>
                         <div class="comparison-row">
                             <span class="label">Android Dex</span>
                             <span class="bar dex-bar"></span>
-                            <span class="val">Full Environment</span>
+                            <span class="val">Whole Desktop</span>
                         </div>
                         <div class="comparison-row">
-                            <span class="label">Android Desktop</span>
+                            <span class="label">Desktop Mode</span>
                             <span class="bar desktop-bar"></span>
-                            <span class="val">Single App Focus</span>
+                            <span class="val">One Window per App</span>
                         </div>
                     </div>
                 </section>
