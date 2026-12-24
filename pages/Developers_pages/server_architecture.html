@@ -36,13 +36,13 @@
             <div class="sidebar-inner">
                 <div class="sidebar-label">Architecture</div>
                 <ul class="sidebar-links">
-                    <li class="sidebar-category">WINDOWS SERVER</li>
-                    <li><a href="#main-server">Main Server (Windows)</a></li>
-                    <li><a href="#app-bridge-socket">App Bridge Socket</a></li>
-                    <li><a href="#socket-manager">Call Manager 1</a></li>
-                    <li><a href="#call-connection-socket">Call Manager 2</a></li>
-                    <li><a href="#adb-tcp-dex">AdbTcpServer (Dex)</a></li>
-                    <li class="sidebar-category">ANDROID SERVER</li>
+                    <li class="sidebar-category">DESKTOP APP</li>
+                    <li><a href="#main-server">Main Server (Desktop)</a></li>
+                    <li><a href="#app-bridge-socket">App Socket</a></li>
+                    <li><a href="#socket-manager">Call Socket</a></li>
+                    <li><a href="#call-connection-socket">Panels on the Desktop</a></li>
+                    <li><a href="#adb-tcp-dex">Helper on the Phone</a></li>
+                    <li class="sidebar-category">COMPANION APP</li>
                     <li><a href="#android-server-core">Main Server (Android)</a></li>
                     <li><a href="#app-data-api">App Data API</a></li>
                     <li><a href="#call-settings-api">Call Settings API</a></li>
@@ -50,14 +50,13 @@
                     <li><a href="#file-manager-api">File Manager API</a></li>
                     <li><a href="#photo-data-api">Photo Data API</a></li>
                     <li><a href="#sms-api">SMS API</a></li>
-                    <li class="sidebar-category">FILES SERVER</li>
-                    <li><a href="#file-upload-server">File Upload Server</a></li>
-                    <li class="sidebar-category">NOTIFICATION SERVER</li>
-                    <li><a href="#notification-server">Notification Server</a></li>
-                    <li><a href="#notification-tcp-server">Notification TCP</a></li>
-                    <li class="sidebar-category">MEDIA SERVER</li>
-                    <li><a href="#media-data-manager">Media DataManager</a></li>
-                    <li><a href="#media-tcp-server">Media TCP Server</a></li>
+                    <li><a href="#video-data-api">Video Data API</a></li>
+                    <li class="sidebar-category">FILES</li>
+                    <li><a href="#file-upload-server">File Sharing</a></li>
+                    <li class="sidebar-category">NOTIFICATIONS</li>
+                    <li><a href="#notification-tcp-server">Notification Socket</a></li>
+                    <li class="sidebar-category">MEDIA</li>
+                    <li><a href="#media-tcp-server">Media Socket</a></li>
                     <br>
                     <br>
                     <br>
@@ -72,9 +71,8 @@
                 <div class="hero-text">
                     <h1>Server &<br><span>Network Layer</span></h1>
                     <p class="hero-desc">
-                        The backbone of the application. A hybrid architecture combining a local HTTP control bridge
-                        with specialized WebSocket and TCP channels for real-time bidirectional communication.
-                    </p>
+                        The ports and messages that connect the desktop app with the phone, in App Mode and in ADB Mode.
+                        </p>
                     <div class="tech-stack-pills">
                         <span class="pill">Dart Shelf Server</span>
                         <span class="pill">WebSockets</span>
@@ -88,15 +86,15 @@
                     <div class="sv-orbit">
                         <div class="sv-node satellite sat-1">
                             <span class="icon">⚡</span>
-                            <span class="label">SocketManager</span>
+                            <span class="label">App Socket</span>
                         </div>
                         <div class="sv-node satellite sat-2">
                             <span class="icon">📞</span>
-                            <span class="label">CallUI</span>
+                            <span class="label">Calls</span>
                         </div>
                         <div class="sv-node satellite sat-3">
                             <span class="icon">📱</span>
-                            <span class="label">DexTCP</span>
+                            <span class="label">Helper</span>
                         </div>
                     </div>
                 </div>
@@ -114,91 +112,84 @@
                             </svg>
                         </div>
                         <div class="header-text">
-                            <h2>Main Server (Windows)</h2>
-                            <p class="sub-text">Local Control & Bridge Server • Dart Shelf • JSON</p>
-                        </div>
-                        <div class="trust-badge">
-                            <div class="badge-inner">
-                                <span class="badge-icon">🛡️</span>
-                                <span class="badge-text">Secure</span>
-                            </div>
+                            <h2>Main Server (Desktop)</h2>
+                            <p class="sub-text">Dart Shelf • Port 5000 • JSON</p>
                         </div>
                     </div>
                     <div class="module-body">
-                        <p>Acts as the <strong>single source of truth</strong>, coordinating Android background
-                            services,
-                            ADB connections, and the Flutter UI.</p>
-
+                        <p>The companion app uses this server to find the PC, to register and to use functions of the PC. <code>/add_me_to_server</code>, <code>/devices</code> and <code>/Run_audio_bordcast</code> need the access token of the app as the query parameter <code>token</code>.</p>
                         <h4
                             style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Device & System Discovery</h4>
-                        <div class="endpoint-list">
-                            <!-- GET / -->
+                            Discovery</h4>
+                        <div class="endpoint-list" style="margin-bottom: 2rem;">
                             <div class="ep-card">
                                 <div class="ep-header">
                                     <span class="method get">GET</span>
                                     <span class="url">/</span>
-                                    <span class="purpose">Serves the local HTML dashboard interface.</span>
-                                </div>
-                                <!-- No JSON to show for HTML response -->
-                            </div>
-
-                            <!-- GET /ping -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method get">GET</span>
-                                    <span class="url">/ping</span>
-                                    <span class="purpose">Health check to verify server status.</span>
+                                    <span class="purpose">Says that the desktop app runs, and its version.</span>
                                 </div>
                                 <div class="ep-body">
                                     <span class="json-label">Response Model</span>
                                     <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>
+  <span class="json-key">"status"</span>: <span class="json-string">"ok"</span>,
+  <span class="json-key">"server"</span>: <span class="json-string">"adb_device_manager_desktop"</span>,
+  <span class="json-key">"desktop_app_version"</span>: <span class="json-string">"2.1"</span>,
+  <span class="json-key">"expected_companion_version"</span>: <span class="json-string">"2.1"</span>,
+  <span class="json-key">"desktop_id"</span>: <span class="json-string">"..."</span>
 }</code>
                                 </div>
                             </div>
 
-                            <!-- POST /add_me_to_server -->
+                            <div class="ep-card">
+                                <div class="ep-header">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/ping</span>
+                                    <span class="purpose">Checks if the server runs.</span>
+                                </div>
+                                <div class="ep-body">
+                                    <span class="json-label">Response Model</span>
+                                    <code class="json-block">{
+  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
+  <span class="json-key">"message"</span>: <span class="json-string">"pong"</span>
+}</code>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/get_device_info</span>
+                                    <span class="purpose">Name, type and address of the PC.</span>
+                                </div>
+                            </div>
+
                             <div class="ep-card">
                                 <div class="ep-header">
                                     <span class="method post">POST</span>
                                     <span class="url">/add_me_to_server</span>
-                                    <span class="purpose">Registers Android device (IP, ID, Fingerprint).</span>
+                                    <span class="purpose">Registers the phone.</span>
                                 </div>
                                 <div class="ep-body">
                                     <span class="json-label">Request Payload Model</span>
                                     <code class="json-block">{
   <span class="json-key">"android"</span>: {
-    <span class="json-key">"android_id"</span>: <span class="json-string">"7b74e4bf673dec04"</span>,
-    <span class="json-key">"device_name"</span>: <span class="json-string">"OnePlus 11 5G"</span>,
-    <span class="json-key">"ip_address"</span>: <span class="json-string">"192.168.29.168"</span>,
-    <span class="json-key">"manufacturer"</span>: <span class="json-string">"OnePlus"</span>,
-    <span class="json-key">"product"</span>: <span class="json-string">"string"</span>,
+    <span class="json-key">"id"</span>: <span class="json-string">"19def77c"</span>,
     <span class="json-key">"model"</span>: <span class="json-string">"CPH2447"</span>,
-    <span class="json-key">"wallpaper"</span>: <span class="json-string">"base64_string..."</span>,
-    <span class="json-key">"pairing_code"</span>: <span class="json-string">"739129"</span>,
-    <span class="json-key">"google_email"</span>: <span class="json-string">"user@example.com"</span>,
-    <span class="json-key">"google_display_name"</span>: <span class="json-string">"Adb Devices Manager"</span>,
-    <span class="json-key">"google_profile_image_base64"</span>: <span class="json-string">"base64_string..."</span>,
-    <span class="json-key">"device_fingerprint"</span>: <span class="json-string">"OnePlus/CPH2447/..."</span>,
-    <span class="json-key">"id"</span>: <span class="json-string">"19def77c"</span>
+    <span class="json-key">"brand"</span>: <span class="json-string">"OnePlus"</span>,
+    <span class="json-key">"device_ip"</span>: <span class="json-string">"192.168.29.168"</span>,
+    <span class="json-key">"is_app_installed"</span>: <span class="json-boolean">true</span>,
+    <span class="json-key">"google_email"</span>: <span class="json-string">""</span>,
+    <span class="json-key">"google_display_name"</span>: <span class="json-string">""</span>
   }
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>
 }</code>
                                 </div>
                             </div>
 
-                            <!-- GET /devices -->
                             <div class="ep-card">
                                 <div class="ep-header">
                                     <span class="method get">GET</span>
                                     <span class="url">/devices</span>
-                                    <span class="purpose">Returns all connected devices info.</span>
+                                    <span class="purpose">All devices that the desktop app knows.</span>
                                 </div>
                                 <div class="ep-body">
                                     <span class="json-label">Response Model</span>
@@ -206,160 +197,52 @@
   <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
   <span class="json-key">"devices"</span>: [
     {
-      <span class="json-key">"name"</span>: <span class="json-string">"OnePlus CPH2447"</span>,
-      <span class="json-key">"id"</span>: <span class="json-string">"OnePlus|CPH2447|qcom..."</span>,
-      <span class="json-key">"isAdbConnected"</span>: <span class="json-boolean">true</span>,
-      <span class="json-key">"isAppConnected"</span>: <span class="json-boolean">false</span>,
-      <span class="json-key">"isDefault"</span>: <span class="json-boolean">true</span>,
+      <span class="json-key">"serial"</span>: <span class="json-string">"19def77c"</span>,
+      <span class="json-key">"displayName"</span>: <span class="json-string">"OnePlus 11 5G"</span>,
       <span class="json-key">"ip"</span>: <span class="json-string">"192.168.29.168"</span>,
-      <span class="json-key">"wifiName"</span>: <span class="json-string">"Mobile Network"</span>,
-      <span class="json-key">"lastConnected"</span>: <span class="json-string">"2025-12-17T23:03:40..."</span>,
-      <span class="json-key">"device_id"</span>: <span class="json-string">"19def77c"</span>,
-      <span class="json-key">"device_image_id"</span>: <span class="json-string">"2"</span>,
       <span class="json-key">"device_model"</span>: <span class="json-string">"CPH2447"</span>,
-      <span class="json-key">"android_version"</span>: <span class="json-string">"16"</span>,
-      <span class="json-key">"manufacturer"</span>: <span class="json-string">"OnePlus"</span>,
-      <span class="json-key">"device_name"</span>: <span class="json-string">"OnePlus 11 5G"</span>,
-      <span class="json-key">"android_id"</span>: <span class="json-string">"7b74e4bf673dec04"</span>,
-      <span class="json-key">"manufacturer_name"</span>: <span class="json-string">null</span>,
-      <span class="json-key">"product_name"</span>: <span class="json-string">null</span>,
-      <span class="json-key">"model_name"</span>: <span class="json-string">null</span>,
-      <span class="json-key">"wallpaper"</span>: <span class="json-string">"/9j/4AAQSkZJRg..."</span>,
-      <span class="json-key">"pairing_code"</span>: <span class="json-string">"739129"</span>,
-      <span class="json-key">"google_email"</span>: <span class="json-string">"user@example.com"</span>,
-      <span class="json-key">"google_display_name"</span>: <span class="json-string">"Adb Devices Manager"</span>,
-      <span class="json-key">"google_profile_image_base64"</span>: <span class="json-string">"/9j/4AAD//Z"</span>,
-      <span class="json-key">"device_fingerprint"</span>: <span class="json-string">"OnePlus/CPH2447/..."</span>,
-      <span class="json-key">"isAdbProgress"</span>: <span class="json-boolean">false</span>,
-      <span class="json-key">"isAPPProgress"</span>: <span class="json-boolean">false</span>,
-      <span class="json-key">"totalAppCount"</span>: <span class="json-string">null</span>,
-      <span class="json-key">"installedApps"</span>: []
+      <span class="json-key">"brand"</span>: <span class="json-string">"OnePlus"</span>,
+      <span class="json-key">"google_display_name"</span>: <span class="json-string">""</span>,
+      <span class="json-key">"google_email"</span>: <span class="json-string">""</span>,
+      <span class="json-key">"google_profile_image_base64"</span>: <span class="json-string">""</span>,
+      <span class="json-key">"isAppConnected"</span>: <span class="json-boolean">true</span>,
+      <span class="json-key">"isAdbConnected"</span>: <span class="json-boolean">true</span>,
+      <span class="json-key">"isUsbConnected"</span>: <span class="json-boolean">false</span>,
+      <span class="json-key">"isOnline"</span>: <span class="json-boolean">true</span>
     }
   ]
 }</code>
                                 </div>
                             </div>
-
-                            <!-- GET /get_device_info -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method get">GET</span>
-                                    <span class="url">/get_device_info</span>
-                                    <span class="purpose">Returns Windows host identity (Hostname, IP).</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Response Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
-  <span class="json-key">"windows"</span>: {
-    <span class="json-key">"hostname"</span>: <span class="json-string">"DESKTOP-VA2142V"</span>,
-    <span class="json-key">"ip"</span>: <span class="json-string">"192.168.29.193"</span>,
-    <span class="json-key">"full_name"</span>: <span class="json-string">"DELL"</span>,
-    <span class="json-key">"microsoft_email"</span>: <span class="json-string">"user@example.com"</span>
-  }
-}</code>
-                                </div>
-                            </div>
                         </div>
-
                         <h4
-                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Media & Actions</h4>
+                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            Functions on the PC</h4>
                         <div class="endpoint-list">
-                            <!-- POST /Run_audio_bordcast -->
                             <div class="ep-card">
                                 <div class="ep-header">
                                     <span class="method post">POST</span>
                                     <span class="url">/Run_audio_bordcast</span>
-                                    <span class="purpose">Starts audio streaming (Fast/High Quality).</span>
+                                    <span class="purpose">Opens Android Streaming on the PC.</span>
                                 </div>
                                 <div class="ep-body">
-                                    <span class="json-label">Request Payload Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"ip"</span>: <span class="json-string">"192.168.29.168"</span>,
-  <span class="json-key">"command"</span>: <span class="json-string">"fast"</span>, <span style="color:#6e7681">// or "high"</span>
-  <span class="json-key">"getDeviceFullInfo"</span>: {
-    <span class="json-key">"id"</span>: <span class="json-string">"19def77c"</span>
-  }
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
-  <span class="json-key">"message"</span>: <span class="json-string">"Audio broadcast started"</span>,
-  <span class="json-key">"ip"</span>: <span class="json-string">"192.168.29.168"</span>,
-  <span class="json-key">"mode"</span>: <span class="json-string">"fast"</span>
-}</code>
+                                    <span class="json-label">Request Params</span>
+                                    <code class="json-block">?id=19def77c&amp;ip=192.168.29.168&amp;audio_on=<span class="json-boolean">true</span>&amp;screen_on=<span class="json-boolean">true</span>&amp;control_on=<span class="json-boolean">false</span></code>
                                 </div>
                             </div>
 
-                            <!-- POST /get_device_wallpaper -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">POST</span>
-                                    <span class="url">/get_device_wallpaper</span>
-                                    <span class="purpose">Returns device wallpaper as Base64.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Request Payload Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"id"</span>: <span class="json-string">"19def77c"</span>
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
-  <span class="json-key">"wallpaper"</span>: <span class="json-string">"/9j/4AAQSkZJRg.....QQSEf/2Q=="</span>
-}</code>
-                                </div>
-                            </div>
-
-                            <!-- POST /get_google_info -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">POST</span>
-                                    <span class="url">/get_google_info</span>
-                                    <span class="purpose">Returns Google account details (Email, Photo).</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Request Payload Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"id"</span>: <span class="json-string">"19def77c"</span>
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
-  <span class="json-key">"google_email"</span>: <span class="json-string">"user@example.com"</span>,
-  <span class="json-key">"google_display_name"</span>: <span class="json-string">"Adb Devices Manager"</span>,
-  <span class="json-key">"google_profile_image_base64"</span>: <span class="json-string">"/9j/4AAD//Z"</span>
-}</code>
-                                </div>
-                            </div>
-                        </div>
-
-                        <h4
-                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Windows Integration & Device Control</h4>
-                        <div class="endpoint-list">
-                            <!-- POST /windows/copy_to_clipboard -->
                             <div class="ep-card">
                                 <div class="ep-header">
                                     <span class="method post">POST</span>
                                     <span class="url">/windows/copy_to_clipboard</span>
-                                    <span class="purpose">Updates the Windows clipboard with text.</span>
+                                    <span class="purpose">Copies a text to the clipboard of the PC.</span>
                                 </div>
                                 <div class="ep-body">
                                     <span class="json-label">Request Payload Model</span>
                                     <code class="json-block">{
-  <span class="json-key">"text"</span>: <span class="json-string">"Copied text message"</span>
+  <span class="json-key">"text"</span>: <span class="json-string">"Hello"</span>
 }</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
+                                    <span class="json-label" style="border-top: 1px solid rgba(255,255,255,0.05);">Response Model</span>
                                     <code class="json-block">{
   <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
   <span class="json-key">"message"</span>: <span class="json-string">"Copied to clipboard"</span>
@@ -367,73 +250,16 @@
                                 </div>
                             </div>
 
-                            <!-- POST /windows/open_url -->
                             <div class="ep-card">
                                 <div class="ep-header">
                                     <span class="method post">POST</span>
                                     <span class="url">/windows/open_url</span>
-                                    <span class="purpose">Opens a valid URL on Windows default browser.</span>
+                                    <span class="purpose">Opens a link in the browser of the PC.</span>
                                 </div>
                                 <div class="ep-body">
                                     <span class="json-label">Request Payload Model</span>
                                     <code class="json-block">{
   <span class="json-key">"url"</span>: <span class="json-string">"https://example.com"</span>
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
-  <span class="json-key">"message"</span>: <span class="json-string">"URL opened"</span>
-}</code>
-                                </div>
-                            </div>
-
-                            <!-- POST /get_functions_status -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">POST</span>
-                                    <span class="url">/get_functions_status</span>
-                                    <span class="purpose">Checks status of mirroring & control.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Request Payload Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"ip"</span>: <span class="json-string">"192.168.29.168"</span>
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
-  <span class="json-key">"functions"</span>: {
-    <span class="json-key">"Screen Mirroring"</span>: <span class="json-boolean">true</span>,
-    <span class="json-key">"Audio Cast"</span>: <span class="json-boolean">false</span>,
-    <span class="json-key">"Input Control"</span>: <span class="json-boolean">false</span>
-  }
-}</code>
-                                </div>
-                            </div>
-
-                            <!-- POST /run_function -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">POST</span>
-                                    <span class="url">/run_function</span>
-                                    <span class="purpose">Toggles control functions (Mirror/Audio/Input).</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Request Payload Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"ip"</span>: <span class="json-string">"192.168.29.168"</span>,
-  <span class="json-key">"mode"</span>: <span class="json-string">"Screen Mirroring"</span>
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
-  <span class="json-key">"message"</span>: <span class="json-string">"Function run"</span>
 }</code>
                                 </div>
                             </div>
@@ -452,65 +278,155 @@
                             </svg>
                         </div>
                         <div class="header-text">
-                            <h2>App Bridge Socket</h2>
-                            <p class="sub-text">Persistent Connection • Hardware Identity • Logic Relay</p>
-                        </div>
-                        <div class="trust-badge">
-                            <div class="badge-inner">
-                                <span class="badge-icon">🛡️</span>
-                                <span class="badge-text">Secure</span>
-                            </div>
+                            <h2>App Socket</h2>
+                            <p class="sub-text">WebSocket • Port 5002 • One connection for each phone</p>
                         </div>
                     </div>
                     <div class="module-body">
-                        <p>The primary persistent channel between the Android background service and the desktop bridge.
-                            for <b style="color: white;">multiple devices purpose</b> we will use this socket
-                            only for live app connection</p>
-
-                        <p>If, in any case, Windows shuts down, turns off, or becomes disconnected, the Android socket
-                            will
-                            also be disconnected automatically. Android App will <b style="color: white;"> Kill it self
-                                For
-                                Battery Optimization</b></p>
-
-                        <div class="endpoint-list">
-                            <!-- Connection -->
+                        <p>The connection that stays open while a phone is connected in App Mode. The desktop app sees from it if the phone is online.</p>
+                        <h4
+                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            Connection</h4>
+                        <div class="endpoint-list" style="margin-bottom: 2rem;">
                             <div class="ep-card">
                                 <div class="ep-header" style="border-bottom: none;">
                                     <span class="method post"
-                                        style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">WS</span>
-                                    <span class="url">ws://$ip:$port</span>
-                                    <span class="purpose">Central stateful communication channel.</span>
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">WS</span>
+                                    <span class="url">ws://$pc_ip:5002</span>
+                                    <span class="purpose">Opened by the companion app.</span>
                                 </div>
                             </div>
-                        </div>
 
-                        <h4
-                            style="color: var(--text-muted); margin-top: 1.5rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Handshake & Device Identity
-                        </h4>
-
-                        <div class="endpoint-list">
                             <div class="ep-card">
                                 <div class="ep-header">
-                                    <span class="url" style="font-size: 0.9rem;">type: "register"</span>
-                                    <span class="purpose">Authenticates device using hardware fingerprint.</span>
+                                    <span class="method post"
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "register"</span>
+                                    <span class="purpose">First message of the phone.</span>
                                 </div>
                                 <div class="ep-body">
-                                    <span class="json-label">Registration Payload (Android → Desktop)</span>
+                                    <span class="json-label">Payload (Android → Desktop)</span>
                                     <code class="json-block">{
   <span class="json-key">"type"</span>: <span class="json-string">"register"</span>,
-  <span class="json-key">"id"</span>: <span class="json-string">"Build.MANUFACTURER|Build.MODEL|..."</span>,
-  <span class="json-key">"ip"</span>: <span class="json-string">"$hidden_address"</span>
+  <span class="json-key">"id"</span>: <span class="json-string">"19def77c"</span>,
+  <span class="json-key">"ip"</span>: <span class="json-string">"192.168.29.168"</span>,
+  <span class="json-key">"app_version"</span>: <span class="json-string">"2.1"</span>
+}</code>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">type: "register_ack"</span>
+                                    <span class="purpose">Answer of the PC, with its name and version.</span>
+                                </div>
+                                <div class="ep-body">
+                                    <span class="json-label">Payload (Desktop → Android)</span>
+                                    <code class="json-block">{
+  <span class="json-key">"type"</span>: <span class="json-string">"register_ack"</span>,
+  <span class="json-key">"windows_id"</span>: <span class="json-string">"MY-PC"</span>,
+  <span class="json-key">"windows_ip"</span>: <span class="json-string">"192.168.29.10"</span>,
+  <span class="json-key">"device_type"</span>: <span class="json-string">"windows"</span>,
+  <span class="json-key">"port"</span>: <span class="json-number">5000</span>,
+  <span class="json-key">"desktop_app_version"</span>: <span class="json-string">"2.1"</span>,
+  <span class="json-key">"expected_companion_version"</span>: <span class="json-string">"2.1"</span>
+}</code>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "device_ready"</span>
+                                    <span class="purpose">Model, brand, SIM card, wallpaper and, if the user signed in, the Google profile.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">type: "device_status"</span>
+                                    <span class="purpose">Says if the phone is connected with ADB, with the app and over USB.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">type: "heartbeat"</span>
+                                    <span class="purpose">Checks that the connection still works.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header">
+                                    <span class="method post"
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "battery_small"</span>
+                                    <span class="purpose">Battery level and charging state.</span>
+                                </div>
+                                <div class="ep-body">
+                                    <span class="json-label">Payload (Android → Desktop)</span>
+                                    <code class="json-block">{
+  <span class="json-key">"type"</span>: <span class="json-string">"battery_small"</span>,
+  <span class="json-key">"device_id"</span>: <span class="json-string">"19def77c"</span>,
+  <span class="json-key">"percentage"</span>: <span class="json-number">82</span>,
+  <span class="json-key">"charging"</span>: <span class="json-boolean">true</span>
 }</code>
                                 </div>
                             </div>
                         </div>
+                        <h4
+                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            Start Tools From the Phone</h4>
+                        <div class="endpoint-list">
+                            <div class="ep-card">
+                                <div class="ep-header">
+                                    <span class="method post"
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "run_function"</span>
+                                    <span class="purpose">Turns a tool on or off. The modes are Screen Mirroring, Audio Cast, Input Control, Android Dex and Desktop Mode.</span>
+                                </div>
+                                <div class="ep-body">
+                                    <span class="json-label">Payload (Android → Desktop)</span>
+                                    <code class="json-block">{
+  <span class="json-key">"type"</span>: <span class="json-string">"run_function"</span>,
+  <span class="json-key">"device_id"</span>: <span class="json-string">"19def77c"</span>,
+  <span class="json-key">"mode"</span>: <span class="json-string">"Screen Mirroring"</span>
+}</code>
+                                </div>
+                            </div>
 
+                            <div class="ep-card">
+                                <div class="ep-header">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">type: "function_status"</span>
+                                    <span class="purpose">Which tools run now. The phone can ask for it with "get_functions_status".</span>
+                                </div>
+                                <div class="ep-body">
+                                    <span class="json-label">Payload (Desktop → Android)</span>
+                                    <code class="json-block">{
+  <span class="json-key">"type"</span>: <span class="json-string">"function_status"</span>,
+  <span class="json-key">"device_id"</span>: <span class="json-string">"19def77c"</span>,
+  <span class="json-key">"functions"</span>: {
+    <span class="json-key">"Screen Mirroring"</span>: <span class="json-boolean">true</span>,
+    <span class="json-key">"Audio Cast"</span>: <span class="json-boolean">false</span>,
+    <span class="json-key">"Input Control"</span>: <span class="json-boolean">false</span>,
+    <span class="json-key">"Android Dex"</span>: <span class="json-boolean">false</span>
+  }
+}</code>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
-                <!-- 2. Call Manager 1 (Start call_manager.exe for each ip) -->
                 <section class="arch-module" id="socket-manager">
                     <div class="module-header">
                         <div class="icon-box icon-ws">
@@ -521,62 +437,56 @@
                             </svg>
                         </div>
                         <div class="header-text">
-                            <h2>Call Manager 1</h2>
-                            <p class="sub-text">Start call_manager.exe for each Ip</p>
+                            <h2>Call Socket</h2>
+                            <p class="sub-text">TCP • Port 5003 • One JSON message on each line</p>
                         </div>
                     </div>
                     <div class="module-body">
-                        <p>Core WebSocket server for real-time app communication. Enforces <strong>Single Active
-                                Connection
-                                per IP</strong> (except localhost), ensuring strict 1:1 state mapping.</p>
-
-                        <div class="endpoint-list" style="margin-bottom: 2rem;">
+                        <p>The phone connects to this port and reports its calls. The desktop app shows the caller.</p>
+                        <h4
+                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            Messages</h4>
+                        <div class="endpoint-list">
                             <div class="ep-card">
                                 <div class="ep-header" style="border-bottom: none;">
                                     <span class="method post"
-                                        style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3);">WS</span>
-                                    <span class="url">ws://ip:$port</span>
-                                    <span class="purpose">Primary app connection channel.</span>
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "register_call_ui"</span>
+                                    <span class="purpose">Tells which phone uses this connection.</span>
                                 </div>
                             </div>
-                        </div>
 
-                        <h4
-                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Client → Server Events
-                        </h4>
-                        <div class="endpoint-list" style="margin-bottom: 2rem;">
                             <div class="ep-card">
                                 <div class="ep-header">
-                                    <span class="url" style="font-size: 0.9rem;">type: "call_event"</span>
-                                    <span class="purpose">Forwards call state to CallManager.</span>
+                                    <span class="method post"
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "call_event"</span>
+                                    <span class="purpose">Sent when the state of a call changes. The states are incoming, outgoing and ended.</span>
                                 </div>
                                 <div class="ep-body">
-                                    <span class="json-label">Call Event Payload</span>
+                                    <span class="json-label">Payload (Android → Desktop)</span>
                                     <code class="json-block">{
   <span class="json-key">"type"</span>: <span class="json-string">"call_event"</span>,
-  <span class="json-key">"event_type"</span>: <span class="json-string">"incoming_call"</span>,
-  <span class="json-key">"caller_number"</span>: <span class="json-string">"+1234567890"</span>,
-  <span class="json-key">"device_ip"</span>: <span class="json-string">"$hidden"</span>
+  <span class="json-key">"state"</span>: <span class="json-string">"incoming"</span>,
+  <span class="json-key">"number"</span>: <span class="json-string">"+1234567890"</span>,
+  <span class="json-key">"name"</span>: <span class="json-string">"John Doe"</span>,
+  <span class="json-key">"photo_base64"</span>: <span class="json-string">""</span>
 }</code>
                                 </div>
                             </div>
-                        </div>
 
-                        <h4
-                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Server Methods (Dart)
-                        </h4>
-                        <div class="cmd-list" style="margin-bottom: 0;">
-                            <span title="Send string to specific IP group">sendTo(ip, msg)</span>
-                            <span title="Send JSON/Dynamic to specific IP group">sendIpRaw(ip, json)</span>
-                            <span title="Send to all connected clients (except excluded)">broadcast(msg,
-                                {excludeIp})</span>
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">/call_settings/answer_call</span>
+                                    <span class="purpose">To answer or end a call, the PC calls the server on the phone, see <a href="#call-settings-api">Call Settings API</a>.</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- Call Manager 2 (Controller for each call_manager.exe) -->
                 <section class="arch-module" id="call-connection-socket">
                     <div class="module-header">
                         <div class="icon-box icon-ws">
@@ -587,66 +497,16 @@
                             </svg>
                         </div>
                         <div class="header-text">
-                            <h2>Call Manager 2 </h2>
-                            <p class="sub-text">Localhost • Controller for each call_manager.exe</p>
+                            <h2>Panels on the Desktop</h2>
+                            <p class="sub-text">Electron • Only inside the PC</p>
                         </div>
                     </div>
                     <div class="module-body">
-                        <p>A specialized, ephemeral socket server established <strong>only</strong> when the Call UI
-                            window
-                            is active. It ensures secure, 1:1 data syncing between the specific user context and the UI
-                            window.</p>
-
-                        <h4
-                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Detailed Protocol Exchange
-                        </h4>
-
-                        <div class="endpoint-list">
-                            <!-- Handshake -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post"
-                                        style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">CLIENT</span>
-                                    <span class="url">→ REGISTER_CALL_UI</span>
-                                    <span class="purpose">Full handshake identifying device and call context.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Registration Payload</span>
-                                    <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"register_call_ui"</span>,
-  <span class="json-key">"id"</span>: <span class="json-string">"192.168.1.5_+1234567890"</span>,
-  <span class="json-key">"ip"</span>: <span class="json-string">"192.168.1.5"</span>,
-  <span class="json-key">"phoneNumber"</span>: <span class="json-string">"+1234567890"</span>,
-  <span class="json-key">"deviceDisplayName"</span>: <span class="json-string">"OnePlus 11 5G"</span>,
-  <span class="json-key">"callerName"</span>: <span class="json-string">"John Doe"</span>,
-  <span class="json-key">"isIncoming"</span>: <span class="json-string">"1"</span>
-}</code>
-                                </div>
-                            </div>
-
-                            <!-- Update -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post"
-                                        style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">SERVER</span>
-                                    <span class="url">→ CALL_UPDATE</span>
-                                    <span class="purpose">In-call state updates (e.g. call accepted/ended).</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Update Message</span>
-                                    <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"call_update"</span>,
-  <span class="json-key">"ip"</span>: <span class="json-string">"192.168.1.5"</span>,
-  <span class="json-key">"number"</span>: <span class="json-string">"+1234567890"</span>
-}</code>
-                                </div>
-                            </div>
-                        </div>
+                        <p>The media player, notifications and other panels over the desktop are drawn by a separate Electron program that comes with the app. The desktop app starts it and talks with it over a port that only programs on the same PC can reach.</p>
+                        <p>The panel for notifications opens with <strong>Alt + N</strong> and the media player with <strong>Alt + M</strong>.</p>
                     </div>
                 </section>
 
-                <!-- 4. ADB TCP SERVER (DEX) -->
                 <section class="arch-module" id="adb-tcp-dex">
                     <div class="module-header">
                         <div class="icon-box icon-ws">
@@ -657,129 +517,107 @@
                             </svg>
                         </div>
                         <div class="header-text">
-                            <h2>AdbTcpServer (Dex)</h2>
-                            <p class="sub-text">Global TCP Service • App Logic Sync</p>
+                            <h2>Helper on the Phone (ADB Mode)</h2>
+                            <p class="sub-text">Java • Port 38947 over ADB • No companion app needed</p>
                         </div>
                     </div>
                     <div class="module-body">
-                        <p>A global service providing deep integration for Android Dex mode. It broadcasts UI events,
-                            system
-                            toggles, and manages high-performance app audio streams across all connected clients.</p>
-
+                        <p>In ADB Mode a small Java program gives the desktop app contacts, SMS and call history. The app copies it to <code>/data/local/tmp</code>, starts it over ADB and forwards its port to the PC.</p>
                         <h4
                             style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            System Control & Navigation
-                        </h4>
-                        <div class="endpoint-list">
-                            <!-- Navigation -->
+                            Protocol</h4>
+                        <div class="endpoint-list" style="margin-bottom: 2rem;">
                             <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method get">GET</span>
-                                    <span class="url">"go home" | "go back"</span>
-                                    <span class="purpose">Triggers Android system navigation events.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Response Model (Server -> Client)</span>
-                                    <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"go home"</span>,
-  <span class="json-key">"ok"</span>: <span class="json-boolean">true</span>
-}</code>
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">0x02</span>
+                                    <span class="purpose">Ping. The helper answers with the same byte.</span>
                                 </div>
                             </div>
 
-                            <!-- Bluetooth Toggle -->
                             <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">POST</span>
-                                    <span class="url">"toggleBluetooth"</span>
-                                    <span class="purpose">Remotely toggles hardware Bluetooth state.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Response Model (Server -> Client)</span>
-                                    <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"toggleBluetooth"</span>,
-  <span class="json-key">"status"</span>: <span class="json-boolean">true</span>
-}</code>
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">0x01 + length + command</span>
+                                    <span class="purpose">A command in UTF-8 after its length (4 bytes, big endian). The answer starts with its own length in the same form.</span>
                                 </div>
                             </div>
                         </div>
-
                         <h4
-                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            App Audio Streaming Protocol
-                        </h4>
+                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            Commands</h4>
                         <div class="endpoint-list">
                             <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">CMD</span>
-                                    <span class="url">req_app_audio={pkg}</span>
-                                    <span class="purpose">Requests high-performance audio for package.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Server Response (Server -> Client)</span>
-                                    <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"set_app_audio"</span>,
-  <span class="json-key">"app"</span>: <span class="json-string">"com.spotify.music"</span>,
-  <span class="json-key">"status"</span>: <span class="json-boolean">true</span>
-}</code>
-                                </div>
-                            </div>
-                        </div>
-
-                        <h4
-                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            App Data Sync (Client → Server)
-                        </h4>
-                        <div class="endpoint-list">
-                            <!-- Sync Favorites -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method get">SYNC</span>
-                                    <span class="url">sync_all_favorites</span>
-                                    <span class="purpose">Syncs user app favorites to the server.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Payload Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"sync_all_favorites"</span>,
-  <span class="json-key">"data"</span>: [
-    { <span class="json-key">"name"</span>: <span class="json-string">"Spotify"</span>, <span class="json-key">"package"</span>: <span class="json-string">"com.spotify.music"</span> },
-    { <span class="json-key">"name"</span>: <span class="json-string">"YouTube"</span>, <span class="json-key">"package"</span>: <span class="json-string">"com.google.android.youtube"</span> }
-  ]
-}</code>
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">GET_CONTACTS</span>
+                                    <span class="purpose">Contacts with numbers.</span>
                                 </div>
                             </div>
 
-                            <!-- Sidebar Click -->
                             <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method get">CLICK</span>
-                                    <span class="url">Side Bar click event</span>
-                                    <span class="purpose">Reports UI interactions in Dex Sidebar.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Payload Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"Side Bar click event"</span>,
-  <span class="json-key">"data"</span>: <span class="json-string">"open app"</span>
-}</code>
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">GET_CALL_LOGS</span>
+                                    <span class="purpose">Call history.</span>
                                 </div>
                             </div>
 
-                            <!-- Recent App -->
                             <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">UPDATE</span>
-                                    <span class="url">add_new_recent_app</span>
-                                    <span class="purpose">Reports an app launch to the global state.</span>
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">GET_SMS</span>
+                                    <span class="purpose">Messages.</span>
                                 </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Payload Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"add_new_recent_app"</span>,
-  <span class="json-key">"package"</span>: <span class="json-string">"com.whatsapp"</span>,
-  <span class="json-key">"label"</span>: <span class="json-string">"WhatsApp"</span>
-}</code>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">SEND_SMS</span>
+                                    <span class="purpose">Sends a message.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">MAKE_CALL</span>
+                                    <span class="purpose">Starts a call.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">DELETE_CALL_LOG</span>
+                                    <span class="purpose">Deletes a call from the history.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">GET_SCREENSHOT</span>
+                                    <span class="purpose">Picture of the phone screen for the screenshot tool.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">GET_DEVICE_WALLPAPER</span>
+                                    <span class="purpose">Wallpaper of the phone.</span>
                                 </div>
                             </div>
                         </div>
@@ -798,34 +636,43 @@
                         </div>
                         <div class="header-text">
                             <h2>Main Server (Android)</h2>
-                            <p class="sub-text">Device-Side Server • Local Network Only • Secured</p>
-                        </div>
-                        <div class="trust-badge">
-                            <div class="badge-inner">
-                                <span class="badge-icon">🛡️</span>
-                                <span class="badge-text">SECURE</span>
-                            </div>
+                            <p class="sub-text">Companion App • Port 4567 • HTTP and JSON</p>
                         </div>
                     </div>
                     <div class="module-body">
-                        <p>The Android device hosts a local HTTP server to handle requests from the Windows desktop app.
-                            All
-                            routes are
-                            <strong>local-network only</strong> and most require a <strong>security </strong>.
-                        </p>
-
-
+                        <p>The companion app answers the desktop app on this port. Requests need the access token of the app as the query parameter <code>token</code>, except <code>/</code>, <code>/health</code>, <code>/ping</code> and video streams. The connection is not encrypted, so use App Mode only in networks you trust.</p>
                         <h4
                             style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Health & Connection
-                        </h4>
-                        <div class="endpoint-list">
-                            <!-- GET /ping -->
+                            Health & Connection</h4>
+                        <div class="endpoint-list" style="margin-bottom: 2rem;">
+                            <div class="ep-card">
+                                <div class="ep-header">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/health</span>
+                                    <span class="purpose">Version of the app and the PC it is connected to.</span>
+                                </div>
+                                <div class="ep-body">
+                                    <span class="json-label">Response Model</span>
+                                    <code class="json-block">{
+  <span class="json-key">"status"</span>: <span class="json-string">"ok"</span>,
+  <span class="json-key">"server"</span>: <span class="json-string">"Android HTTP Server"</span>,
+  <span class="json-key">"version"</span>: <span class="json-string">"2.1"</span>,
+  <span class="json-key">"connected"</span>: <span class="json-boolean">true</span>,
+  <span class="json-key">"port"</span>: <span class="json-number">4567</span>,
+  <span class="json-key">"connected_to"</span>: {
+    <span class="json-key">"hostname"</span>: <span class="json-string">"MY-PC"</span>,
+    <span class="json-key">"ip"</span>: <span class="json-string">"192.168.29.10"</span>,
+    <span class="json-key">"device_type"</span>: <span class="json-string">"windows"</span>
+  }
+}</code>
+                                </div>
+                            </div>
+
                             <div class="ep-card">
                                 <div class="ep-header">
                                     <span class="method get">GET</span>
                                     <span class="url">/ping</span>
-                                    <span class="purpose">Check if the server is running.</span>
+                                    <span class="purpose">Checks if the server runs.</span>
                                 </div>
                                 <div class="ep-body">
                                     <span class="json-label">Response Model</span>
@@ -837,121 +684,111 @@
                                 </div>
                             </div>
 
-                            <!-- GET /i_am_connected_to -->
                             <div class="ep-card">
-                                <div class="ep-header">
+                                <div class="ep-header" style="border-bottom: none;">
                                     <span class="method get">GET</span>
                                     <span class="url">/i_am_connected_to</span>
-                                    <span class="purpose">Returns the currently connected Windows server IP
-                                        <br>(For mutiple device support).</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Response Model (Connected)</span>
-                                    <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
-  <span class="json-key">"connected"</span>: <span class="json-boolean">true</span>,
-  <span class="json-key">"server_ip"</span>: <span class="json-string">"192.168.x.x"</span>,
-  <span class="json-key">"timestamp"</span>: <span class="json-number">1730000000000</span>
-}</code>
+                                    <span class="purpose">The PC that the phone is connected to. A phone works with one PC at a time.</span>
                                 </div>
                             </div>
 
-                            <!-- GET /disconnect -->
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/reconnect</span>
+                                    <span class="purpose">Connects to the PC again.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/disconnect_session</span>
+                                    <span class="purpose">Ends the connection to the PC.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/disconnect</span>
+                                    <span class="purpose">Ends the connection and closes the app.</span>
+                                </div>
+                            </div>
+
                             <div class="ep-card">
                                 <div class="ep-header">
                                     <span class="method get">GET</span>
-                                    <span class="url">/disconnect</span>
-                                    <span class="purpose">Disconnects and gracefully closes the Android app.</span>
+                                    <span class="url">/is_notification_listener_enabled</span>
+                                    <span class="purpose">Says if notification access is on.</span>
                                 </div>
                                 <div class="ep-body">
                                     <span class="json-label">Response Model</span>
                                     <code class="json-block">{
   <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
-  <span class="json-key">"message"</span>: <span class="json-string">"App will disconnect and close shortly."</span>,
+  <span class="json-key">"is_enabled"</span>: <span class="json-boolean">true</span>,
   <span class="json-key">"timestamp"</span>: <span class="json-number">1730000000000</span>
 }</code>
                                 </div>
                             </div>
                         </div>
-
                         <h4
-                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Socket Services
-                        </h4>
+                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            Groups of Requests</h4>
                         <div class="endpoint-list">
-                            <!-- POST /start_socket_io_for_media_sessions -->
                             <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">POST</span>
-                                    <span class="url">/start_socket_io_for_media_sessions</span>
-                                    <span class="purpose">Starts media session socket streaming.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Request Payload</span>
-                                    <code class="json-block">{
-  <span class="json-key">"ip"</span>: <span class="json-string">"192.168.x.x"</span>
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
-  <span class="json-key">"timestamp"</span>: <span class="json-number">1730000000000</span>,
-  <span class="json-key">"message"</span>: <span class="json-string">"Socket service started successfully."</span>
-}</code>
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/app_data</span>
+                                    <span class="purpose">Installed apps</span>
                                 </div>
                             </div>
 
-                            <!-- POST /start_socket_io_for_notifications -->
                             <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">POST</span>
-                                    <span class="url">/start_socket_io_for_notifications</span>
-                                    <span class="purpose">Starts notification streaming socket.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Request Payload</span>
-                                    <code class="json-block">{
-  <span class="json-key">"ip"</span>: <span class="json-string">"192.168.x.x"</span>
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
-  <span class="json-key">"timestamp"</span>: <span class="json-number">1730000000000</span>,
-  <span class="json-key">"message"</span>: <span class="json-string">"Notification socket service started successfully."</span>
-}</code>
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/call_settings</span>
+                                    <span class="purpose">Calls</span>
                                 </div>
                             </div>
-                        </div>
 
-                        <h4
-                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            File Transfer
-                        </h4>
-                        <div class="endpoint-list">
-                            <!-- POST /upload_file -->
                             <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">POST</span>
-                                    <span class="url">/upload_file</span>
-                                    <span class="purpose">Uploads a file to Android Downloads folder.</span>
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/contacts</span>
+                                    <span class="purpose">Contacts</span>
                                 </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Body (Binary Stream)</span>
-                                    <code class="json-block">&lt;Raw File Bytes&gt;</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
-  <span class="json-key">"message"</span>: <span class="json-string">"File downloaded successfully"</span>,
-  <span class="json-key">"filePath"</span>: <span class="json-string">"/storage/emulated/0/Download/example.zip"</span>,
-  <span class="json-key">"fileSize"</span>: <span class="json-number">12.5</span>,
-  <span class="json-key">"duration"</span>: <span class="json-number">3.2</span>,
-  <span class="json-key">"speedMBps"</span>: <span class="json-number">3.9</span>
-}</code>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/file_manager</span>
+                                    <span class="purpose">Files</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/photo_data</span>
+                                    <span class="purpose">Photos</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/video_data</span>
+                                    <span class="purpose">Videos</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/sms_settings</span>
+                                    <span class="purpose">Messages</span>
                                 </div>
                             </div>
                         </div>
@@ -973,7 +810,7 @@
                         <div class="trust-badge">
                             <div class="badge-inner">
                                 <span class="badge-icon">💎</span>
-                                <span class="badge-text">TRUSTED</span>
+                                <span class="badge-text">Local network</span>
                             </div>
                         </div>
                     </div>
@@ -1042,7 +879,7 @@
                         <div class="trust-badge">
                             <div class="badge-inner">
                                 <span class="badge-icon">🛡️</span>
-                                <span class="badge-text">Secure</span>
+                                <span class="badge-text">Local network</span>
                             </div>
                         </div>
                     </div>
@@ -1178,6 +1015,19 @@
                                 </div>
                             </div>
                         </div>
+
+                        <h4
+                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            More Requests</h4>
+                        <div class="endpoint-list">
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/call_settings/is_default_dialer</span>
+                                    <span class="purpose">Says if the companion app is the phone app.</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -1199,7 +1049,7 @@
                         <div class="trust-badge">
                             <div class="badge-inner">
                                 <span class="badge-icon">🛡️</span>
-                                <span class="badge-text">PRIVATE</span>
+                                <span class="badge-text">Local network</span>
                             </div>
                         </div>
                     </div>
@@ -1245,6 +1095,99 @@
                                 </div>
                             </div>
                         </div>
+
+                        <h4
+                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            More Requests</h4>
+                        <div class="endpoint-list">
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/contacts/get_paginated</span>
+                                    <span class="purpose">Contacts page by page.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/contacts/get_by_id</span>
+                                    <span class="purpose">One contact with all details.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/contacts/get_photo</span>
+                                    <span class="purpose">Picture of a contact.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/contacts/search</span>
+                                    <span class="purpose">Search by name or number.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/contacts/get_favorites</span>
+                                    <span class="purpose">Favorites.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/contacts/get_recent</span>
+                                    <span class="purpose">Recent contacts.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/contacts/get_groups</span>
+                                    <span class="purpose">Groups. Use <code>/contacts/get_by_group</code> for the contacts of a group.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post">POST</span>
+                                    <span class="url">/contacts/add</span>
+                                    <span class="purpose">Adds a contact.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post">POST</span>
+                                    <span class="url">/contacts/update</span>
+                                    <span class="purpose">Changes a contact.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/contacts/delete</span>
+                                    <span class="purpose">Deletes a contact.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post">POST</span>
+                                    <span class="url">/contacts/toggle_favorite</span>
+                                    <span class="purpose">Adds a contact to the favorites or removes it.</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -1263,7 +1206,7 @@
                         <div class="trust-badge">
                             <div class="badge-inner">
                                 <span class="badge-icon">🛡️</span>
-                                <span class="badge-text">Secure</span>
+                                <span class="badge-text">Local network</span>
                             </div>
                         </div>
                     </div>
@@ -1484,6 +1427,19 @@
                             </div>
 
                         </div>
+
+                        <h4
+                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            More Requests</h4>
+                        <div class="endpoint-list">
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/file_manager/download</span>
+                                    <span class="purpose">Sends a file to the PC.</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -1504,7 +1460,7 @@
                         <div class="trust-badge">
                             <div class="badge-inner">
                                 <span class="badge-icon">🛡️</span>
-                                <span class="badge-text">Secure</span>
+                                <span class="badge-text">Local network</span>
                             </div>
                         </div>
                     </div>
@@ -1644,6 +1600,75 @@
                                 </div>
                             </div>
                         </div>
+
+                        <h4
+                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            More Requests</h4>
+                        <div class="endpoint-list">
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/photo_data/thumbnail</span>
+                                    <span class="purpose">Small picture for the grid.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/photo_data/get_full_photo_binary</span>
+                                    <span class="purpose">Full picture as a file.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/photo_data/get_photo_info</span>
+                                    <span class="purpose">Size, date and folder of a photo.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/photo_data/search_photos</span>
+                                    <span class="purpose">Search photos.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/photo_data/get_favorites</span>
+                                    <span class="purpose">Favorites. Use <code>/photo_data/toggle_favorite</code> to change them.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/photo_data/rename_photo</span>
+                                    <span class="purpose">Renames a photo.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/photo_data/delete_photo</span>
+                                    <span class="purpose">Deletes a photo. Use <code>/photo_data/delete_photos</code> for more than one.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/photo_data/set_wallpaper</span>
+                                    <span class="purpose">Sets a photo as the wallpaper of the phone.</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -1664,7 +1689,7 @@
                         <div class="trust-badge">
                             <div class="badge-inner">
                                 <span class="badge-icon">🛡️</span>
-                                <span class="badge-text">Secure</span>
+                                <span class="badge-text">Local network</span>
                             </div>
                         </div>
                     </div>
@@ -1738,263 +1763,173 @@
                                 </div>
                             </div>
                         </div>
+
+                        <h4
+                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            More Requests</h4>
+                        <div class="endpoint-list">
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/sms_settings/get_conversations</span>
+                                    <span class="purpose">List of conversations.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/sms_settings/get_conversation_messages</span>
+                                    <span class="purpose">Messages of one conversation.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/sms_settings/search</span>
+                                    <span class="purpose">Search messages.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/sms_settings/get_statistics</span>
+                                    <span class="purpose">Number of messages.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/sms_settings/mark_read</span>
+                                    <span class="purpose">Marks messages as read. Use <code>/sms_settings/mark_unread</code> for the other way.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/sms_settings/export</span>
+                                    <span class="purpose">Exports messages.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="arch-module" id="video-data-api">
+                    <div class="module-header">
+                        <div class="icon-box icon-photo">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                        </div>
+                        <div class="header-text">
+                            <h2>Video Data API</h2>
+                            <p class="sub-text">/video_data • Videos and Streams</p>
+                        </div>
+                    </div>
+                    <div class="module-body">
+                        <p>Gives the videos of the phone to the photo gallery on the PC.</p>
+                        <h4
+                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            Requests</h4>
+                        <div class="endpoint-list">
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/video_data/get_videos</span>
+                                    <span class="purpose">Videos page by page.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/video_data/get_all_folders</span>
+                                    <span class="purpose">Folders with videos. Use <code>/video_data/get_folder_videos</code> for one folder.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/video_data/thumbnail</span>
+                                    <span class="purpose">Small picture of a video.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/video_data/stream_video</span>
+                                    <span class="purpose">Plays the video without downloading it first.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/video_data/download_video</span>
+                                    <span class="purpose">Saves the video on the PC.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/video_data/search_videos</span>
+                                    <span class="purpose">Search videos.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/video_data/toggle_favorite</span>
+                                    <span class="purpose">Adds a video to the favorites or removes it.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method get">GET</span>
+                                    <span class="url">/video_data/delete_video</span>
+                                    <span class="purpose">Deletes a video. Use <code>/video_data/delete_videos</code> for more than one.</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
             </div>
 
             <div id="Files">
-                <!-- FileUploadServer (File Transfer & WebSocket) -->
                 <section class="arch-module" id="file-upload-server">
                     <div class="module-header">
                         <div class="icon-box icon-http">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="17 8 12 3 7 8"></polyline>
-                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                                <path
+                                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                                </path>
                             </svg>
                         </div>
                         <div class="header-text">
-                            <h2>FileUploadServer (File Transfer)</h2>
-                            <p class="sub-text">HTTP + WebSocket • File Streaming • Real-time Sync</p>
+                            <h2>File Sharing</h2>
+                            <p class="sub-text">Separate Project</p>
                         </div>
                     </div>
                     <div class="module-body">
-                        <p>A hybrid server combining <strong>HTTP file transfer endpoints</strong> with
-                            <strong>WebSocket</strong>
-                            for real-time device registration and state sync. Handles multipart uploads, binary
-                            streaming,
-                            and Flutter ↔ Server communication.
-                        </p>
-
-                        <h4
-                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            WebSocket Connection</h4>
-                        <div class="endpoint-list">
-                            <!-- WebSocket Connection -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post"
-                                        style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">WS</span>
-                                    <span class="url">ws://$ip:$port</span>
-                                    <span class="purpose">Persistent WebSocket for device registration & state.</span>
-                                </div>
-                            </div>
-
-                            <!-- Device Registration -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="url" style="font-size: 0.9rem;">type: "register"</span>
-                                    <span class="purpose">Registers connected device with name and IP.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Registration Payload (Device → Server)</span>
-                                    <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"register"</span>,
-  <span class="json-key">"name"</span>: <span class="json-string">"OnePlus 11 5G"</span>
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Server
-                                        Action</span>
-                                    <code class="json-block"><span style="color:#6e7681">// Device added to controller.connectedDevices</span>
-<span style="color:#6e7681">// {socket, {name, ip}} stored for tracking</span></code>
-                                </div>
-                            </div>
-                        </div>
-
-                        <h4
-                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            File Upload Routes</h4>
-                        <div class="endpoint-list">
-                            <!-- GET / -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method get">GET</span>
-                                    <span class="url">/</span>
-                                    <span class="purpose">Serves the file upload HTML page.</span>
-                                </div>
-                                <!-- No JSON to show for HTML response -->
-                            </div>
-
-                            <!-- GET /upload_file -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method get">GET</span>
-                                    <span class="url">/upload_file</span>
-                                    <span class="purpose">Serves the upload page UI.</span>
-                                </div>
-                            </div>
-
-                            <!-- POST /upload_file -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">POST</span>
-                                    <span class="url">/upload_file</span>
-                                    <span class="purpose">Handles multipart file uploads from web/Android.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Request Headers</span>
-                                    <code class="json-block">{
-  <span class="json-key">"Content-Type"</span>: <span class="json-string">"multipart/form-data; boundary=..."</span>,
-  <span class="json-key">"google_display_name"</span>: <span class="json-string">"User Display Name"</span>
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"success"</span>: <span class="json-boolean">true</span>,
-  <span class="json-key">"file_name"</span>: <span class="json-string">"document.pdf"</span>,
-  <span class="json-key">"bytes"</span>: <span class="json-number">1048576</span>
-}</code>
-                                </div>
-                            </div>
-
-                            <!-- POST /download_file -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">POST</span>
-                                    <span class="url">/download_file</span>
-                                    <span class="purpose">Streams a file for download (binary).</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Request Payload Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"file_path"</span>: <span class="json-string">"C:\\Users\\DELL\\Downloads\\document.pdf"</span>
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Headers</span>
-                                    <code class="json-block">{
-  <span class="json-key">"Content-Type"</span>: <span class="json-string">"application/octet-stream"</span>,
-  <span class="json-key">"Content-Disposition"</span>: <span class="json-string">"attachment; filename=\"document.pdf\""</span>,
-  <span class="json-key">"Content-Length"</span>: <span class="json-number">1048576</span>,
-  <span class="json-key">"Cache-Control"</span>: <span class="json-string">"no-cache, no-store, must-revalidate"</span>
-}</code>
-                                </div>
-                            </div>
-                        </div>
-
-                        <h4
-                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Flutter Integration</h4>
-                        <div class="endpoint-list">
-                            <!-- POST /submit -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">POST</span>
-                                    <span class="url">/submit</span>
-                                    <span class="purpose">Receives file paths from Flutter for sending to
-                                        devices.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Request Payload Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"file_paths"</span>: [
-    <span class="json-string">"C:\\Users\\DELL\\Documents\\file1.pdf"</span>,
-    <span class="json-string">"C:\\Users\\DELL\\Documents\\file2.jpg"</span>
-  ],
-  <span class="json-key">"is_send_to"</span>: <span class="json-boolean">true</span>
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"ok"</span>: <span class="json-boolean">true</span>,
-  <span class="json-key">"received_count"</span>: <span class="json-number">2</span>,
-  <span class="json-key">"file_paths"</span>: [
-    <span class="json-string">"C:\\Users\\DELL\\Documents\\file1.pdf"</span>,
-    <span class="json-string">"C:\\Users\\DELL\\Documents\\file2.jpg"</span>
-  ]
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Internal
-                                        Actions</span>
-                                    <code class="json-block"><span style="color:#6e7681">// 1. Brings window to front via windowManager</span>
-<span style="color:#6e7681">// 2. Fetches available devices from Flask backend</span>
-<span style="color:#6e7681">// 3. Updates controller.fileList with new entries</span>
-<span style="color:#6e7681">// 4. Each file stored with status: "Ready"</span></code>
-                                </div>
-                            </div>
-
-                            <!-- GET /toggle_file_transfer_visibility -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method get">GET</span>
-                                    <span class="url">/toggle_file_transfer_visibility</span>
-                                    <span class="purpose">Toggles the file transfer window visibility.(Alt + F)</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Response</span>
-                                    <code class="json-block"><span class="json-string">"Toggled"</span></code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Behavior</span>
-                                    <code class="json-block"><span style="color:#6e7681">// If window visible → hide()</span>
-<span style="color:#6e7681">// If window hidden → show() + focus()</span></code>
-                                </div>
-                            </div>
-                        </div>
-
-                        <h4
-                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Legacy Binary Upload (Flutter Client)</h4>
-                        <div class="endpoint-list">
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">POST</span>
-                                    <span class="url">/upload_file</span>
-                                    <span class="purpose">Legacy binary upload fallback (no multipart boundary).</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Request Headers</span>
-                                    <code class="json-block">{
-  <span class="json-key">"filename"</span>: <span class="json-string">"report.pdf"</span>,
-  <span class="json-key">"content-length"</span>: <span class="json-number">2097152</span>,
-  <span class="json-key">"x-forwarded-for"</span>: <span class="json-string">"192.168.29.168"</span>
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"success"</span>: <span class="json-boolean">true</span>,
-  <span class="json-key">"file_name"</span>: <span class="json-string">"report.pdf"</span>
-}</code>
-                                </div>
-                            </div>
-                        </div>
-
-                        <h4
-                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Static File Serving</h4>
-                        <div class="endpoint-list">
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method get">GET</span>
-                                    <span class="url">/{filename}.html | .css | .js</span>
-                                    <span class="purpose">Serves HTML, CSS, JS from assets folder.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Content Types</span>
-                                    <code class="json-block">{
-  <span class="json-key">".html"</span>: <span class="json-string">"text/html"</span>,
-  <span class="json-key">".css"</span>: <span class="json-string">"text/css"</span>,
-  <span class="json-key">".js"</span>: <span class="json-string">"application/javascript"</span>
-}</code>
-                                    <span class="json-label" style="border-top: 1px solid rgba(255,255,255,0.05);">Asset
-                                        Location</span>
-                                    <code
-                                        class="json-block"><span class="json-string">"lib/html_files/{filename}"</span></code>
-                                </div>
-                            </div>
-                        </div>
-
-
-
+                        <p>File sharing in the browser was part of older versions. It is its own project now: <a href="https://github.com/Shrey113/file-sharing-system" target="_blank" rel="noopener">File Sharing System</a>. Inside the app, files go over the <a href="#file-manager-api">File Manager API</a> or ADB.</p>
                     </div>
                 </section>
             </div>
 
             <div id="Notification">
-                <!-- 1. NOTIFICATION SERVER (HTTP Control) -->
-                <section class="arch-module" id="notification-server">
+                <section class="arch-module" id="notification-tcp-server">
                     <div class="module-header">
                         <div class="icon-box icon-http">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2003,491 +1938,216 @@
                             </svg>
                         </div>
                         <div class="header-text">
-                            <h2>Notification Server (HTTP)</h2>
-                            <p class="sub-text"> UI Toggle Control • Stream Events</p>
-                        </div>
-
-                    </div>
-                    <div class="module-body">
-                        <p>A <strong>singleton HTTP server</strong> that manages notification UI visibility toggles.
-                            Exposes a stream controller for real-time UI state updates across the application.</p>
-
-
-
-                        <h4
-                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            HTTP Endpoints</h4>
-                        <div class="endpoint-list">
-
-
-                            <!-- POST /toggle_notification_ui -->
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">POST</span>
-                                    <span class="url">/toggle_notification_ui</span>
-                                    <span class="purpose">Toggles the notification overlay UI visibility.(Alt +
-                                        N)</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Request Payload Model (Optional)</span>
-                                    <code class="json-block">{
-  <span class="json-key">"toggle_timestamp"</span>: <span class="json-number">1703097600000</span>
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
-  <span class="json-key">"message"</span>: <span class="json-string">"Toggle notification UI processed successfully"</span>,
-  <span class="json-key">"timestamp"</span>: <span class="json-number">1703097600123</span>
-}</code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Stream Event
-                                        Emitted</span>
-                                    <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"toggle_ui"</span>,
-  <span class="json-key">"timestamp"</span>: <span class="json-number">1703097600123</span>,
-  <span class="json-key">"request_timestamp"</span>: <span class="json-number">1703097600000</span>
-}</code>
-                                </div>
-                            </div>
-                        </div>
-
-                        <h4
-                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Stream Controller</h4>
-                        <div class="endpoint-list">
-                            <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method get"
-                                        style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">STREAM</span>
-                                    <span class="url">notificationUpdates</span>
-                                    <span class="purpose">Broadcast stream for UI toggle events.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Stream Type</span>
-                                    <code class="json-block"><span class="json-string">Stream&lt;Map&lt;String, dynamic&gt;&gt;</span>
-<span style="color:#6e7681">// Broadcast stream - multiple listeners supported</span></code>
-                                    <span class="json-label" style="border-top: 1px solid rgba(255,255,255,0.05);">Event
-                                        Model</span>
-                                    <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"toggle_ui"</span>,
-  <span class="json-key">"timestamp"</span>: <span class="json-number">1703097600123</span>,
-  <span class="json-key">"request_timestamp"</span>: <span class="json-number">1703097600000</span> <span style="color:#6e7681">// from request</span>
-}</code>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </section>
-
-                <!-- 2. NOTIFICATION TCP SERVER (Socket Streaming) -->
-                <section class="arch-module" id="notification-tcp-server">
-                    <div class="module-header">
-                        <div class="icon-box icon-ws">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path
-                                    d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83">
-                                </path>
-                            </svg>
-                        </div>
-                        <div class="header-text">
-                            <h2>Notification TCP Server</h2>
-                            <p class="sub-text">LAN Accessible • JSON Line Protocol</p>
+                            <h2>Notification Socket</h2>
+                            <p class="sub-text">TCP • Port 9633 • One JSON message on each line</p>
                         </div>
                     </div>
                     <div class="module-body">
-                        <p>A <strong>raw TCP socket server</strong> bound to the local network IP for receiving
-                            notification data from Android devices. Uses <strong>JSON line protocol</strong>
-                            (newline-delimited JSON)
-                            for reliable message parsing.</p>
-
-
+                        <p>The desktop app opens this port and the phone connects to it. All fields are on the <a href="media_notification.html">Media & Notifications</a> page.</p>
                         <h4
                             style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Client Connection Flow</h4>
-                        <div class="endpoint-list">
-                            <!-- Connection -->
+                            From the Phone</h4>
+                        <div class="endpoint-list" style="margin-bottom: 2rem;">
                             <div class="ep-card">
-                                <div class="ep-header">
+                                <div class="ep-header" style="border-bottom: none;">
                                     <span class="method post"
-                                        style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">CONNECT</span>
-                                    <span class="url">Client → Server</span>
-                                    <span class="purpose">Android device connects via TCP socket.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Connection Tracking</span>
-                                    <code class="json-block"><span style="color:#6e7681">// Server logs:</span>
-<span class="json-string">"📡 Client connected: 192.168.29.168 (total=1)"</span>
-
-<span style="color:#6e7681">// Client stored in _clients list</span>
-<span style="color:#6e7681">// Buffer initialized for JSON line parsing</span></code>
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "register_notification_client"</span>
+                                    <span class="purpose">Tells which phone uses this connection.</span>
                                 </div>
                             </div>
 
-                            <!-- Incoming Data -->
                             <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="url" style="font-size: 0.9rem;">Incoming JSON Message</span>
-                                    <span class="purpose">Parsed JSON objects emitted to stream.</span>
-                                </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Message Format (Android → Server)</span>
-                                    <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"notification"</span>,
-  <span class="json-key">"title"</span>: <span class="json-string">"New Message"</span>,
-  <span class="json-key">"body"</span>: <span class="json-string">"You have a new notification"</span>,
-  <span class="json-key">"package"</span>: <span class="json-string">"com.whatsapp"</span>,
-  <span class="json-key">"timestamp"</span>: <span class="json-number">1703097600000</span>
-}<span class="json-string">\n</span> <span style="color:#6e7681">← newline delimiter required</span></code>
-                                    <span class="json-label"
-                                        style="border-top: 1px solid rgba(255,255,255,0.05);">Stream
-                                        Output</span>
-                                    <code class="json-block"><span style="color:#6e7681">// notificationsStream emits:</span>
-{
-  <span class="json-key">"type"</span>: <span class="json-string">"notification"</span>,
-  <span class="json-key">"title"</span>: <span class="json-string">"New Message"</span>,
-  <span class="json-key">"body"</span>: <span class="json-string">"You have a new notification"</span>,
-  ...
-}</code>
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "notification"</span>
+                                    <span class="purpose">A new or changed notification.</span>
                                 </div>
                             </div>
 
-                            <!-- Disconnect -->
                             <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method get"
-                                        style="background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.3);">DISCONNECT</span>
-                                    <span class="url">Client Disconnection</span>
-                                    <span class="purpose">Automatic cleanup and exit on empty clients.</span>
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "notification_list"</span>
+                                    <span class="purpose">All notifications, sent after the connection.</span>
                                 </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Disconnect Behavior</span>
-                                    <code class="json-block"><span style="color:#6e7681">// On client disconnect:</span>
-<span class="json-string">"🔌 Disconnected: 192.168.29.168:54321"</span>
-<span class="json-string">"🧹 Cleaned up client (remaining=0)"</span>
+                            </div>
 
-<span style="color:#6e7681">// ⚠️ If no clients remain → exit(0)</span>
-<span class="json-string">"🚪 No clients remaining — exiting immediately."</span></code>
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "notification_removed"</span>
+                                    <span class="purpose">A notification is gone.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "clear_all_notifications_result"</span>
+                                    <span class="purpose">How many notifications were cleared.</span>
                                 </div>
                             </div>
                         </div>
-
                         <h4
-                            style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                            Outgoing Commands</h4>
+                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            From the PC</h4>
                         <div class="endpoint-list">
                             <div class="ep-card">
-                                <div class="ep-header">
-                                    <span class="method post">SEND</span>
-                                    <span class="url">sendCommandToAll(cmd)</span>
-                                    <span class="purpose">Broadcast JSON command to all connected clients.</span>
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">type: "send_reply"</span>
+                                    <span class="purpose">Answers a message.</span>
                                 </div>
-                                <div class="ep-body">
-                                    <span class="json-label">Command Format (Server → Clients)</span>
-                                    <code class="json-block">{
-  <span class="json-key">"action"</span>: <span class="json-string">"dismiss"</span>,
-  <span class="json-key">"notification_id"</span>: <span class="json-string">"12345"</span>
-}<span class="json-string">\n</span></code>
-                                    <span class="json-label" style="border-top: 1px solid rgba(255,255,255,0.05);">
-                                        Broadcast Log</span>
-                                    <code
-                                        class="json-block"><span class="json-string">"📤 Sent to 2 clients: {action: dismiss, ...}"</span></code>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">type: "action_click"</span>
+                                    <span class="purpose">Presses a button of the notification.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">type: "dismiss_notification"</span>
+                                    <span class="purpose">Removes a notification on the phone.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">type: "clear_all_notifications"</span>
+                                    <span class="purpose">Removes all notifications that can be removed.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">type: "resend_notifications"</span>
+                                    <span class="purpose">Asks for the full list again.</span>
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </section>
             </div>
 
             <div id="Media">
-                <!-- 1. MEDIA DATA MANAGER (HTTP Control) -->
-                <section class="arch-module" id="media-data-manager">
+                <section class="arch-module" id="media-tcp-server">
                     <div class="module-header">
-                        <div class="icon-box icon-http">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polygon points="10 8 16 12 10 16 10 8"></polygon>
-                            </svg>
-                        </div>
-                        <div class="header-text">
-                            <h2>Media DataManager (HTTP)</h2>
-                            <p class="sub-text">Window Visibility • Media Control</p>
-                        </div>
-                    </div>
-                    <div class="module-body">
-                        <p>A <strong>singleton HTTP server</strong> for controlling the media playback window
-                            visibility.
-                            Integrates with <code>window_manager</code> to show/hide the media overlay UI.</p>
-
-                        <!-- GET /toggle_media_visibility -->
-                        <div class="ep-card">
-                            <div class="ep-header">
-                                <span class="method get">GET</span>
-                                <span class="url">/toggle_media_visibility</span>
-                                <span class="purpose">Toggles the media window show/hide state.(Alt + M) </span>
-                            </div>
-                            <div class="ep-body">
-                                <span class="json-label">Response Model (Success)</span>
-                                <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"success"</span>,
-  <span class="json-key">"message"</span>: <span class="json-string">"Media window visibility toggled"</span>,
-  <span class="json-key">"is_visible"</span>: <span class="json-boolean">true</span>
-}</code>
-                                <span class="json-label"
-                                    style="border-top: 1px solid rgba(255,255,255,0.05);">Behavior</span>
-                                <code class="json-block"><span style="color:#6e7681">// If window is visible → windowManager.hide()</span>
-<span style="color:#6e7681">// If window is hidden → windowManager.show()</span>
-<span style="color:#6e7681">// Returns the NEW visibility state</span></code>
-                                <span class="json-label" style="border-top: 1px solid rgba(255,255,255,0.05);">Response
-                                    Model
-                                    (Error)</span>
-                                <code class="json-block">{
-  <span class="json-key">"status"</span>: <span class="json-string">"error"</span>,
-  <span class="json-key">"message"</span>: <span class="json-string">"Error toggling visibility: $error"</span>
-}</code>
-                            </div>
-                        </div>
-                    </div>
-
-            </div>
-            </section>
-
-            <!-- 2. MEDIA TCP SERVER (Socket Streaming) -->
-            <section class="arch-module" id="media-tcp-server">
-                <div class="module-header">
-                    <div class="icon-box icon-ws">
+                        <div class="icon-box icon-ws">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M9 18V5l12-2v13"></path>
                             <circle cx="6" cy="18" r="3"></circle>
                             <circle cx="18" cy="16" r="3"></circle>
                         </svg>
                     </div>
-                    <div class="header-text">
-                        <h2>Media TCP Server</h2>
-                        <p class="sub-text">Media Sync • Smart Caching</p>
-                    </div>
-                </div>
-                <div class="module-body">
-                    <p>A <strong>high-performance TCP socket server</strong> for streaming media metadata from
-                        Android devices.
-                        Features <strong>intelligent caching</strong>, <strong>debounced updates</strong>, and
-                        <strong>IP-based client grouping</strong> for reliable playback state sync.
-                    </p>
-
-
-
-                    <h4
-                        style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                        Client Connection & IP Grouping</h4>
-                    <div class="endpoint-list">
-                        <div class="ep-card">
-                            <div class="ep-header">
-                                <span class="method post"
-                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">CONNECT</span>
-                                <span class="url">Client → Server</span>
-                                <span class="purpose">Android device connects, replacing previous connection from
-                                    same IP.</span>
-                            </div>
-                            <div class="ep-body">
-                                <span class="json-label">Connection Behavior</span>
-                                <code class="json-block"><span style="color:#6e7681">// New client from same IP replaces old connection:</span>
-<span class="json-string">"🔌 Client connected: 192.168.29.168:54321"</span>
-
-<span style="color:#6e7681">// _clientGroups[ip] = [newSocket]</span>
-<span style="color:#6e7681">// Previous sockets from same IP destroyed</span></code>
-                            </div>
+                        <div class="header-text">
+                            <h2>Media Socket</h2>
+                            <p class="sub-text">TCP • Port 9632 • One JSON message on each line</p>
                         </div>
                     </div>
-
-                    <h4
-                        style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                        Media Data Types</h4>
-                    <div class="endpoint-list">
-                        <!-- Core Info -->
-                        <div class="ep-card">
-                            <div class="ep-header">
-                                <span class="url" style="font-size: 0.9rem;">type: "core_info"</span>
-                                <span class="purpose">Basic playback metadata (title, artist, state).</span>
+                    <div class="module-body">
+                        <p>The desktop app opens this port and the phone connects to it. When the phone disconnects, its player goes away on the PC. All fields are on the <a href="media_notification.html">Media & Notifications</a> page.</p>
+                        <h4
+                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            From the Phone</h4>
+                        <div class="endpoint-list" style="margin-bottom: 2rem;">
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "register_media_client"</span>
+                                    <span class="purpose">Tells which phone uses this connection.</span>
+                                </div>
                             </div>
-                            <div class="ep-body">
-                                <span class="json-label">Payload Model (Android → Server)</span>
-                                <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"core_info"</span>,
-  <span class="json-key">"package_name"</span>: <span class="json-string">"com.spotify.music"</span>,
-  <span class="json-key">"title"</span>: <span class="json-string">"Blinding Lights"</span>,
-  <span class="json-key">"artist"</span>: <span class="json-string">"The Weeknd"</span>,
-  <span class="json-key">"album"</span>: <span class="json-string">"After Hours"</span>,
-  <span class="json-key">"is_playing"</span>: <span class="json-boolean">true</span>,
-  <span class="json-key">"position"</span>: <span class="json-number">45000</span>,
-  <span class="json-key">"duration"</span>: <span class="json-number">200000</span>
-}</code>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "core_info"</span>
+                                    <span class="purpose">Song, position and state of the player.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "app_icon"</span>
+                                    <span class="purpose">Icon of the media app.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "album_art"</span>
+                                    <span class="purpose">Cover of the song.</span>
+                                </div>
+                            </div>
+
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(139, 92, 246, 0.15); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3);">PHONE</span>
+                                    <span class="url">type: "remove_info"</span>
+                                    <span class="purpose">The media app has stopped.</span>
+                                </div>
                             </div>
                         </div>
+                        <h4
+                            style="color: var(--text-muted); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            From the PC</h4>
+                        <div class="endpoint-list">
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">type: "playback_cmd"</span>
+                                    <span class="purpose">Play, pause, next and previous.</span>
+                                </div>
+                            </div>
 
-                        <!-- App Icon -->
-                        <div class="ep-card">
-                            <div class="ep-header">
-                                <span class="url" style="font-size: 0.9rem;">type: "app_icon"</span>
-                                <span class="purpose">Application icon as Base64 image.</span>
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">type: "seek_update"</span>
+                                    <span class="purpose">Goes to a position or skips some seconds.</span>
+                                </div>
                             </div>
-                            <div class="ep-body">
-                                <span class="json-label">Payload Model (Android → Server)</span>
-                                <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"app_icon"</span>,
-  <span class="json-key">"package_name"</span>: <span class="json-string">"com.spotify.music"</span>,
-  <span class="json-key">"icon_base64"</span>: <span class="json-string">"/9j/4AAQSkZJRgABAQAA..."</span>
-}</code>
-                            </div>
-                        </div>
 
-                        <!-- Album Art -->
-                        <div class="ep-card">
-                            <div class="ep-header">
-                                <span class="url" style="font-size: 0.9rem;">type: "album_art"</span>
-                                <span class="purpose">Album artwork as Base64 image.</span>
-                            </div>
-                            <div class="ep-body">
-                                <span class="json-label">Payload Model (Android → Server)</span>
-                                <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"album_art"</span>,
-  <span class="json-key">"package_name"</span>: <span class="json-string">"com.spotify.music"</span>,
-  <span class="json-key">"art_base64"</span>: <span class="json-string">"/9j/4AAQSkZJRgABAQAA..."</span>
-}</code>
-                            </div>
-                        </div>
-
-                        <!-- Remove Info -->
-                        <div class="ep-card">
-                            <div class="ep-header">
-                                <span class="url" style="font-size: 0.9rem;">type: "remove_info"</span>
-                                <span class="purpose">Clear media session for a package.</span>
-                            </div>
-                            <div class="ep-body">
-                                <span class="json-label">Payload Model (Android → Server)</span>
-                                <code class="json-block">{
-  <span class="json-key">"type"</span>: <span class="json-string">"remove_info"</span>,
-  <span class="json-key">"package_name"</span>: <span class="json-string">"com.spotify.music"</span>
-}</code>
-                                <span class="json-label" style="border-top: 1px solid rgba(255,255,255,0.05);">
-                                    Callback Emitted</span>
-                                <code class="json-block"><span style="color:#6e7681">// onMediaUpdate called with:</span>
-{
-  <span class="json-key">"package_name"</span>: <span class="json-string">"com.spotify.music"</span>,
-  <span class="json-key">"type"</span>: <span class="json-string">"remove_info"</span>
-}</code>
+                            <div class="ep-card">
+                                <div class="ep-header" style="border-bottom: none;">
+                                    <span class="method post"
+                                    style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">PC</span>
+                                    <span class="url">type: "resend_all"</span>
+                                    <span class="purpose">Asks for all data again.</span>
+                                </div>
                             </div>
                         </div>
                     </div>
+                </section>
+            </div>
 
-                    <h4
-                        style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                        Smart Cache System</h4>
-                    <div class="endpoint-list">
-                        <div class="ep-card">
-                            <div class="ep-header">
-                                <span class="method get"
-                                    style="background: rgba(234, 179, 8, 0.15); color: #facc15; border-color: rgba(234, 179, 8, 0.3);">CACHE</span>
-                                <span class="url">_mediaCache</span>
-                                <span class="purpose">Intelligent per-package media data caching.</span>
-                            </div>
-                            <div class="ep-body">
-                                <span class="json-label">Cache Structure</span>
-                                <code class="json-block">{
-  <span class="json-key">"com.spotify.music"</span>: {
-    <span class="json-key">"core_info"</span>: { <span style="color:#6e7681">/* title, artist, etc */</span> },
-    <span class="json-key">"app_icon"</span>: { <span style="color:#6e7681">/* icon_base64 */</span> },
-    <span class="json-key">"album_art"</span>: { <span style="color:#6e7681">/* art_base64 */</span> }
-  },
-  <span class="json-key">"com.google.android.youtube.music"</span>: { ... }
-}</code>
-                                <span class="json-label" style="border-top: 1px solid rgba(255,255,255,0.05);">Merge
-                                    Behavior</span>
-                                <code class="json-block"><span style="color:#6e7681">// After 150ms debounce, all cached data merged:</span>
-{
-  <span class="json-key">"package_name"</span>: <span class="json-string">"com.spotify.music"</span>,
-  <span class="json-key">"title"</span>: <span class="json-string">"Blinding Lights"</span>,
-  <span class="json-key">"artist"</span>: <span class="json-string">"The Weeknd"</span>,
-  <span class="json-key">"icon_base64"</span>: <span class="json-string">"..."</span>,
-  <span class="json-key">"art_base64"</span>: <span class="json-string">"..."</span>
-}
-<span style="color:#6e7681">// → onMediaUpdate?.call(merged)</span></code>
-                            </div>
-                        </div>
-                    </div>
 
-                    <h4
-                        style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                        Outgoing Commands</h4>
-                    <div class="endpoint-list">
-                        <!-- Send to All -->
-                        <div class="ep-card">
-                            <div class="ep-header">
-                                <span class="method post">SEND</span>
-                                <span class="url">sendCommandToAll(cmd)</span>
-                                <span class="purpose">Broadcast command to all connected clients.</span>
-                            </div>
-                            <div class="ep-body">
-                                <span class="json-label">Command Examples (Server → Android)</span>
-                                <code
-                                    class="json-block"><span style="color:#6e7681">// Play/Pause</span>
-{ <span class="json-key">"action"</span>: <span class="json-string">"play"</span> }
-{ <span class="json-key">"action"</span>: <span class="json-string">"pause"</span> }
-
-<span style="color:#6e7681">// Skip tracks</span>
-{ <span class="json-key">"action"</span>: <span class="json-string">"next"</span> }
-{ <span class="json-key">"action"</span>: <span class="json-string">"previous"</span> }
-
-<span style="color:#6e7681">// Seek to position</span>
-{ <span class="json-key">"action"</span>: <span class="json-string">"seek"</span>, <span class="json-key">"position"</span>: <span class="json-number">60000</span> }</code>
-                            </div>
-                        </div>
-
-                        <!-- Send to IP -->
-                        <div class="ep-card">
-                            <div class="ep-header">
-                                <span class="method post">SEND</span>
-                                <span class="url">sendCommandToIp(ip, cmd)</span>
-                                <span class="purpose">Send command to specific device by IP.</span>
-                            </div>
-                            <div class="ep-body">
-                                <span class="json-label">Targeted Command</span>
-                                <code class="json-block"><span style="color:#6e7681">// Send to specific device:</span>
-sendCommandToIp(<span class="json-string">"192.168.29.168"</span>, {
-  <span class="json-key">"action"</span>: <span class="json-string">"pause"</span>
-});</code>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h4
-                        style="color: var(--text-muted); margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                        Disconnect Handling</h4>
-                    <div class="endpoint-list">
-                        <div class="ep-card">
-                            <div class="ep-header">
-                                <span class="method get"
-                                    style="background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.3);">DISCONNECT</span>
-                                <span class="url">_handleDisconnect(ip)</span>
-                                <span class="purpose">Cleanup on client disconnect with cache clear.</span>
-                            </div>
-                            <div class="ep-body">
-                                <span class="json-label">Disconnect Actions</span>
-                                <code class="json-block"><span style="color:#6e7681">// 1. Destroy all sockets for IP</span>
-<span style="color:#6e7681">// 2. Remove from _clientGroups</span>
-<span style="color:#6e7681">// 3. Clear entire _mediaCache</span>
-<span style="color:#6e7681">// 4. Emit remove_All event:</span>
-{
-  <span class="json-key">"package_name"</span>: <span class="json-string">"192.168.29.168"</span>,
-  <span class="json-key">"type"</span>: <span class="json-string">"remove_All"</span>
-}
-
-<span style="color:#6e7681">// ⚠️ If no clients remain → exit(0)</span></code>
-                            </div>
-                        </div>
-                    </div>
                     <br>
                     <br>
                     <div class="cmd-list" style="margin-bottom: 1.5rem;">
@@ -2511,7 +2171,7 @@ sendCommandToIp(<span class="json-string">"192.168.29.168"</span>, {
     </div>
 
     <!-- Floating GitHub Discussion Box -->
-    <a href="https://github.com/Shrey113/Adb-Device-Manager-2/discussions/new/choose" target="_blank"
+    <a href="https://github.com/Shrey113/Adb-Device-Manager/discussions/new/choose" target="_blank"
         class="github-floating-box">
         <div class="gh-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

@@ -43,15 +43,14 @@
                     </svg>
                     Architecture
                 </h2>
-                <p class="section-intro">The application follows a modular architecture with clear separation of
-                    concerns, utilizing Redux for state management and Hive for persistence.</p>
+                <p class="section-intro">The desktop app is written in Flutter and works on Windows, Linux and macOS. It talks with the phone over ADB or with the companion app.</p>
 
                 <div class="flow-diagram">
                     <div class="flow-step">
                         <div class="step-number">1</div>
                         <div class="step-content">
                             <div class="step-title">Open App</div>
-                            <div class="step-desc"> initializes Flutter And Start all Background Process</div>
+                            <div class="step-desc"> Starts the desktop app and its background services</div>
                         </div>
                     </div>
                     <div class="flow-arrow">↓</div>
@@ -59,8 +58,7 @@
                         <div class="step-number">2</div>
                         <div class="step-content">
                             <div class="step-title">State & Storage</div>
-                            <div class="step-desc">Centralized state via <code>redux.dart</code> backed by Hive database
-                                for offline persistence.</div>
+                            <div class="step-desc">Loads settings and known devices from files on the PC</div>
                         </div>
                     </div>
                     <div class="flow-arrow">↓</div>
@@ -68,7 +66,7 @@
                         <div class="step-number">3</div>
                         <div class="step-content">
                             <div class="step-title">Device Connection</div>
-                            <div class="step-desc">Make a Connection with device via Stored Old Connection For ADB & APP
+                            <div class="step-desc">Finds the phones again, with ADB and with the companion app
                             </div>
                         </div>
                     </div>
@@ -77,8 +75,7 @@
                         <div class="step-number">4</div>
                         <div class="step-content">
                             <div class="step-title">Modules</div>
-                            <div class="step-desc">Core feature modules interact with the store to render UI and manage
-                                device connections.</div>
+                            <div class="step-desc">Each tool opens its own connection to the phone and shows the data</div>
                         </div>
                     </div>
                 </div>
@@ -109,8 +106,7 @@
                                 </svg>
                             </div>
                             <h3>Add New Device</h3>
-                            <p>ADB connection protocols, wireless pairing logic (QR/Code), and fallback USB tethering
-                                mechanisms.</p>
+                            <p>USB, wireless debugging with a QR or pairing code, and the companion app.</p>
                             <div class="module-link-action">
                                 Read Documentation &rarr;
                             </div>
@@ -129,8 +125,7 @@
                                 </svg>
                             </div>
                             <h3>Android Dex</h3>
-                            <p>Full desktop environment simulation. Audio routing engine, input injection, and window
-                                management.</p>
+                            <p>A desktop made of phone apps, or Samsung DeX on a virtual screen.</p>
                             <div class="module-link-action">
                                 Read Documentation &rarr;
                             </div>
@@ -147,9 +142,8 @@
                                     <line x1="12" y1="18" x2="12.01" y2="18"></line>
                                 </svg>
                             </div>
-                            <h3>Android Desktop</h3>
-                            <p>Per-app orchestration. Launching specific packages in isolated virtual displays with
-                                custom resolutions.</p>
+                            <h3>Desktop Mode</h3>
+                            <p>Phone apps in their own windows, each on its own virtual screen.</p>
                             <div class="module-link-action">
                                 Read Documentation &rarr;
                             </div>
@@ -175,8 +169,7 @@
                                 </svg>
                             </div>
                             <h3>Device Control</h3>
-                            <p>Granular service management for Screen Mirroring, Audio Forwarding, and Input Injection
-                                subsystems.</p>
+                            <p>Screen mirroring, audio streaming and input control as separate processes.</p>
                             <div class="module-link-action">
                                 Read Documentation &rarr;
                             </div>
@@ -196,8 +189,7 @@
                                 </svg>
                             </div>
                             <h3>Device Camera</h3>
-                            <p>Direct video feed integration. High-speed capture, resolution switching, and multi-camera
-                                support via Scrcpy V2.</p>
+                            <p>The phone camera in a window or as a webcam, with scrcpy.</p>
                             <div class="module-link-action">
                                 Read Documentation &rarr;
                             </div>
@@ -216,8 +208,7 @@
                                 </svg>
                             </div>
                             <h3>Communication</h3>
-                            <p>Unified telephony suite. Manage Calls, Contacts, and SMS via custom on-device HTTP
-                                bridge.</p>
+                            <p>Calls, contacts and SMS over ADB or the companion app.</p>
                             <div class="module-link-action">
                                 Read Documentation &rarr;
                             </div>
@@ -236,8 +227,7 @@
                                 </svg>
                             </div>
                             <h3>Media & Notifications</h3>
-                            <p>Live sync engine. Bidirectional control for media playback and notification interactions
-                                via TCP.</p>
+                            <p>Messages between the phone and the PC for the media player and notifications.</p>
                             <div class="module-link-action">
                                 Read Documentation &rarr;
                             </div>
@@ -255,7 +245,7 @@
                     </svg>
                     System Reference
                 </h2>
-                <p class="section-intro">Core architectural documentation.</p>
+                <p class="section-intro">How the parts of the app talk to each other.</p>
 
                 <div class="reference-grid">
 
@@ -270,7 +260,7 @@
                         </div>
                         <div class="k-content">
                             <h3>Data Classification</h3>
-                            <p>Schema definitions for Hive storage.</p>
+                            <p>What the app keeps about devices and apps.</p>
                             <span class="k-link">View Models &rarr;</span>
                         </div>
                     </a>
@@ -287,7 +277,7 @@
                         </div>
                         <div class="k-content">
                             <h3>Server Architecture</h3>
-                            <p>HTTP Bridge, WebSocket & TCP layers.</p>
+                            <p>Ports, requests and messages.</p>
                             <span class="k-link">View Protocols &rarr;</span>
                         </div>
                     </a>
