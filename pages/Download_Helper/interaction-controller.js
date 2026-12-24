@@ -31,8 +31,9 @@ function selectSetup(setupType) {
         if (userSelection.platform === 'windows') {
             window.location.href = 'Full-setup.html';
         } else if (userSelection.platform === 'linux') {
-            // Placeholder for Linux guide
-            alert('Linux setup guide coming soon!');
+            window.location.href = '../../docs/installation.html#linux';
+        } else if (userSelection.platform === 'macos') {
+            window.location.href = '../../docs/installation.html#mac';
         } else {
             // Fallback
             console.log('Setup complete:', userSelection);
@@ -85,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.location.pathname.includes('device-platform-selection')) {
             if (e.key === '1') selectPlatform('windows');
             if (e.key === '2') selectPlatform('linux');
-            // macOS (key 3) is disabled - coming soon
+            if (e.key === '3') selectPlatform('macos');
         }
         
         // Number keys for quick selection (Page 2)
