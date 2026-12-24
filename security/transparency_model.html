@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="ADB Device Manager Transparency Report — Technical details on connections, third-party libraries, VirusTotal audits, and independent verification instructions.">
+        content="Libraries, internet connections and stored data of ADB Device Manager, and how you can check them yourself.">
     <meta name="author" content="Shrey113">
     <meta name="theme-color" content="#2563eb">
     <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
@@ -32,7 +32,7 @@
     <header class="header">
         <div class="header-content">
             <a href="trust_center.html" class="logo">
-                <img src="https://cdn.jsdelivr.net/gh/shrey113/Adb-Device-Manager-2@latest/images/app_webp_50.webp"
+                <img src="https://cdn.jsdelivr.net/gh/shrey113/Adb-Device-Manager@latest/images/app_webp_50.webp"
                     class="logo-icon" alt="ADB Device Manager" width="32" height="32">
                 <span>ADB Device Manager</span>
             </a>
@@ -51,26 +51,26 @@
     <main class="main-container">
         <section class="hero">
             <h1 class="hero-title">Transparency Report</h1>
-            <p class="hero-subtitle">Independent verification steps, dependencies, and zero-collection audits.</p>
+            <p class="hero-subtitle">Which libraries and connections the app uses, and how you can check them yourself.</p>
         </section>
 
         <!-- Summary Badges: Scannability -->
         <div class="summary-badges">
             <div class="summary-badge-item">
-                <i data-lucide="shield-check"></i>
-                <span>Zero Telemetry</span>
+                <i data-lucide="server-off"></i>
+                <span>No Servers of Ours</span>
             </div>
             <div class="summary-badge-item">
-                <i data-lucide="shield-check"></i>
-                <span>Zero Trackers</span>
+                <i data-lucide="ban"></i>
+                <span>No Ads</span>
             </div>
             <div class="summary-badge-item">
-                <i data-lucide="shield-check"></i>
-                <span>Auditable Traffic</span>
+                <i data-lucide="bar-chart-2"></i>
+                <span>Google Analytics Library on the Phone</span>
             </div>
             <div class="summary-badge-item">
-                <i data-lucide="shield-check"></i>
-                <span>VirusTotal Verified</span>
+                <i data-lucide="eye"></i>
+                <span>Traffic You Can Check</span>
             </div>
         </div>
 
@@ -79,74 +79,67 @@
             <div class="summary-index">
                 <h4>In this document</h4>
                 <ul>
-                    <li><a href="#non-collection">Non-Collection Matrix</a></li>
-                    <li><a href="#network-profile">Network Activity</a></li>
-                    <li><a href="#dependencies">Open Source SDKs</a></li>
-                    <li><a href="#wireshark-guide">Wireshark Audit Guide</a></li>
-                    <li><a href="#changelog">Privacy Changelog</a></li>
+                    <li><a href="#non-collection">What Is Not in the App</a></li>
+                    <li><a href="#google-libraries">Google Libraries</a></li>
+                    <li><a href="#network-profile">Internet Connections</a></li>
+                    <li><a href="#dependencies">Components</a></li>
+                    <li><a href="#wireshark-guide">Check It Yourself</a></li>
+                    <li><a href="#changelog">Changes</a></li>
                 </ul>
             </div>
             <div class="summary-meta">
                 <span>Reading Time</span>
-                <strong>3 min</strong>
+                <strong>4 min</strong>
             </div>
         </div>
 
-        <!-- Section 1: Non-Collection Matrix -->
         <section class="section" id="non-collection">
             <div class="section-header">
                 <div class="section-num">01</div>
-                <h2 class="section-title">Data Non-Collection Matrix</h2>
+                <h2 class="section-title">What Is Not in the App</h2>
             </div>
             <div class="section-content">
-                <p>We declare and guarantee that the following tracking mechanism classes and modules are completely
-                    absent from both our companion Android codebase and Windows desktop runtime:</p>
-
                 <div class="non-collection-list">
                     <div class="non-collection-item">
                         <i data-lucide="x"></i>
                         <div>
-                            <h4>Telemetry Engines</h4>
-                            <p>No background event trackers, usage triggers, or heartbeat logs are compiled.</p>
+                            <h4>Servers of Ours</h4>
+                            <p>Your messages, contacts and files go to your PC and not to us.</p>
                         </div>
                     </div>
                     <div class="non-collection-item">
                         <i data-lucide="x"></i>
                         <div>
-                            <h4>Analytics Platforms</h4>
-                            <p>No integrations with Google Analytics, Firebase Analytics, Mixpanel, or other metrics
-                                SDKs.</p>
+                            <h4>Ads</h4>
+                            <p>No ads and no advertising library.</p>
                         </div>
                     </div>
                     <div class="non-collection-item">
                         <i data-lucide="x"></i>
                         <div>
-                            <h4>Crash Reporting SDKs</h4>
-                            <p>No automated crash reporters (like Crashlytics or Sentry). Stack traces remain strictly
-                                on local log files.</p>
+                            <h4>Analytics in the Desktop App</h4>
+                            <p>The desktop app has no analytics library. The companion app has one, see below.</p>
                         </div>
                     </div>
                     <div class="non-collection-item">
                         <i data-lucide="x"></i>
                         <div>
-                            <h4>Advertising Frameworks</h4>
-                            <p>No mobile ads SDKs, tracking pixels, device identifier hashes, or cookie brokers are
-                                loaded.</p>
+                            <h4>Crash Reports</h4>
+                            <p>No crash reporting library. You decide what you write in an issue.</p>
                         </div>
                     </div>
                     <div class="non-collection-item">
                         <i data-lucide="x"></i>
                         <div>
-                            <h4>Cloud Storage Vaults</h4>
-                            <p>No connections to remote database management systems or cloud storage buckets.</p>
+                            <h4>Paid Version</h4>
+                            <p>No license keys and no payment.</p>
                         </div>
                     </div>
                     <div class="non-collection-item">
                         <i data-lucide="x"></i>
                         <div>
-                            <h4>Third-party Tracking SDKs</h4>
-                            <p>Only vanilla Flutter packages and native platform plugins are imported, none of which
-                                collect telemetry.</p>
+                            <h4>Forced Account</h4>
+                            <p>You do not have to sign in. The companion app makes an anonymous account by itself, see below.</p>
                         </div>
                     </div>
                 </div>
@@ -154,43 +147,98 @@
         </section>
         <div class="section-divider"></div>
 
-        <!-- Section 2: Network Activity Profile -->
-        <section class="section" id="network-profile">
+        <section class="section" id="google-libraries">
             <div class="section-header">
                 <div class="section-num">02</div>
-                <h2 class="section-title">Network Activity Profile</h2>
+                <h2 class="section-title">Google Libraries in the Companion App</h2>
             </div>
             <div class="section-content">
-                <p>The application only opens connections on your local network boundaries. The exact connection profile
-                    is documented below:</p>
+                <p>The companion app contains these libraries from Google. The desktop app contains no analytics library.</p>
+                <ul class="clean-list">
+                    <li>
+                        <i data-lucide="bar-chart-2"></i>
+                        <div>
+                            <strong>Firebase Analytics</strong>
+                            <span>Our code does not send events of its own. The library can collect standard data by itself, such as the first start of the app, the device model, the country and the advertising ID, and send it to Google. See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy</a>.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i data-lucide="scan-line"></i>
+                        <div>
+                            <strong>ML Kit</strong>
+                            <span>Reads the QR code on the phone. The library can send diagnostic data to Google. See the <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">ML Kit terms</a>.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i data-lucide="user"></i>
+                        <div>
+                            <strong>Google or GitHub sign-in</strong>
+                            <span>Optional. You can sign in with Google or GitHub to show your name and picture. The app works without it.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i data-lucide="key-round"></i>
+                        <div>
+                            <strong>Firebase Authentication</strong>
+                            <span>Makes an anonymous account with a random ID by itself at the first start, so the app needs the internet once. You type no name, email or password.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <div class="section-divider"></div>
+
+        <section class="section" id="network-profile">
+            <div class="section-header">
+                <div class="section-num">03</div>
+                <h2 class="section-title">Internet Connections</h2>
+            </div>
+            <div class="section-content">
+                <p>The app does not check for its own updates. It opens these connections:</p>
                 <div class="table-wrapper">
                     <table>
                         <thead>
                             <tr>
-                                <th>Destination / Action</th>
-                                <th>Protocol / Port</th>
-                                <th>Trigger Conditions</th>
-                                <th>Scope</th>
+                                <th>Connection</th>
+                                <th>Protocol</th>
+                                <th>When</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><code>127.0.0.1</code> (Localhost)</td>
-                                <td>TCP / Dynamic loopback ports</td>
-                                <td>Screen mirroring, local desktop app client control</td>
-                                <td>Internal host machine only</td>
+                                <td>Your phone, over USB or your local network</td>
+                                <td>ADB, HTTP, WebSocket and TCP</td>
+                                <td>While the phone is connected</td>
                             </tr>
                             <tr>
-                                <td>Local Wi-Fi Subnet (e.g. <code>192.168.x.x</code>)</td>
-                                <td>WebSocket &amp; HTTP (mDNS Discovery)</td>
-                                <td>Connecting wirelessly to your companion Android app</td>
-                                <td>Local network only (packets never cross the router)</td>
+                                <td><code>github.com</code></td>
+                                <td>HTTPS</td>
+                                <td>When you download Android Dex or set up Hyper-V Android</td>
                             </tr>
                             <tr>
-                                <td><code>api.github.com</code> (GitHub Releases)</td>
-                                <td>HTTPS / Port 443</td>
-                                <td>Manual trigger to check for application updates</td>
-                                <td>Outgoing only (only fetches public release text metadata)</td>
+                                <td><code>dl.google.com</code></td>
+                                <td>HTTPS</td>
+                                <td>When you download the Google Android Emulator</td>
+                            </tr>
+                            <tr>
+                                <td>Stores and Google services inside Hyper-V Android</td>
+                                <td>HTTPS</td>
+                                <td>When you install or use them</td>
+                            </tr>
+                            <tr>
+                                <td>Firebase Authentication in the companion app</td>
+                                <td>HTTPS</td>
+                                <td>At the first start, for the anonymous account</td>
+                            </tr>
+                            <tr>
+                                <td>Google or GitHub sign-in on the phone</td>
+                                <td>HTTPS</td>
+                                <td>Only if you sign in</td>
+                            </tr>
+                            <tr>
+                                <td>Firebase Analytics and ML Kit in the companion app</td>
+                                <td>HTTPS</td>
+                                <td>See <a href="#google-libraries">section 2</a></td>
                             </tr>
                         </tbody>
                     </table>
@@ -199,114 +247,122 @@
         </section>
         <div class="section-divider"></div>
 
-        <!-- Section 3: Open-Source Components & SDKs -->
         <section class="section" id="dependencies">
             <div class="section-header">
-                <div class="section-num">03</div>
-                <h2 class="section-title">Open-Source Components &amp; Libraries</h2>
+                <div class="section-num">04</div>
+                <h2 class="section-title">Components</h2>
             </div>
             <div class="section-content">
-                <p>Our solution utilizes leading open-source frameworks. You can audit their source repositories
-                    directly to confirm their safety profile:</p>
                 <div class="deps-list">
                     <div class="deps-item">
                         <div class="deps-header">
                             <i data-lucide="package"></i>
                             <h4>ADB (Android Debug Bridge)</h4>
-                            <span class="status-badge"><i data-lucide="shield-check"></i> Standard Google Utility</span>
+                            <span class="status-badge">Google</span>
                         </div>
-                        <p>Used to send low-level instructions to the Android OS over USB or TCP. No tracking is
-                            present.</p>
+                        <p>Connection to the phone in ADB Mode.</p>
                     </div>
                     <div class="deps-item">
                         <div class="deps-header">
                             <i data-lucide="package"></i>
-                            <h4>scrcpy (Screen Copy)</h4>
-                            <span class="status-badge"><i data-lucide="shield-check"></i> Open Source Engine</span>
+                            <h4>scrcpy</h4>
+                            <span class="status-badge">Open Source</span>
                         </div>
-                        <p>Provides highly-optimized H.264 screen mirroring. Runs entirely locally on your machine and
-                            phone.</p>
+                        <p>Screen, sound, input, camera and app windows. The app uses its own build of version 5.1.</p>
                     </div>
                     <div class="deps-item">
                         <div class="deps-header">
                             <i data-lucide="package"></i>
-                            <h4>Flutter SDK</h4>
-                            <span class="status-badge"><i data-lucide="shield-check"></i> UI Framework</span>
+                            <h4>Flutter</h4>
+                            <span class="status-badge">Open Source</span>
                         </div>
-                        <p>Used for rendering the cross-platform frontend interfaces using hardware acceleration.</p>
+                        <p>The desktop app.</p>
+                    </div>
+                    <div class="deps-item">
+                        <div class="deps-header">
+                            <i data-lucide="package"></i>
+                            <h4>Electron</h4>
+                            <span class="status-badge">Open Source</span>
+                        </div>
+                        <p>Panels over the desktop, such as notifications and the media player.</p>
+                    </div>
+                    <div class="deps-item">
+                        <div class="deps-header">
+                            <i data-lucide="package"></i>
+                            <h4>Kotlin and Jetpack Compose</h4>
+                            <span class="status-badge">Open Source</span>
+                        </div>
+                        <p>The companion app on the phone.</p>
+                    </div>
+                    <div class="deps-item">
+                        <div class="deps-header">
+                            <i data-lucide="package"></i>
+                            <h4>Android Emulator</h4>
+                            <span class="status-badge">Google</span>
+                        </div>
+                        <p>Downloaded only when you set up the Google Android Emulator.</p>
                     </div>
                 </div>
             </div>
         </section>
         <div class="section-divider"></div>
 
-        <!-- Section 4: VirusTotal Security Audits -->
         <section class="section">
             <div class="section-header">
-                <div class="section-num">04</div>
-                <h2 class="section-title">VirusTotal Audits</h2>
+                <div class="section-num">05</div>
+                <h2 class="section-title">Scan Reports</h2>
             </div>
             <div class="section-content">
-                <p>Every compiled build release is automatically submitted to VirusTotal to check against 70+ antivirus
-                    engines (including Windows Defender, Kaspersky, and Bitdefender) to guarantee clean, signature-safe
-                    executables.</p>
+                <p>Reports of VirusTotal are published for versions up to 1.8. For newer versions, upload the file yourself, or compare its SHA-256 checksum with the one on the release page.</p>
                 <div class="clean-note">
                     <i data-lucide="check-square"></i>
-                    <span>All hash values and report logs are archived publicly. You can audit reports directly on our
-                        <a href="../pages/security_pages/virustotal_reports.html">VirusTotal Reports Page</a>.</span>
+                    <span>See the <a href="../pages/security_pages/virustotal_reports.html">VirusTotal reports page</a>.</span>
                 </div>
             </div>
         </section>
         <div class="section-divider"></div>
 
-        <!-- Section 5: Independent Verification Instructions -->
         <section class="section" id="wireshark-guide">
             <div class="section-header">
-                <div class="section-num">05</div>
-                <h2 class="section-title">Independent Verification Guide (Wireshark Audit)</h2>
+                <div class="section-num">06</div>
+                <h2 class="section-title">Check It Yourself</h2>
             </div>
             <div class="section-content">
-                <p>You do not need to take our word for it. You can independently verify that the application makes no
-                    external internet connections by following these steps:</p>
+                <p>You can watch the connections of the app with a network tool:</p>
                 <ul class="clean-list">
                     <li>
                         <i data-lucide="chevron-right"></i>
                         <div>
                             <strong>Step 1: Install Wireshark</strong>
-                            <span>Download and install the open-source network analyzer <a
-                                    href="https://www.wireshark.org/" target="_blank" rel="noopener"
-                                    style="color: var(--color-primary); text-decoration: none;">Wireshark</a>.</span>
+                            <span>Get it from <a href="https://www.wireshark.org/" target="_blank" rel="noopener">wireshark.org</a>.</span>
                         </div>
                     </li>
                     <li>
                         <i data-lucide="chevron-right"></i>
                         <div>
-                            <strong>Step 2: Bind to Interface</strong>
-                            <span>Open Wireshark and double-click your active Wi-Fi or Ethernet network adapter.</span>
+                            <strong>Step 2: Choose the Network Adapter</strong>
+                            <span>Open Wireshark and double-click your Wi-Fi or Ethernet adapter.</span>
                         </div>
                     </li>
                     <li>
                         <i data-lucide="chevron-right"></i>
                         <div>
-                            <strong>Step 3: Filter Local Traffic</strong>
-                            <span>Set a capture filter to display only non-local traffic. Example query:
-                                <code>ip.src == [your_pc_ip] &amp;&amp; !ip.dst == 192.168.0.0/16</code>.</span>
+                            <strong>Step 3: Hide the Local Network</strong>
+                            <span>Use this display filter, with your own address range: <code>!(ip.dst == 192.168.0.0/16)</code></span>
                         </div>
                     </li>
                     <li>
                         <i data-lucide="chevron-right"></i>
                         <div>
-                            <strong>Step 4: Launch &amp; Mirror</strong>
-                            <span>Run ADB Device Manager, connect your Android device, and perform mirroring and file
-                                transfers.</span>
+                            <strong>Step 4: Use the App</strong>
+                            <span>Connect your phone and use the tools you want to check. Other programs on the PC show up in the list too, so close them first.</span>
                         </div>
                     </li>
                     <li>
                         <i data-lucide="chevron-right"></i>
                         <div>
-                            <strong>Step 5: Audit Log traces</strong>
-                            <span>Confirm that no packets from the application process travel to external public IP
-                                addresses.</span>
+                            <strong>Step 5: Compare</strong>
+                            <span>The desktop app should open only the connections from the table above, and only when you use those features.</span>
                         </div>
                     </li>
                 </ul>
@@ -314,49 +370,28 @@
         </section>
         <div class="section-divider"></div>
 
-        <!-- Section 6: Future Roadmap & Reproducibility -->
-        <section class="section">
-            <div class="section-header">
-                <div class="section-num">06</div>
-                <h2 class="section-title">Future Reproducible Builds Roadmap</h2>
-            </div>
-            <div class="section-content">
-                <p>Our development roadmap includes implementing reproducible build pipelines. This will enable
-                    developers to download our source code, compile the application binaries locally using standard
-                    toolchains, and verify that their locally-compiled file hash matches our distributed installer
-                    hashes exactly.</p>
-            </div>
-        </section>
-        <div class="section-divider"></div>
-
-        <!-- Section 7: Security & Privacy Changelog -->
         <section class="section" id="changelog">
             <div class="section-header">
                 <div class="section-num">07</div>
-                <h2 class="section-title">Security &amp; Privacy Changelog</h2>
+                <h2 class="section-title">Changes</h2>
             </div>
             <div class="section-content">
                 <div class="table-wrapper">
                     <table>
                         <thead>
                             <tr>
-                                <th>Version</th>
-                                <th>Release Date</th>
-                                <th>Security/Privacy Modifications</th>
+                                <th>Date</th>
+                                <th>Change</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>v1.1</td>
-                                <td>January 2026</td>
-                                <td>Transitioned Wi-Fi connections to TLS sockets to encrypt traffic within shared local
-                                    networks.</td>
+                                <td>December 2026</td>
+                                <td>Pages rewritten for version 2.0 and 2.1. Corrected: the companion app contains Firebase Analytics, App Mode is not encrypted, and the PC keeps a copy of your contacts.</td>
                             </tr>
                             <tr>
-                                <td>v1.0</td>
                                 <td>December 2024</td>
-                                <td>First stable release. Completed security design audits, removed remote debug check
-                                    heartbeats, and set up the VirusTotal scanner pipeline.</td>
+                                <td>First version of these pages.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -365,8 +400,18 @@
         </section>
 
         <div class="doc-info">
-            <div class="doc-info-item"><span>Last Updated</span><strong>December 2024</strong></div>
-            <div class="doc-info-item"><span>Version</span><strong>1.2</strong></div>
+            <div class="doc-info-item">
+                <span>Last Updated</span>
+                <strong>December 2026</strong>
+            </div>
+            <div class="doc-info-item">
+                <span>Document Version</span>
+                <strong>2.0</strong>
+            </div>
+            <div class="doc-info-item">
+                <span>Applies To</span>
+                <strong>Version 2.0 and 2.1</strong>
+            </div>
         </div>
 
         <div class="related-link">
@@ -383,7 +428,7 @@
             <div class="footer-contact-section">
                 <h3 class="footer-column-title">Contact</h3>
                 <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager-2" class="footer-contact-item"
+                    <a href="https://github.com/Shrey113/Adb-Device-Manager" class="footer-contact-item"
                         target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none">
                             <path
@@ -394,7 +439,7 @@
                     </a>
                 </div>
                 <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager-2/issues" class="footer-contact-item"
+                    <a href="https://github.com/Shrey113/Adb-Device-Manager/issues" class="footer-contact-item"
                         target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none">
                             <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
@@ -404,7 +449,7 @@
                     </a>
                 </div>
                 <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager-2/releases" class="footer-contact-item"
+                    <a href="https://github.com/Shrey113/Adb-Device-Manager/releases" class="footer-contact-item"
                         target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none">
                             <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"
@@ -452,7 +497,7 @@
 
         <!-- Footer Bottom -->
         <div class="footer-bottom">
-            <p class="footer-copyright">© 2025 <a href="https://github.com/Shrey113">Shrey113</a>. All rights reserved.
+            <p class="footer-copyright">© 2026 <a href="https://github.com/Shrey113">Shrey113</a>. All rights reserved.
             </p>
             <div class="footer-bottom-links">
                 <a href="privacy_policy.html">Privacy Policy</a>

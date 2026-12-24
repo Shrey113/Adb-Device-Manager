@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="ADB Device Manager Security Model — Detailed architecture, communication interfaces, trust boundaries, and threat model.">
+        content="How ADB Device Manager connects your PC and phone, what is encrypted, which ports it uses, and what it does not protect.">
     <meta name="author" content="Shrey113">
     <meta name="theme-color" content="#2563eb">
     <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
@@ -32,7 +32,7 @@
     <header class="header">
         <div class="header-content">
             <a href="trust_center.html" class="logo">
-                <img src="https://cdn.jsdelivr.net/gh/shrey113/Adb-Device-Manager-2@latest/images/app_webp_50.webp"
+                <img src="https://cdn.jsdelivr.net/gh/shrey113/Adb-Device-Manager@latest/images/app_webp_50.webp"
                     class="logo-icon" alt="ADB Device Manager" width="32" height="32">
                 <span>ADB Device Manager</span>
             </a>
@@ -51,26 +51,26 @@
     <main class="main-container">
         <section class="hero">
             <h1 class="hero-title">Security Model</h1>
-            <p class="hero-subtitle">How ADB Device Manager is architected to keep your operations and assets secure.</p>
+            <p class="hero-subtitle">How the app connects your PC and phone, and what it does not protect.</p>
         </section>
 
         <!-- Summary Badges: Scannability -->
         <div class="summary-badges">
             <div class="summary-badge-item">
-                <i data-lucide="shield-check"></i>
-                <span>Offline Execution</span>
-            </div>
-            <div class="summary-badge-item">
                 <i data-lucide="server-off"></i>
-                <span>No Cloud Servers</span>
+                <span>No Servers of Ours</span>
             </div>
             <div class="summary-badge-item">
                 <i data-lucide="cable"></i>
-                <span>Direct Local Bridge</span>
+                <span>Direct Connection</span>
             </div>
             <div class="summary-badge-item">
-                <i data-lucide="fingerprint"></i>
-                <span>Local Verification</span>
+                <i data-lucide="user-x"></i>
+                <span>No Sign-in Needed</span>
+            </div>
+            <div class="summary-badge-item">
+                <i data-lucide="alert-triangle"></i>
+                <span>App Mode Is Not Encrypted</span>
             </div>
         </div>
 
@@ -79,42 +79,42 @@
             <div class="summary-index">
                 <h4>In this document</h4>
                 <ul>
-                    <li><a href="#offline-architecture">Offline Architecture</a></li>
-                    <li><a href="#trust-boundaries">Trust Boundaries</a></li>
-                    <li><a href="#channels-encryption">Channels &amp; Encryption</a></li>
-                    <li><a href="#local-storage">LocalStorage Protection</a></li>
+                    <li><a href="#offline-architecture">Architecture</a></li>
+                    <li><a href="#trust-boundaries">Limits of the App</a></li>
+                    <li><a href="#channels-encryption">Connection and Encryption</a></li>
+                    <li><a href="#local-storage">Stored Data</a></li>
+                    <li><a href="#hyper-v">Hyper-V Android</a></li>
                     <li><a href="#threat-model">Threat Model</a></li>
                 </ul>
             </div>
             <div class="summary-meta">
                 <span>Reading Time</span>
-                <strong>3 min</strong>
+                <strong>4 min</strong>
             </div>
         </div>
 
-        <!-- Section 1: Architecture -->
         <section class="section" id="offline-architecture">
             <div class="section-header">
                 <div class="section-num">01</div>
-                <h2 class="section-title">Offline-First &amp; Cloudless Architecture</h2>
+                <h2 class="section-title">Architecture</h2>
             </div>
             <div class="section-content">
-                <p>The core security mechanism of ADB Device Manager is its isolation from remote infrastructures. We run no remote servers for data transmission, logic processing, or caching. Any operation, control flow, or asset stream is kept strictly within your physical workspace boundaries.</p>
+                <p>The PC and the phone talk to each other directly. We run no servers for the app.</p>
                 <div class="architecture-diagram">
                     <div class="diagram-flow">
                         <div class="diagram-box primary">
-                            <h4>Windows Host</h4>
-                            <p>Local Desktop App</p>
+                            <h4>PC</h4>
+                            <p>Windows, Linux or macOS</p>
                         </div>
                         <span class="diagram-arrow">⟷</span>
                         <div class="diagram-box">
-                            <h4>USB Cable / LAN</h4>
+                            <h4>USB or Local Network</h4>
                             <p>Direct Connection</p>
                         </div>
                         <span class="diagram-arrow">⟷</span>
                         <div class="diagram-box primary">
-                            <h4>Android Target</h4>
-                            <p>Companion App</p>
+                            <h4>Android Phone</h4>
+                            <p>ADB and Companion App</p>
                         </div>
                     </div>
                 </div>
@@ -122,34 +122,32 @@
         </section>
         <div class="section-divider"></div>
 
-        <!-- Section 2: Trust Boundaries -->
         <section class="section" id="trust-boundaries">
             <div class="section-header">
                 <div class="section-num">02</div>
-                <h2 class="section-title">Trust Boundaries &amp; Execution</h2>
+                <h2 class="section-title">Limits of the App</h2>
             </div>
             <div class="section-content">
-                <p>Understanding trust boundaries is vital to auditing our tool's exposure surface:</p>
                 <ul class="clean-list">
                     <li>
-                        <i data-lucide="shield"></i>
+                        <i data-lucide="monitor"></i>
                         <div>
-                            <strong>Windows Execution Boundary</strong>
-                            <span>The application runs inside user-mode constraints on Windows. It reads and writes preferences files only inside designated app folders.</span>
+                            <strong>On the PC</strong>
+                            <span>The app runs with the rights of your user account. The setup file for Windows, and turning on Windows features for Hyper-V Android, ask for administrator rights.</span>
                         </div>
                     </li>
                     <li>
-                        <i data-lucide="shield"></i>
+                        <i data-lucide="smartphone"></i>
                         <div>
-                            <strong>Android Debug Bridge (ADB) Boundary</strong>
-                            <span>Screen mirroring and shell control features rely on ADB binaries. Enabling USB debugging is a deliberate developer setting that runs commands client-side under your Android OS permissions scope.</span>
+                            <strong>On the Phone with ADB</strong>
+                            <span>USB debugging gives an allowed PC wide access to the phone. Allow only your own PCs and turn it off when you do not use it.</span>
                         </div>
                     </li>
                     <li>
-                        <i data-lucide="shield"></i>
+                        <i data-lucide="wifi"></i>
                         <div>
-                            <strong>Local Network Boundary</strong>
-                            <span>WebSocket listeners bind strictly to local sockets. Ports are negotiated dynamically and do not accept incoming sessions from outside the local subnet.</span>
+                            <strong>In the Local Network</strong>
+                            <span>In App Mode the PC and the phone open ports in the local network. Do not forward them in your router.</span>
                         </div>
                     </li>
                 </ul>
@@ -157,90 +155,232 @@
         </section>
         <div class="section-divider"></div>
 
-        <!-- Section 3: Communication & Encryption -->
         <section class="section" id="channels-encryption">
             <div class="section-header">
                 <div class="section-num">03</div>
-                <h2 class="section-title">Communication Channels &amp; Encryption</h2>
+                <h2 class="section-title">Connection and Encryption</h2>
             </div>
             <div class="section-content">
-                <p>Communication occurs over two physical modes, configured dynamically based on your connection preference:</p>
                 <div class="comm-list">
                     <div class="comm-item">
                         <i data-lucide="cable"></i>
                         <div>
-                            <h4>ADB Mode (USB Bridge)</h4>
-                            <p>Commands and video frames travel over a physical USB cable using ADB port-forwarding loopbacks. Data is transmitted directly via system-level sockets on the host OS, isolated from any network interfaces.</p>
+                            <h4>ADB Mode</h4>
+                            <p>Works over a USB cable or wireless debugging (Android 11 or newer). Wireless debugging is encrypted by Android. The older ADB over TCP/IP on port 5555 is not.</p>
                         </div>
                     </div>
                     <div class="comm-item">
                         <i data-lucide="wifi"></i>
                         <div>
-                            <h4>App Mode (LAN Bridge)</h4>
-                            <p>Uses local WebSocket and HTTP connections to communicate over your local Wi-Fi router. Connections require discovery via local mDNS. Where supported, communication is encrypted using local TLS sockets to protect packets on shared home or office networks.</p>
+                            <h4>App Mode</h4>
+                            <p>Uses HTTP, WebSocket and TCP in the local network, and mDNS or a QR code to find the PC. It is not encrypted, so someone in the same network could read the data. Use it only in networks you trust.</p>
                         </div>
                     </div>
+                </div>
+                <p style="margin-top: 20px;">Ports in App Mode:</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Port</th>
+                                <th>Side</th>
+                                <th>Used For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>4567</code></td>
+                                <td>Phone</td>
+                                <td>Requests of the PC: apps, files, photos, contacts, calls and SMS</td>
+                            </tr>
+                            <tr>
+                                <td><code>4568</code></td>
+                                <td>Phone</td>
+                                <td>Android Streaming</td>
+                            </tr>
+                            <tr>
+                                <td><code>6501</code></td>
+                                <td>Phone</td>
+                                <td>Media files</td>
+                            </tr>
+                            <tr>
+                                <td><code>5000</code></td>
+                                <td>PC</td>
+                                <td>Requests of the phone</td>
+                            </tr>
+                            <tr>
+                                <td><code>5002</code></td>
+                                <td>PC</td>
+                                <td>Connection with the phone (WebSocket)</td>
+                            </tr>
+                            <tr>
+                                <td><code>5003</code></td>
+                                <td>PC</td>
+                                <td>Calls</td>
+                            </tr>
+                            <tr>
+                                <td><code>9632</code></td>
+                                <td>PC</td>
+                                <td>Media player</td>
+                            </tr>
+                            <tr>
+                                <td><code>9633</code></td>
+                                <td>PC</td>
+                                <td>Notifications</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
         <div class="section-divider"></div>
 
-        <!-- Section 4: Local Storage Protection -->
         <section class="section" id="local-storage">
             <div class="section-header">
                 <div class="section-num">04</div>
-                <h2 class="section-title">Local Storage Security</h2>
+                <h2 class="section-title">Stored Data</h2>
             </div>
             <div class="section-content">
-                <p>Settings profiles, paired hardware identifiers, and customization configs are saved directly to the local Windows user profile directory. No database engines, background database daemons, or tracking vaults are deployed. Volatile elements (such as notification caches or video frame buffers) are stored exclusively in temporary virtual memory (RAM) and destroyed upon closure of the connection.</p>
+                <p>The data stays in the user folder of your PC account. The app does not encrypt it.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Stored on the PC</th>
+                                <th>How to Remove It</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>App settings and shortcuts</td>
+                                <td>Yes</td>
+                                <td>Reset the app or delete its data folder</td>
+                            </tr>
+                            <tr>
+                                <td>Device profile: name, model, last IP address, last connection</td>
+                                <td>Yes</td>
+                                <td>Remove the phone in the app</td>
+                            </tr>
+                            <tr>
+                                <td>Google or GitHub account name, email and picture, only if you sign in on the phone</td>
+                                <td>Yes, with the device profile</td>
+                                <td>Remove the phone in the app</td>
+                            </tr>
+                            <tr>
+                                <td>Contacts, so that the list opens faster</td>
+                                <td>Yes</td>
+                                <td>Remove the phone in the app</td>
+                            </tr>
+                            <tr>
+                                <td>App list with icons, and the wallpaper of the phone</td>
+                                <td>Yes</td>
+                                <td>Device Storage page in the app</td>
+                            </tr>
+                            <tr>
+                                <td>Files, photos and messages that you save yourself</td>
+                                <td>Yes, in the folder you choose</td>
+                                <td>Delete the files</td>
+                            </tr>
+                            <tr>
+                                <td>SMS, call history and notifications</td>
+                                <td>No, only while the app shows them</td>
+                                <td>Nothing to remove</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </section>
         <div class="section-divider"></div>
 
-        <!-- Section 5: Offline License Verification -->
-        <section class="section">
+        <section class="section" id="hyper-v">
             <div class="section-header">
                 <div class="section-num">05</div>
-                <h2 class="section-title">Premium License Security</h2>
+                <h2 class="section-title">Hyper-V Android</h2>
             </div>
             <div class="section-content">
-                <p>Premium features utilize a cryptographic, offline-first license verification model. Validation keys are checked locally on the host machine using standard cryptographic signature checks. No check-ins with verification servers occur during routine use, preserving complete user confidentiality and offline readiness.</p>
+                <ul class="clean-list">
+                    <li>
+                        <i data-lucide="box"></i>
+                        <div>
+                            <strong>Separate From Windows</strong>
+                            <span>Android runs in a virtual machine and sees only the Windows folders that you share.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i data-lucide="download"></i>
+                        <div>
+                            <strong>Downloads</strong>
+                            <span>The tools and Android images come from our <a href="https://github.com/Shrey113/android-distribution/releases" target="_blank" rel="noopener">GitHub releases</a>.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i data-lucide="key-round"></i>
+                        <div>
+                            <strong>Backups</strong>
+                            <span>Backups are encrypted. Keep the recovery key, because nobody can open the backup without it.</span>
+                        </div>
+                    </li>
+                </ul>
             </div>
         </section>
         <div class="section-divider"></div>
 
-        <!-- Section 6: Threat Model & Limitations -->
         <section class="section" id="threat-model">
             <div class="section-header">
                 <div class="section-num">06</div>
-                <h2 class="section-title">Threat Model &amp; Limitations</h2>
+                <h2 class="section-title">Threat Model</h2>
             </div>
             <div class="section-content">
                 <div class="threat-list">
                     <div class="threat-group">
                         <h4 class="protects-title"><i data-lucide="check-circle"></i> Protects Against</h4>
                         <ul class="clean-bullet-list">
-                            <li>Cloud data breaches and leaks</li>
-                            <li>Third-party data sharing and mining</li>
-                            <li>Unauthorized remote network access</li>
-                            <li>Data tracking and advertising profiling</li>
+                            <li>Leaks from a cloud server, because your messages, contacts and files are on no server of ours</li>
+                            <li>Access without your permission, because ADB and Android ask you first</li>
                         </ul>
                     </div>
                     <div class="threat-group">
-                        <h4 class="limits-title"><i data-lucide="alert-triangle"></i> Security Limitations</h4>
+                        <h4 class="limits-title"><i data-lucide="alert-triangle"></i> Does Not Protect Against</h4>
                         <ul class="clean-bullet-list">
-                            <li>Compromised local hosts or target devices</li>
-                            <li>Uncontrolled physical access to hardware</li>
-                            <li>Insecure public Wi-Fi networks</li>
+                            <li>People in the same network, in App Mode</li>
+                            <li>Malware on the PC or the phone</li>
+                            <li>Someone at your unlocked PC or phone</li>
                         </ul>
                     </div>
                 </div>
+                <div class="clean-note">
+                    <i data-lucide="info"></i>
+                    <span>In a public network, use a USB cable with ADB Mode.</span>
+                </div>
+            </div>
+        </section>
+        <div class="section-divider"></div>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-num">07</div>
+                <h2 class="section-title">Download Safety</h2>
+            </div>
+            <div class="section-content">
+                <p>Download the app only from the release page or the Microsoft Store. GitHub shows a SHA-256 checksum for every file. The setup file for Windows is not signed and the macOS app is not notarized, so both systems can show a warning before the first start.</p>
             </div>
         </section>
 
         <div class="doc-info">
-            <div class="doc-info-item"><span>Last Updated</span><strong>December 2024</strong></div>
-            <div class="doc-info-item"><span>Version</span><strong>1.2</strong></div>
+            <div class="doc-info-item">
+                <span>Last Updated</span>
+                <strong>December 2026</strong>
+            </div>
+            <div class="doc-info-item">
+                <span>Document Version</span>
+                <strong>2.0</strong>
+            </div>
+            <div class="doc-info-item">
+                <span>Applies To</span>
+                <strong>Version 2.0 and 2.1</strong>
+            </div>
         </div>
 
         <div class="related-link">
@@ -256,7 +396,7 @@
             <div class="footer-contact-section">
                 <h3 class="footer-column-title">Contact</h3>
                 <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager-2" class="footer-contact-item"
+                    <a href="https://github.com/Shrey113/Adb-Device-Manager" class="footer-contact-item"
                         target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none">
                             <path
@@ -267,7 +407,7 @@
                     </a>
                 </div>
                 <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager-2/issues" class="footer-contact-item"
+                    <a href="https://github.com/Shrey113/Adb-Device-Manager/issues" class="footer-contact-item"
                         target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none">
                             <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
@@ -277,7 +417,7 @@
                     </a>
                 </div>
                 <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager-2/releases" class="footer-contact-item"
+                    <a href="https://github.com/Shrey113/Adb-Device-Manager/releases" class="footer-contact-item"
                         target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none">
                             <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"
@@ -325,7 +465,7 @@
 
         <!-- Footer Bottom -->
         <div class="footer-bottom">
-            <p class="footer-copyright">© 2025 <a href="https://github.com/Shrey113">Shrey113</a>. All rights reserved.</p>
+            <p class="footer-copyright">© 2026 <a href="https://github.com/Shrey113">Shrey113</a>. All rights reserved.</p>
             <div class="footer-bottom-links">
                 <a href="privacy_policy.html">Privacy Policy</a>
                 <a href="../pages/security_pages/app_terms.html">App Terms</a>
