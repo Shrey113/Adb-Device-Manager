@@ -1,25 +1,20 @@
-# 🔵 Bluetooth Pairing
+# Bluetooth Audio
 
-Stream Android audio to Windows via Bluetooth.
+The PC plays the sound of your phone over Bluetooth, like a Bluetooth speaker.
 
 <img src="../../images/section_4/Bluetooth%20Audio%20Streaming.png" width="600">
 
 ## Features
 
-- **Audio Streaming** — Phone audio plays through PC speakers
-- **Media Support** — Music, calls, notification sounds
-- **Easy Setup** — Simple pairing process
-- **Auto-Reconnect** — Remembers paired devices
-
-## How It Works
-
-Your Windows PC functions as a Bluetooth audio receiver. Once paired, your Android phone can stream all audio directly to your PC speakers.
+- **All sounds**: music, videos and notification sounds
+- **Pairing**: pair the phone and the PC once and connect again later
+- **No ADB**: works without USB debugging
 
 ## Requirements
 
-- Bluetooth adapter on Windows
-- Bluetooth enabled on Android
+- Windows 10 or 11 with Bluetooth
+- Bluetooth turned on on the phone
 
 ---
 
-[← Back to Documentation](../../README.md#-documentation)
+[← Back to README](../../README.md#official-documentation--resources)

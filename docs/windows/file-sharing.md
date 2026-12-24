@@ -1,22 +1,11 @@
-# 🗂️ File Sharing System
+# File Sharing System
 
-Transfer files between Android and Windows with a built-in web interface.
+File sharing in the browser is its own project now and is not part of ADB Device Manager any more.
 
-<img src="../../images/section_4/Seamless%20File%20Sharing.png" width="600">
+**[File Sharing System](https://github.com/Shrey113/file-sharing-system)** shares files between your PC and other devices on your local network.
 
-## Features
-
-- **Browser Interface** — Access via any web browser
-- **QR Code** — Scan to open secure web link
-- **Drag & Drop** — Simple file upload/download
-- **Local Network** — Fast, secure transfer
-
-## How It Works
-
-1. Start the file sharing service on Windows
-2. Scan the QR code with your phone
-3. Upload/download files through the web interface
+To move files between your phone and your PC inside ADB Device Manager, use the [File Manager](../app/file-transfer.md).
 
 ---
 
-[← Back to Documentation](../../README.md#-documentation)
+[← Back to README](../../README.md#official-documentation--resources)
