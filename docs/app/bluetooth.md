@@ -1,18 +1,22 @@
-# 🔵 Bluetooth
+# Bluetooth
 
-Bluetooth features for Android-Windows connectivity.
+Bluetooth between your phone and your PC.
 
 ## Features
 
-- **Audio Streaming** — Stream phone audio to PC via Bluetooth
-- **Easy Pairing** — Simple connection setup
-- **Auto-Connect** — Remembers paired devices
+- **Sound on the PC**: the PC plays the sound of the phone like a Bluetooth speaker, see [Bluetooth audio](../windows/bluetooth-pairing.md)
+- **Turn it on or off**: the hotkey turns Bluetooth on the phone on or off over ADB
+
+## Keyboard Shortcut
+
+| Shortcut | Action |
+|----------|--------|
+| `Alt + B` | Turn Bluetooth on the phone on or off |
 
 ## Requirements
 
-- Bluetooth adapter on Windows PC
-- Bluetooth enabled on Android
+- A Windows PC with Bluetooth, for the sound
 
 ---
 
-[← Back to Documentation](../../README.md#-user-documentation)
+[← Back to README](../../README.md#official-documentation--resources)

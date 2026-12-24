@@ -1,87 +1,30 @@
-# Android Stream – GUI Guide
+# Android Streaming
 
-This guide explains how to use the **Android Stream graphical interface**.
+Shows the screen of your phone on your PC over Wi-Fi, without ADB. It uses the companion app on the phone.
 
----
+If you want this as a separate project, see [App-Scrcpy](https://github.com/Shrey113/App-Scrcpy).
 
-#### If you want the Seprate Project with same features and updates, you can get it from:
+## Features
 
-[https://github.com/Shrey113/App-Scrcpy](https://github.com/Shrey113/App-Scrcpy)
+- **Screen**: see the phone screen on your PC
+- **Audio**: play the sound of the phone on your PC
+- **Control**: use the phone with your mouse and keyboard. It needs the screen or the audio to be on
 
----
+## How to Use
 
-## Overview
+1. Connect the phone in App Mode
+2. Open **Android Streaming** on the page of the phone
+3. Choose screen, audio and control, and start
+4. Allow the screen capture on the phone. Android asks each time
 
-The Android Stream window allows you to connect your Windows app to an Android device over local network and start streaming.
+For control, turn on the accessibility service of the companion app when the phone asks for it.
 
-You can configure:
+## Requirements
 
-- Device IP address
-- Auto Start mode
-- Screen streaming
-- Audio streaming
-- Remote control
-
----
-
-## How To Use
-
-### 1️⃣ Enter Device IP Address
-
-At the top of the window, enter the Android device's local IP address.
-
-Example:
-192.168.29.168
-
-The IP address is required and must be a valid IPv4 address.
+- A Windows PC
+- The companion app on the phone (Android 8.0 or newer, Android 10 or newer for audio)
+- Phone and PC on the same Wi-Fi
 
 ---
 
-### 2️⃣ Auto Start Mode
-
-If **Auto Start** is enabled:
-
-- Screen = ON
-- Audio = ON
-- Control = ON
-- Advanced options are hidden
-- Connection starts immediately with all features enabled
-
----
-
-### 3️⃣ Manual Mode
-
-If **Auto Start** is disabled, you can manually choose:
-
-- Screen – Enable display mirroring
-- Audio – Enable audio streaming
-- Control – Enable remote touch and keyboard control
-
-Note:
-
-Control requires either Screen or Audio to be enabled.
-
----
-
-### 4️⃣ Start Streaming
-
-Click the **Start** button to begin the connection.
-
-If configuration is valid:
-
-- The streaming process starts
-- The window closes automatically
-
-If configuration is invalid:
-
-- An error message will be shown
-
----
-
-
-
-
-
----
-
-Android Stream GUI is designed to provide a simple and professional way to start streaming without using command line arguments.
+[← Back to README](../../README.md#official-documentation--resources)

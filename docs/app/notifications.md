@@ -1,29 +1,29 @@
-# 🔔 Notification Center
+# Notifications
 
-Receive and manage Android notifications on Windows in real-time.
+See the notifications of your phone on your PC.
 
 <img src="../../images/section_2/Cross-Device%20Notifications.gif" width="600">
 
 ## Features
 
-- **Real-Time Sync** — Notifications appear instantly
-- **Quick Reply** — Respond to messages directly
-- **Dismiss** — Clear notifications from PC
-- **Priority Filters** — Control which apps notify you
-- **Silent Hours** — Schedule quiet time
+- **Three places**: a panel on the desktop, a page in the app, or normal Windows notifications
+- **Reply**: answer messages, if the app on the phone allows it
+- **Buttons**: use the buttons of a notification
+- **Dismiss**: remove it on the PC and on the phone
+- **Choose apps**: block the apps that you do not want to see
 
 ## Keyboard Shortcut
 
 | Shortcut | Action |
 |----------|--------|
-| `Alt + N` | Open Notification Center |
+| `Alt + N` | Show or hide the notifications |
 
 ## Requirements
 
-- Companion app installed on Android
-- Notification access permission granted
-- Wi-Fi/LAN connection
+- The companion app on the phone (Android 8.0 or newer)
+- Phone and PC on the same Wi-Fi
+- Notification access. On Android 14 or newer you may have to choose "Allow restricted settings" first
 
 ---
 
-[← Back to Documentation](../../README.md#-documentation)
+[← Back to README](../../README.md#official-documentation--resources)

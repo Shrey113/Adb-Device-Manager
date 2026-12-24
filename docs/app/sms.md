@@ -1,20 +1,20 @@
-# 💬 SMS Messages
+# SMS Messages
 
-Send and receive SMS messages from Windows.
+Read and send messages from your PC through the companion app.
 
 ## Features
 
-- **Real-Time Sync** — Messages appear instantly
-- **Conversation View** — Messaging-style interface
-- **Send Messages** — Type and send from PC
-- **Search** — Find specific messages
+- **Conversations**: read your messages by contact
+- **New messages**: they appear on the PC when the phone gets them
+- **Send**: the message goes out through your phone and its SIM card
+- **Search**: find a message or a contact
 
 ## Requirements
 
-- Companion app installed on Android
-- SMS permissions granted
-- Wi-Fi/LAN connection
+- The companion app on the phone (Android 8.0 or newer)
+- Phone and PC on the same Wi-Fi
+- SMS and contacts permissions
 
 ---
 
-[← Back to Documentation](../../README.md#-user-documentation)
+[← Back to README](../../README.md#official-documentation--resources)

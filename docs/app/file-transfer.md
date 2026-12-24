@@ -1,25 +1,29 @@
-# 📁 File Transfer
+# File Manager
 
-Transfer files quickly between Windows and Android over Wi-Fi.
+Browse the files of your phone and copy them both ways over Wi-Fi.
 
 ## Features
 
-- **Drag & Drop** — Simple file transfer
-- **Fast Transfer** — Uses local network for speed
-- **Bi-Directional** — Send and receive files
-- **No Cables** — Completely wireless
+- **Browse**: open the folders of the phone in a list or a grid
+- **Search**: in one folder or on the whole phone
+- **Manage**: copy, cut, paste, rename, delete and create folders
+- **Copy both ways**: send files from the PC and download files to it
+- **Preview**: see pictures and text without downloading them first
 
 ## How to Use
 
-1. Ensure both devices are on the same network
-2. Open the companion app on Android
-3. Drag files to the transfer window on Windows
+1. Connect the phone in App Mode
+2. Open **File Manager** on the page of the phone
+3. Choose files to send, or select files on the phone and choose **Download to PC**
+
+The same File Explorer also works over ADB, without the companion app.
 
 ## Requirements
 
-- Companion app installed on Android
-- Same Wi-Fi/LAN network
+- The companion app on the phone (Android 8.0 or newer)
+- Phone and PC on the same Wi-Fi
+- Files permission. "All files access" on Android 11 or newer
 
 ---
 
-[← Back to Documentation](../../README.md#-user-documentation)
+[← Back to README](../../README.md#official-documentation--resources)

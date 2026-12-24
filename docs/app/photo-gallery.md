@@ -1,20 +1,21 @@
-# 🖼️ Photo Gallery
+# Photo Gallery
 
-Browse and manage your Android photos from Windows.
+Browse the photos and videos on your phone from your PC.
 
 ## Features
 
-- **Wi-Fi Transfer** — Browse photos without cables
-- **Download** — Save photos to your PC
-- **Preview** — View full-size images
-- **Folders** — Navigate by album
+- **By date or album**: jump to a month, an album or your favorites
+- **Videos**: play them on the PC directly from the phone
+- **Save to PC**: select one or many and save them
+- **Copy**: copy a picture to the clipboard
+- **Delete**: remove photos from the phone
 
 ## Requirements
 
-- Companion app installed on Android
-- Storage permission granted
-- Wi-Fi/LAN connection
+- The companion app on the phone (Android 8.0 or newer)
+- Phone and PC on the same Wi-Fi
+- Photos and videos permission
 
 ---
 
-[← Back to Documentation](../../README.md#-user-documentation)
+[← Back to README](../../README.md#official-documentation--resources)

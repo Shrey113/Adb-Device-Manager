@@ -1,20 +1,20 @@
-# 📞 Calls
+# Calls
 
-Manage phone calls directly from Windows.
+See and handle phone calls on your PC.
 
 ## Features
 
-- **Call Alerts** — See incoming calls on your PC
-- **Call Control** — Answer or reject calls
-- **Dial Pad** — Make calls from Windows
-- **Call History** — View recent calls
+- **Incoming calls**: see who is calling on your PC
+- **Answer or end**: use the buttons on the PC. The sound of the call stays on the phone
+- **Start a call**: from the call log, a contact or a number you enter
+- **Call history**: read the call log of the phone
 
 ## Requirements
 
-- Companion app installed on Android
-- Phone permissions granted
-- Wi-Fi/LAN connection
+- The companion app on the phone (Android 8.0 or newer)
+- Phone and PC on the same Wi-Fi
+- Phone, call log and contacts permissions
 
 ---
 
-[← Back to Documentation](../../README.md#-user-documentation)
+[← Back to README](../../README.md#official-documentation--resources)
