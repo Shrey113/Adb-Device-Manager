@@ -71,189 +71,42 @@
   <!-- =========================
          PERFORMANCE + FONTS
     ========================== -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"
-    media="print" onload="this.media='all'">
 
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  </noscript>
 
   <!-- Style -->
-  <link rel="stylesheet" href="../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../../site/theme.js"></script>
+    <link rel="stylesheet" href="../../site/theme.css">
+    <link rel="stylesheet" href="../../site/home.css">
 </head>
 
-<style>
-  body {
-    background: #f7f6f9;
-    height: 100vh;
-    overflow: hidden;
-  }
-  .links {
-    color: #6366f1;
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.2s ease, text-decoration 0.2s ease;
-  }
-  .links:hover {
-    color: #4f46e5;
-    text-decoration: underline;
-  }
-  .platform-switch {
-    margin-top: 1.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-    font-size: 0.9rem;
-    color: #6b7280;
-  }
-  .platform-switch a {
-    color: #4b5563;
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.2s ease;
-  }
-  .platform-switch a:hover {
-    color: #6366f1;
-  }
-  .platform-switch a.active {
-    color: #6366f1;
-    font-weight: 600;
-  }
-  .platform-switch .dot {
-    color: #d1d5db;
-  }
-</style>
+<body class="plain">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+        <a class="brand" href="../../index.html"><img src="../../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../../index.html#tools">Tools</a><a href="../../docs/Docs.html">Docs</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+    </header>
 
-<body>
-  <!-- Video Background -->
-  <video class="video-background" autoplay muted playsinline>
-    <source src="../../images/index_main_page.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-
-  <!-- Content Overlay -->
-  <div class="content-overlay">
-
-    <!-- Main Content -->
-    <main class="main-content">
-      <!-- Hero Section -->
-      <section class="hero-section download-hero">
-        <div class="hero-content">
-          <!-- Main Text and Buttons -->
-          <article class="hero-text">
-            <h1 class="hero-title">Download for Windows</h1>
-            <h2 class="hero-subtitle">Get started with Adb Device Manager</h2>
-            <p class="hero-description">For Windows 10 and 11, 64-bit. The phone app is included.</p>
-
-            <!-- Download Buttons -->
-            <div class="cta-buttons">
-              <!-- Setup (.exe) -->
-              <a href="https://github.com/Shrey113/Adb-Device-Manager/releases/latest/download/ADB-Device-Manager-Setup.exe"
-                class="btn btn-primary" aria-label="Download the Windows setup">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- File body -->
-                  <path d="M6 2h8l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor"
-                    stroke-width="1.8" stroke-linejoin="round" />
-                  <!-- Fold -->
-                  <path d="M14 2v4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-                  <!-- Windows logo (4 squares) -->
-                  <rect x="8" y="11" width="3" height="3" fill="currentColor" rx="0.5" />
-                  <rect x="13" y="11" width="3" height="3" fill="currentColor" rx="0.5" />
-                  <rect x="8" y="15" width="3" height="3" fill="currentColor" rx="0.5" />
-                  <rect x="13" y="15" width="3" height="3" fill="currentColor" rx="0.5" />
-                </svg>
-                <span>Setup (.exe)</span>
-                <svg class="download-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 5v12m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
-
-              <!-- Portable (.zip) -->
-              <a href="https://github.com/Shrey113/Adb-Device-Manager/releases/latest/download/ADB_Device_Manager_Windows_Portable.zip"
-                class="btn btn-secondary" aria-label="Download Windows Portable ZIP">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M6 2h8l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor"
-                    stroke-width="1.8" stroke-linejoin="round" />
-                  <path d="M14 2v4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-                </svg>
-                <span>Portable (.zip)</span>
-                <svg class="download-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 5v12m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
-
-              <a href="../../index.html" class="btn btn-secondary" aria-label="Go Back Home">
-                <span>Back to Home</span>
-              </a>
-            </div>
-            <br>
-
-            <div class="download-info">
-              <p>Newest version from GitHub, also in the <a class="links" target="_blank" rel="noopener"
-                  href="https://apps.microsoft.com/detail/9NN28S3TM8QX">Microsoft Store</a></p>
-              <br>
-              <a class="links" target="_blank" href="../../docs/installation.html#windows">Installation Guide</a>
-              <span style="margin: 0 8px; color: #9ca3af;">|</span>
-              <a class="links" href="../../index.html">Back to Home</a>
-
-              <div class="platform-switch">
-                <span>Other platforms:</span>
-                <a href="mac_download.html">macOS</a>
-                <span class="dot">•</span>
-                <a href="linux_download.html">Linux</a>
-                <span class="dot">•</span>
-                <a href="android_download.html">Android</a>
-              </div>
-            </div>
-          </article>
+    <main id="main" class="get">
+        <div class="panel">
+            <h1>Download for Windows</h1>
+            <p class="lead">Windows 10 or 11, 64-bit. The phone app is included</p>
+            <p class="actions"><a class="btn" href="https://github.com/Shrey113/Adb-Device-Manager/releases/latest/download/ADB-Device-Manager-Setup.exe">Setup file</a><a class="btn quiet" href="https://github.com/Shrey113/Adb-Device-Manager/releases/latest/download/ADB_Device_Manager_Windows_Portable.zip">Portable ZIP</a></p>
+            <ul><li>Also in the <a href="https://apps.microsoft.com/detail/9NN28S3TM8QX">Microsoft Store</a></li><li>SmartScreen may ask before the first start, because the setup is not signed with a paid certificate</li></ul>
+            <p class="more"><a href="../../docs/installation.html#windows">Setup guide</a><a href="https://github.com/Shrey113/Adb-Device-Manager/releases">All releases</a></p>
+            <p class="more"><span>Other systems:</span><a href="mac_download.html">macOS</a><a href="linux_download.html">Linux</a><a href="android_download.html">Android</a></p>
         </div>
-
-        <div class="device-float device-1">
-          <picture>
-            <source srcset="../../images/devices/devices_1_100.webp" type="image/webp">
-            <img src="../../images/devices/devices_1_400.webp" alt="device" width="105" height="105" loading="lazy">
-          </picture>
-        </div>
-
-        <div class="device-float device-2">
-          <picture>
-            <source srcset="../../images/devices/devices_2_100.webp" type="image/webp">
-            <img src="../../images/devices/devices_2_400.webp" alt="device" width="105" height="105" loading="lazy">
-          </picture>
-        </div>
-
-        <div class="device-float device-3">
-          <picture>
-            <source srcset="../../images/devices/devices_3_100.webp" type="image/webp">
-            <img src="../../images/devices/devices_3_400.webp" alt="device" width="105" height="105" loading="lazy">
-          </picture>
-        </div>
-
-        <div class="device-float device-4">
-          <picture>
-            <source srcset="../../images/devices/devices_4_100.webp" type="image/webp">
-            <img src="../../images/devices/devices_4_400.webp" alt="device" width="105" height="105" loading="lazy">
-          </picture>
-        </div>
-
-        <div class="device-float device-5">
-          <picture>
-            <source srcset="../../images/devices/devices_5_100.webp" type="image/webp">
-            <img src="../../images/devices/devices_5_400.webp" alt="device" width="105" height="105" loading="lazy">
-          </picture>
-        </div>
-
-      </section>
+        <img src="../../site/bench.webp" alt="A phone connected to a laptop with a cable, the laptop shows the phone in ADB Device Manager" width="1351" height="728">
     </main>
 
-  </div>
+    <footer>
+        <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+        <nav aria-label="More"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Documentation</a><a href="../../pages/Developers_pages/changelog.html">Changelog</a><a href="../../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../../pages/support.html">Support</a><a href="../../security/transparency_model.html">Transparency</a><a href="../../pages/security_pages/app_terms.html">Terms</a></nav>
+    </footer>
 </body>
-
 </html>
