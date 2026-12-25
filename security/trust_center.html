@@ -7,85 +7,48 @@
     <meta name="description"
         content="ADB Device Manager Trust Center — Your single resource for privacy policies, security design, and transparency details.">
     <meta name="author" content="Shrey113">
-    <meta name="theme-color" content="#2563eb">
     <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
+    <title>ADB Device Manager: trust center</title>
+    <meta name="theme-color" content="#0e1819">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="trust_center.css">
-    <title>Trust Center — ADB Device Manager</title>
-    <script>
-        // Set theme as early as possible to prevent flashing
-        (function () {
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            } else {
-                document.documentElement.removeAttribute('data-theme');
-            }
-        })();
-    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../site/theme.js"></script>
+    <link rel="stylesheet" href="../site/theme.css">
+    <link rel="stylesheet" href="../site/home.css">
+    <link rel="stylesheet" href="../site/docs.css">
 </head>
 
-<body>
-    <header class="header">
-        <div class="header-content">
-            <a href="../index.html" class="logo">
-                <img src="https://cdn.jsdelivr.net/gh/shrey113/Adb-Device-Manager@latest/images/app_webp_50.webp"
-                    class="logo-icon" alt="ADB Device Manager" width="32" height="32">
-                <span>ADB Device Manager</span>
-            </a>
-            <nav class="nav">
-                <a href="../pages/features.html" class="nav-link">Features</a>
-                <a href="../docs/Docs.html" class="nav-link">Docs</a>
-                <a href="../pages/support.html" class="nav-link">Support</a>
-                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme" title="Toggle Theme">
-                    <i data-lucide="sun" class="sun-icon"></i>
-                    <i data-lucide="moon" class="moon-icon"></i>
-                </button>
-            </nav>
-        </div>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../index.html"><img src="../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../pages/features.html">Features</a><a href="../docs/Docs.html">Docs</a><a href="../pages/support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../index.html#download">Download</a>
     </header>
 
-    <main class="main-container">
+    <main class="text" id="main">
         <section class="hero">
-            <h1 class="hero-title">Trust Center</h1>
+            <h1 class="hero-title">Trust center</h1>
             <p class="hero-subtitle">How the app handles your data, your connection and your files.</p>
+            <ul class="chips-text"><li>Direct connection</li><li>No ads</li><li>No servers of ours</li><li>Built on scrcpy</li></ul>
         </section>
 
-        <!-- Summary Badges: Understand product in 5 seconds -->
-        <div class="summary-badges">
-            <div class="summary-badge-item">
-                <i data-lucide="shield-check"></i>
-                <span>Direct Connection</span>
-            </div>
-            <div class="summary-badge-item">
-                <i data-lucide="shield-check"></i>
-                <span>No Ads</span>
-            </div>
-            <div class="summary-badge-item">
-                <i data-lucide="shield-check"></i>
-                <span>No Servers of Ours</span>
-            </div>
-            <div class="summary-badge-item">
-                <i data-lucide="shield-check"></i>
-                <span>Built on scrcpy</span>
-            </div>
-        </div>
 
         <!-- Page Summary / Metadata Index -->
         <div class="page-summary-block">
             <div class="summary-index">
-                <h4>In this hub</h4>
+                <h2>In this hub</h2>
                 <ul>
-                    <li><a href="privacy_policy.html">Privacy Policy</a></li>
-                    <li><a href="security_model.html">Security Model</a></li>
-                    <li><a href="transparency_model.html">Transparency Report</a></li>
+                    <li><a href="privacy_policy.html">Privacy policy</a></li>
+                    <li><a href="security_model.html">Security model</a></li>
+                    <li><a href="transparency_model.html">Transparency report</a></li>
                 </ul>
             </div>
             <div class="summary-meta">
-                <span>Reading Time</span>
+                <span>Reading time</span>
                 <strong>2 min</strong>
             </div>
         </div>
@@ -96,190 +59,76 @@
                 <p>These pages say what the app uses, what it stores, and what it does not protect.</p>
             </div>
         </section>
-        <div class="section-divider"></div>
 
         <section class="section">
             <div class="section-header">
                 <div class="section-num">01</div>
-                <h2 class="section-title">Security &amp; Privacy Resources</h2>
+                <h2 class="section-title">Security &amp; privacy resources</h2>
             </div>
             <div class="section-content">
                 <ul class="clean-list">
                     <li>
-                        <i data-lucide="shield"></i>
                         <div>
-                            <strong><a href="privacy_policy.html" style="color: var(--color-primary); text-decoration: none;">Privacy Policy</a></strong>
+                            <strong><a href="privacy_policy.html">Privacy policy</a></strong>
                             <span>What data the app uses, what it stores on your PC, and which Google libraries the companion app contains.</span>
                         </div>
                     </li>
 
                     <li>
-                        <i data-lucide="cpu"></i>
                         <div>
-                            <strong><a href="security_model.html" style="color: var(--color-primary); text-decoration: none;">Security Model</a></strong>
+                            <strong><a href="security_model.html">Security model</a></strong>
                             <span>How the connection works, what is encrypted and what is not, and what the app does not protect.</span>
                         </div>
                     </li>
 
                     <li>
-                        <i data-lucide="eye"></i>
                         <div>
-                            <strong><a href="transparency_model.html" style="color: var(--color-primary); text-decoration: none;">Transparency Report</a></strong>
+                            <strong><a href="transparency_model.html">Transparency report</a></strong>
                             <span>Libraries, internet connections, and how you can check them yourself.</span>
                         </div>
                     </li>
                 </ul>
             </div>
         </section>
-        <div class="section-divider"></div>
 
         <section class="section">
             <div class="section-header">
                 <div class="section-num">02</div>
-                <h2 class="section-title">Additional Audits &amp; Verification</h2>
+                <h2 class="section-title">Additional audits &amp; verification</h2>
             </div>
             <div class="section-content">
                 <div class="data-list-grid">
                     <div class="data-item">
                         <div class="data-item-header">
-                            <i data-lucide="check-square"></i>
-                            <h4>VirusTotal Scan Reports</h4>
+                            <h4>VirusTotal scan reports</h4>
                         </div>
                         <p>Scan results of the versions up to 1.8.</p>
-                        <span class="status-badge"><a href="../pages/security_pages/virustotal_reports.html" style="color: var(--color-primary); text-decoration: none;">View Reports →</a></span>
+                        <a href="../pages/security_pages/virustotal_reports.html">View Reports</a>
                     </div>
 
                     <div class="data-item">
                         <div class="data-item-header">
-                            <i data-lucide="file-text"></i>
-                            <h4>App Terms of Service</h4>
+                            <h4>App terms of service</h4>
                         </div>
                         <p>The terms for the desktop app and the companion app.</p>
-                        <span class="status-badge"><a href="../pages/security_pages/app_terms.html" style="color: var(--color-primary); text-decoration: none;">Read Terms →</a></span>
+                        <a href="../pages/security_pages/app_terms.html">Read Terms</a>
                     </div>
 
                     <div class="data-item">
                         <div class="data-item-header">
-                            <i data-lucide="help-circle"></i>
                             <h4>Support</h4>
                         </div>
                         <p>Get help and report a problem.</p>
-                        <span class="status-badge"><a href="../pages/support.html" style="color: var(--color-primary); text-decoration: none;">Open Support →</a></span>
+                        <a href="../pages/support.html">Open Support</a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <link rel="stylesheet" href="../pages/footer.css">
-    <footer class="footer">
-        <!-- Main Footer Content -->
-        <div class="footer-main">
-            <!-- Contact Column -->
-            <div class="footer-contact-section">
-                <h3 class="footer-column-title">Contact</h3>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path
-                                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"
-                                fill="currentColor" />
-                        </svg>
-                        <span>Repository</span>
-                    </a>
-                </div>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager/issues" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
-                            <circle cx="12" cy="12" r="3" fill="currentColor" />
-                        </svg>
-                        <span>Issues</span>
-                    </a>
-                </div>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager/releases" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            <circle cx="7" cy="7" r="1.5" fill="currentColor" />
-                        </svg>
-                        <span>App update</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Products Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Products</h3>
-                <div class="footer-links">
-                    <a href="../pages/download/windows_download.html">Windows App</a>
-                    <a href="../pages/download/android_download.html">Android App</a>
-                    <a href="../pages/download/mac_download.html">macOS App</a>
-                    <a href="../pages/download/linux_download.html">Linux App</a>
-                    <a href="../pages/features.html">All Features</a>
-                </div>
-            </div>
-
-            <!-- Resources Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Resources</h3>
-                <div class="footer-links">
-                    <a href="../docs/Docs.html">Documentation</a>
-                    <a href="../pages/Developers.html">Developers</a>
-                    <a href="../pages/security_pages/virustotal_reports.html">VirusTotal</a>
-                </div>
-            </div>
-
-            <!-- Security Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Security</h3>
-                <div class="footer-links">
-                    <a href="trust_center.html">Trust Center</a>
-                    <a href="privacy_policy.html">Privacy Policy</a>
-                    <a href="security_model.html">Security Model</a>
-                    <a href="transparency_model.html">Transparency Report</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer Bottom -->
-        <div class="footer-bottom">
-            <p class="footer-copyright">© 2026 <a href="https://github.com/Shrey113">Shrey113</a>. All rights reserved.</p>
-            <div class="footer-bottom-links">
-                <a href="privacy_policy.html">Privacy Policy</a>
-                <a href="../pages/security_pages/app_terms.html">App Terms</a>
-                <a href="../pages/support.html">Support &amp; FAQ</a>
-            </div>
-        </div>
-
-        <!-- Gradient Border -->
-        <div class="footer-gradient-border"></div>
-    </footer>
-
-    <!-- CDN Lucide Icons initialization -->
-    <script src="https://cdn.jsdelivr.net/npm/lucide@0.400.0/dist/umd/lucide.min.js"></script>
-    <script>
-        lucide.createIcons();
-
-        // Theme Toggle Click Handler
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        if (themeToggleBtn) {
-            themeToggleBtn.addEventListener('click', () => {
-                const currentTheme = document.documentElement.getAttribute('data-theme');
-                if (currentTheme === 'dark') {
-                    document.documentElement.removeAttribute('data-theme');
-                    localStorage.setItem('theme', 'light');
-                } else {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                    localStorage.setItem('theme', 'dark');
-                }
-            });
-        }
-    </script>
+    <footer>
+            <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+            <nav aria-label="More"><a href="../pages/features.html">Features</a><a href="../docs/Docs.html">Documentation</a><a href="../pages/Developers_pages/changelog.html">Changelog</a><a href="../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../pages/support.html">Support</a><a href="../security/transparency_model.html">Transparency</a><a href="../pages/security_pages/app_terms.html">Terms</a></nav>
+        </footer>
 </body>
-
 </html>

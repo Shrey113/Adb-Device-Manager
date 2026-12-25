@@ -7,88 +7,51 @@
     <meta name="description"
         content="How ADB Device Manager connects your PC and phone, what is encrypted, which ports it uses, and what it does not protect.">
     <meta name="author" content="Shrey113">
-    <meta name="theme-color" content="#2563eb">
     <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
+    <title>ADB Device Manager: security model</title>
+    <meta name="theme-color" content="#0e1819">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="security_model.css">
-    <title>Security Model — ADB Device Manager</title>
-    <script>
-        // Set theme as early as possible to prevent flashing
-        (function () {
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            } else {
-                document.documentElement.removeAttribute('data-theme');
-            }
-        })();
-    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../site/theme.js"></script>
+    <link rel="stylesheet" href="../site/theme.css">
+    <link rel="stylesheet" href="../site/home.css">
+    <link rel="stylesheet" href="../site/docs.css">
 </head>
 
-<body>
-    <header class="header">
-        <div class="header-content">
-            <a href="trust_center.html" class="logo">
-                <img src="https://cdn.jsdelivr.net/gh/shrey113/Adb-Device-Manager@latest/images/app_webp_50.webp"
-                    class="logo-icon" alt="ADB Device Manager" width="32" height="32">
-                <span>ADB Device Manager</span>
-            </a>
-            <nav class="nav">
-                <a href="../pages/features.html" class="nav-link">Features</a>
-                <a href="../docs/Docs.html" class="nav-link">Docs</a>
-                <a href="../pages/support.html" class="nav-link">Support</a>
-                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme" title="Toggle Theme">
-                    <i data-lucide="sun" class="sun-icon"></i>
-                    <i data-lucide="moon" class="moon-icon"></i>
-                </button>
-            </nav>
-        </div>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../index.html"><img src="../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../pages/features.html">Features</a><a href="../docs/Docs.html">Docs</a><a href="../pages/support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../index.html#download">Download</a>
     </header>
 
-    <main class="main-container">
+    <main class="text" id="main">
         <section class="hero">
-            <h1 class="hero-title">Security Model</h1>
+            <h1 class="hero-title">Security model</h1>
             <p class="hero-subtitle">How the app connects your PC and phone, and what it does not protect.</p>
+            <ul class="chips-text"><li>No servers of ours</li><li>Direct connection</li><li>No sign-in needed</li><li>App mode is not encrypted</li></ul>
         </section>
 
-        <!-- Summary Badges: Scannability -->
-        <div class="summary-badges">
-            <div class="summary-badge-item">
-                <i data-lucide="server-off"></i>
-                <span>No Servers of Ours</span>
-            </div>
-            <div class="summary-badge-item">
-                <i data-lucide="cable"></i>
-                <span>Direct Connection</span>
-            </div>
-            <div class="summary-badge-item">
-                <i data-lucide="user-x"></i>
-                <span>No Sign-in Needed</span>
-            </div>
-            <div class="summary-badge-item">
-                <i data-lucide="alert-triangle"></i>
-                <span>App Mode Is Not Encrypted</span>
-            </div>
-        </div>
 
         <!-- Page Summary Metadata Block -->
         <div class="page-summary-block">
             <div class="summary-index">
-                <h4>In this document</h4>
+                <h2>In this document</h2>
                 <ul>
                     <li><a href="#offline-architecture">Architecture</a></li>
-                    <li><a href="#trust-boundaries">Limits of the App</a></li>
-                    <li><a href="#channels-encryption">Connection and Encryption</a></li>
-                    <li><a href="#local-storage">Stored Data</a></li>
+                    <li><a href="#trust-boundaries">Limits of the app</a></li>
+                    <li><a href="#channels-encryption">Connection and encryption</a></li>
+                    <li><a href="#local-storage">Stored data</a></li>
                     <li><a href="#hyper-v">Hyper-V Android</a></li>
-                    <li><a href="#threat-model">Threat Model</a></li>
+                    <li><a href="#threat-model">Threat model</a></li>
                 </ul>
             </div>
             <div class="summary-meta">
-                <span>Reading Time</span>
+                <span>Reading time</span>
                 <strong>4 min</strong>
             </div>
         </div>
@@ -106,85 +69,78 @@
                             <h4>PC</h4>
                             <p>Windows, Linux or macOS</p>
                         </div>
-                        <span class="diagram-arrow">⟷</span>
+                        
                         <div class="diagram-box">
-                            <h4>USB or Local Network</h4>
+                            <h4>USB or local network</h4>
                             <p>Direct Connection</p>
                         </div>
-                        <span class="diagram-arrow">⟷</span>
+                        
                         <div class="diagram-box primary">
-                            <h4>Android Phone</h4>
+                            <h4>Android phone</h4>
                             <p>ADB and Companion App</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-        <div class="section-divider"></div>
 
         <section class="section" id="trust-boundaries">
             <div class="section-header">
                 <div class="section-num">02</div>
-                <h2 class="section-title">Limits of the App</h2>
+                <h2 class="section-title">Limits of the app</h2>
             </div>
             <div class="section-content">
                 <ul class="clean-list">
                     <li>
-                        <i data-lucide="monitor"></i>
                         <div>
                             <strong>On the PC</strong>
                             <span>The app runs with the rights of your user account. The setup file for Windows, and turning on Windows features for Hyper-V Android, ask for administrator rights.</span>
                         </div>
                     </li>
                     <li>
-                        <i data-lucide="smartphone"></i>
                         <div>
-                            <strong>On the Phone with ADB</strong>
+                            <strong>On the phone with ADB</strong>
                             <span>USB debugging gives an allowed PC wide access to the phone. Allow only your own PCs and turn it off when you do not use it.</span>
                         </div>
                     </li>
                     <li>
-                        <i data-lucide="wifi"></i>
                         <div>
-                            <strong>In the Local Network</strong>
+                            <strong>In the local network</strong>
                             <span>In App Mode the PC and the phone open ports in the local network. Do not forward them in your router.</span>
                         </div>
                     </li>
                 </ul>
             </div>
         </section>
-        <div class="section-divider"></div>
 
         <section class="section" id="channels-encryption">
             <div class="section-header">
                 <div class="section-num">03</div>
-                <h2 class="section-title">Connection and Encryption</h2>
+                <h2 class="section-title">Connection and encryption</h2>
             </div>
             <div class="section-content">
                 <div class="comm-list">
                     <div class="comm-item">
-                        <i data-lucide="cable"></i>
                         <div>
-                            <h4>ADB Mode</h4>
+                            <h4>ADB mode</h4>
                             <p>Works over a USB cable or wireless debugging (Android 11 or newer). Wireless debugging is encrypted by Android. The older ADB over TCP/IP on port 5555 is not.</p>
                         </div>
                     </div>
                     <div class="comm-item">
-                        <i data-lucide="wifi"></i>
                         <div>
-                            <h4>App Mode</h4>
+                            <h4>App mode</h4>
                             <p>Uses HTTP, WebSocket and TCP in the local network, and mDNS or a QR code to find the PC. It is not encrypted, so someone in the same network could read the data. Use it only in networks you trust.</p>
                         </div>
                     </div>
                 </div>
-                <p style="margin-top: 20px;">Ports in App Mode:</p>
+                <p>Ports in App Mode:</p>
                 <div class="table-wrapper">
                     <table>
                         <thead>
                             <tr>
                                 <th>Port</th>
                                 <th>Side</th>
-                                <th>Used For</th>
+                                <th>Used for</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -233,12 +189,11 @@
                 </div>
             </div>
         </section>
-        <div class="section-divider"></div>
 
         <section class="section" id="local-storage">
             <div class="section-header">
                 <div class="section-num">04</div>
-                <h2 class="section-title">Stored Data</h2>
+                <h2 class="section-title">Stored data</h2>
             </div>
             <div class="section-content">
                 <p>The data stays in the user folder of your PC account. The app does not encrypt it.</p>
@@ -248,7 +203,7 @@
                             <tr>
                                 <th>Data</th>
                                 <th>Stored on the PC</th>
-                                <th>How to Remove It</th>
+                                <th>How to remove it</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -292,7 +247,6 @@
                 </div>
             </div>
         </section>
-        <div class="section-divider"></div>
 
         <section class="section" id="hyper-v">
             <div class="section-header">
@@ -302,21 +256,18 @@
             <div class="section-content">
                 <ul class="clean-list">
                     <li>
-                        <i data-lucide="box"></i>
                         <div>
-                            <strong>Separate From Windows</strong>
+                            <strong>Separate from Windows</strong>
                             <span>Android runs in a virtual machine and sees only the Windows folders that you share.</span>
                         </div>
                     </li>
                     <li>
-                        <i data-lucide="download"></i>
                         <div>
                             <strong>Downloads</strong>
                             <span>The tools and Android images come from our <a href="https://github.com/Shrey113/android-distribution/releases" target="_blank" rel="noopener">GitHub releases</a>.</span>
                         </div>
                     </li>
                     <li>
-                        <i data-lucide="key-round"></i>
                         <div>
                             <strong>Backups</strong>
                             <span>Backups are encrypted. Keep the recovery key, because nobody can open the backup without it.</span>
@@ -325,24 +276,23 @@
                 </ul>
             </div>
         </section>
-        <div class="section-divider"></div>
 
         <section class="section" id="threat-model">
             <div class="section-header">
                 <div class="section-num">06</div>
-                <h2 class="section-title">Threat Model</h2>
+                <h2 class="section-title">Threat model</h2>
             </div>
             <div class="section-content">
                 <div class="threat-list">
                     <div class="threat-group">
-                        <h4 class="protects-title"><i data-lucide="check-circle"></i> Protects Against</h4>
+                        <h4 class="protects-title"> Protects against</h4>
                         <ul class="clean-bullet-list">
                             <li>Leaks from a cloud server, because your messages, contacts and files are on no server of ours</li>
                             <li>Access without your permission, because ADB and Android ask you first</li>
                         </ul>
                     </div>
                     <div class="threat-group">
-                        <h4 class="limits-title"><i data-lucide="alert-triangle"></i> Does Not Protect Against</h4>
+                        <h4 class="limits-title"> Does not protect against</h4>
                         <ul class="clean-bullet-list">
                             <li>People in the same network, in App Mode</li>
                             <li>Malware on the PC or the phone</li>
@@ -351,17 +301,15 @@
                     </div>
                 </div>
                 <div class="clean-note">
-                    <i data-lucide="info"></i>
                     <span>In a public network, use a USB cable with ADB Mode.</span>
                 </div>
             </div>
         </section>
-        <div class="section-divider"></div>
 
         <section class="section">
             <div class="section-header">
                 <div class="section-num">07</div>
-                <h2 class="section-title">Download Safety</h2>
+                <h2 class="section-title">Download safety</h2>
             </div>
             <div class="section-content">
                 <p>Download the app only from the release page or the Microsoft Store. GitHub shows a SHA-256 checksum for every file. The setup file for Windows is not signed and the macOS app is not notarized, so both systems can show a warning before the first start.</p>
@@ -370,133 +318,25 @@
 
         <div class="doc-info">
             <div class="doc-info-item">
-                <span>Last Updated</span>
+                <span>Last updated</span>
                 <strong>December 2026</strong>
             </div>
             <div class="doc-info-item">
-                <span>Document Version</span>
+                <span>Document version</span>
                 <strong>2.0</strong>
             </div>
             <div class="doc-info-item">
-                <span>Applies To</span>
+                <span>Applies to</span>
                 <strong>Version 2.0 and 2.1</strong>
             </div>
         </div>
 
-        <div class="related-link">
-            <p>To verify our security claims independently, see <a href="transparency_model.html">Transparency Report →</a></p>
-        </div>
+        <p class="more">See also <a href="transparency_model.html">Transparency Report</a></p>
     </main>
 
-    <link rel="stylesheet" href="../pages/footer.css">
-    <footer class="footer">
-        <!-- Main Footer Content -->
-        <div class="footer-main">
-            <!-- Contact Column -->
-            <div class="footer-contact-section">
-                <h3 class="footer-column-title">Contact</h3>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path
-                                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"
-                                fill="currentColor" />
-                        </svg>
-                        <span>Repository</span>
-                    </a>
-                </div>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager/issues" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
-                            <circle cx="12" cy="12" r="3" fill="currentColor" />
-                        </svg>
-                        <span>Issues</span>
-                    </a>
-                </div>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager/releases" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            <circle cx="7" cy="7" r="1.5" fill="currentColor" />
-                        </svg>
-                        <span>App update</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Products Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Products</h3>
-                <div class="footer-links">
-                    <a href="../pages/download/windows_download.html">Windows App</a>
-                    <a href="../pages/download/android_download.html">Android App</a>
-                    <a href="../pages/download/mac_download.html">macOS App</a>
-                    <a href="../pages/download/linux_download.html">Linux App</a>
-                    <a href="../pages/features.html">All Features</a>
-                </div>
-            </div>
-
-            <!-- Resources Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Resources</h3>
-                <div class="footer-links">
-                    <a href="../docs/Docs.html">Documentation</a>
-                    <a href="../pages/Developers.html">Developers</a>
-                    <a href="../pages/security_pages/virustotal_reports.html">VirusTotal</a>
-                </div>
-            </div>
-
-            <!-- Security Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Security</h3>
-                <div class="footer-links">
-                    <a href="trust_center.html">Trust Center</a>
-                    <a href="privacy_policy.html">Privacy Policy</a>
-                    <a href="security_model.html">Security Model</a>
-                    <a href="transparency_model.html">Transparency Report</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer Bottom -->
-        <div class="footer-bottom">
-            <p class="footer-copyright">© 2026 <a href="https://github.com/Shrey113">Shrey113</a>. All rights reserved.</p>
-            <div class="footer-bottom-links">
-                <a href="privacy_policy.html">Privacy Policy</a>
-                <a href="../pages/security_pages/app_terms.html">App Terms</a>
-                <a href="../pages/support.html">Support &amp; FAQ</a>
-            </div>
-        </div>
-
-        <!-- Gradient Border -->
-        <div class="footer-gradient-border"></div>
-    </footer>
-
-    <!-- CDN Lucide Icons initialization -->
-    <script src="https://cdn.jsdelivr.net/npm/lucide@0.400.0/dist/umd/lucide.min.js"></script>
-    <script>
-        lucide.createIcons();
-
-        // Theme Toggle Click Handler
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        if (themeToggleBtn) {
-            themeToggleBtn.addEventListener('click', () => {
-                const currentTheme = document.documentElement.getAttribute('data-theme');
-                if (currentTheme === 'dark') {
-                    document.documentElement.removeAttribute('data-theme');
-                    localStorage.setItem('theme', 'light');
-                } else {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                    localStorage.setItem('theme', 'dark');
-                }
-            });
-        }
-    </script>
+    <footer>
+            <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+            <nav aria-label="More"><a href="../pages/features.html">Features</a><a href="../docs/Docs.html">Documentation</a><a href="../pages/Developers_pages/changelog.html">Changelog</a><a href="../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../pages/support.html">Support</a><a href="../security/transparency_model.html">Transparency</a><a href="../pages/security_pages/app_terms.html">Terms</a></nav>
+        </footer>
 </body>
-
 </html>

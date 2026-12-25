@@ -7,88 +7,51 @@
     <meta name="description"
         content="Libraries, internet connections and stored data of ADB Device Manager, and how you can check them yourself.">
     <meta name="author" content="Shrey113">
-    <meta name="theme-color" content="#2563eb">
     <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
+    <title>ADB Device Manager: transparency report</title>
+    <meta name="theme-color" content="#0e1819">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="transparency_model.css">
-    <title>Transparency Report — ADB Device Manager</title>
-    <script>
-        // Set theme as early as possible to prevent flashing
-        (function () {
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            } else {
-                document.documentElement.removeAttribute('data-theme');
-            }
-        })();
-    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../site/theme.js"></script>
+    <link rel="stylesheet" href="../site/theme.css">
+    <link rel="stylesheet" href="../site/home.css">
+    <link rel="stylesheet" href="../site/docs.css">
 </head>
 
-<body>
-    <header class="header">
-        <div class="header-content">
-            <a href="trust_center.html" class="logo">
-                <img src="https://cdn.jsdelivr.net/gh/shrey113/Adb-Device-Manager@latest/images/app_webp_50.webp"
-                    class="logo-icon" alt="ADB Device Manager" width="32" height="32">
-                <span>ADB Device Manager</span>
-            </a>
-            <nav class="nav">
-                <a href="../pages/features.html" class="nav-link">Features</a>
-                <a href="../docs/Docs.html" class="nav-link">Docs</a>
-                <a href="../pages/support.html" class="nav-link">Support</a>
-                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme" title="Toggle Theme">
-                    <i data-lucide="sun" class="sun-icon"></i>
-                    <i data-lucide="moon" class="moon-icon"></i>
-                </button>
-            </nav>
-        </div>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../index.html"><img src="../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../pages/features.html">Features</a><a href="../docs/Docs.html">Docs</a><a href="../pages/support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../index.html#download">Download</a>
     </header>
 
-    <main class="main-container">
+    <main class="text" id="main">
         <section class="hero">
-            <h1 class="hero-title">Transparency Report</h1>
+            <h1 class="hero-title">Transparency report</h1>
             <p class="hero-subtitle">Which libraries and connections the app uses, and how you can check them yourself.</p>
+            <ul class="chips-text"><li>No servers of ours</li><li>No ads</li><li>Google Analytics library on the phone</li><li>Traffic you can check</li></ul>
         </section>
 
-        <!-- Summary Badges: Scannability -->
-        <div class="summary-badges">
-            <div class="summary-badge-item">
-                <i data-lucide="server-off"></i>
-                <span>No Servers of Ours</span>
-            </div>
-            <div class="summary-badge-item">
-                <i data-lucide="ban"></i>
-                <span>No Ads</span>
-            </div>
-            <div class="summary-badge-item">
-                <i data-lucide="bar-chart-2"></i>
-                <span>Google Analytics Library on the Phone</span>
-            </div>
-            <div class="summary-badge-item">
-                <i data-lucide="eye"></i>
-                <span>Traffic You Can Check</span>
-            </div>
-        </div>
 
         <!-- Page Summary Metadata Block -->
         <div class="page-summary-block">
             <div class="summary-index">
-                <h4>In this document</h4>
+                <h2>In this document</h2>
                 <ul>
-                    <li><a href="#non-collection">What Is Not in the App</a></li>
-                    <li><a href="#google-libraries">Google Libraries</a></li>
-                    <li><a href="#network-profile">Internet Connections</a></li>
+                    <li><a href="#non-collection">What is not in the app</a></li>
+                    <li><a href="#google-libraries">Google libraries</a></li>
+                    <li><a href="#network-profile">Internet connections</a></li>
                     <li><a href="#dependencies">Components</a></li>
-                    <li><a href="#wireshark-guide">Check It Yourself</a></li>
+                    <li><a href="#wireshark-guide">Check it yourself</a></li>
                     <li><a href="#changelog">Changes</a></li>
                 </ul>
             </div>
             <div class="summary-meta">
-                <span>Reading Time</span>
+                <span>Reading time</span>
                 <strong>4 min</strong>
             </div>
         </div>
@@ -96,88 +59,77 @@
         <section class="section" id="non-collection">
             <div class="section-header">
                 <div class="section-num">01</div>
-                <h2 class="section-title">What Is Not in the App</h2>
+                <h2 class="section-title">What is not in the app</h2>
             </div>
             <div class="section-content">
                 <div class="non-collection-list">
                     <div class="non-collection-item">
-                        <i data-lucide="x"></i>
                         <div>
-                            <h4>Servers of Ours</h4>
+                            <h4>Servers of ours</h4>
                             <p>Your messages, contacts and files go to your PC and not to us.</p>
                         </div>
                     </div>
                     <div class="non-collection-item">
-                        <i data-lucide="x"></i>
                         <div>
                             <h4>Ads</h4>
                             <p>No ads and no advertising library.</p>
                         </div>
                     </div>
                     <div class="non-collection-item">
-                        <i data-lucide="x"></i>
                         <div>
-                            <h4>Analytics in the Desktop App</h4>
+                            <h4>Analytics in the desktop app</h4>
                             <p>The desktop app has no analytics library. The companion app has one, see below.</p>
                         </div>
                     </div>
                     <div class="non-collection-item">
-                        <i data-lucide="x"></i>
                         <div>
-                            <h4>Crash Reports</h4>
+                            <h4>Crash reports</h4>
                             <p>No crash reporting library. You decide what you write in an issue.</p>
                         </div>
                     </div>
                     <div class="non-collection-item">
-                        <i data-lucide="x"></i>
                         <div>
-                            <h4>Paid Version</h4>
+                            <h4>Paid version</h4>
                             <p>No license keys and no payment.</p>
                         </div>
                     </div>
                     <div class="non-collection-item">
-                        <i data-lucide="x"></i>
                         <div>
-                            <h4>Forced Account</h4>
+                            <h4>Forced account</h4>
                             <p>You do not have to sign in. The companion app makes an anonymous account by itself, see below.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-        <div class="section-divider"></div>
 
         <section class="section" id="google-libraries">
             <div class="section-header">
                 <div class="section-num">02</div>
-                <h2 class="section-title">Google Libraries in the Companion App</h2>
+                <h2 class="section-title">Google libraries in the companion app</h2>
             </div>
             <div class="section-content">
                 <p>The companion app contains these libraries from Google. The desktop app contains no analytics library.</p>
                 <ul class="clean-list">
                     <li>
-                        <i data-lucide="bar-chart-2"></i>
                         <div>
                             <strong>Firebase Analytics</strong>
                             <span>Our code does not send events of its own. The library can collect standard data by itself, such as the first start of the app, the device model, the country and the advertising ID, and send it to Google. See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy</a>.</span>
                         </div>
                     </li>
                     <li>
-                        <i data-lucide="scan-line"></i>
                         <div>
                             <strong>ML Kit</strong>
                             <span>Reads the QR code on the phone. The library can send diagnostic data to Google. See the <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">ML Kit terms</a>.</span>
                         </div>
                     </li>
                     <li>
-                        <i data-lucide="user"></i>
                         <div>
                             <strong>Google or GitHub sign-in</strong>
                             <span>Optional. You can sign in with Google or GitHub to show your name and picture. The app works without it.</span>
                         </div>
                     </li>
                     <li>
-                        <i data-lucide="key-round"></i>
                         <div>
                             <strong>Firebase Authentication</strong>
                             <span>Makes an anonymous account with a random ID by itself at the first start, so the app needs the internet once. You type no name, email or password.</span>
@@ -186,12 +138,11 @@
                 </ul>
             </div>
         </section>
-        <div class="section-divider"></div>
 
         <section class="section" id="network-profile">
             <div class="section-header">
                 <div class="section-num">03</div>
-                <h2 class="section-title">Internet Connections</h2>
+                <h2 class="section-title">Internet connections</h2>
             </div>
             <div class="section-content">
                 <p>The app does not check for its own updates. It opens these connections:</p>
@@ -245,7 +196,6 @@
                 </div>
             </div>
         </section>
-        <div class="section-divider"></div>
 
         <section class="section" id="dependencies">
             <div class="section-header">
@@ -256,7 +206,6 @@
                 <div class="deps-list">
                     <div class="deps-item">
                         <div class="deps-header">
-                            <i data-lucide="package"></i>
                             <h4>ADB (Android Debug Bridge)</h4>
                             <span class="status-badge">Google</span>
                         </div>
@@ -264,39 +213,34 @@
                     </div>
                     <div class="deps-item">
                         <div class="deps-header">
-                            <i data-lucide="package"></i>
                             <h4>scrcpy</h4>
-                            <span class="status-badge">Open Source</span>
+                            <span class="status-badge">Open source</span>
                         </div>
                         <p>Screen, sound, input, camera and app windows. The app uses its own build of version 5.1.</p>
                     </div>
                     <div class="deps-item">
                         <div class="deps-header">
-                            <i data-lucide="package"></i>
                             <h4>Flutter</h4>
-                            <span class="status-badge">Open Source</span>
+                            <span class="status-badge">Open source</span>
                         </div>
                         <p>The desktop app.</p>
                     </div>
                     <div class="deps-item">
                         <div class="deps-header">
-                            <i data-lucide="package"></i>
                             <h4>Electron</h4>
-                            <span class="status-badge">Open Source</span>
+                            <span class="status-badge">Open source</span>
                         </div>
                         <p>Panels over the desktop, such as notifications and the media player.</p>
                     </div>
                     <div class="deps-item">
                         <div class="deps-header">
-                            <i data-lucide="package"></i>
                             <h4>Kotlin and Jetpack Compose</h4>
-                            <span class="status-badge">Open Source</span>
+                            <span class="status-badge">Open source</span>
                         </div>
                         <p>The companion app on the phone.</p>
                     </div>
                     <div class="deps-item">
                         <div class="deps-header">
-                            <i data-lucide="package"></i>
                             <h4>Android Emulator</h4>
                             <span class="status-badge">Google</span>
                         </div>
@@ -305,61 +249,53 @@
                 </div>
             </div>
         </section>
-        <div class="section-divider"></div>
 
         <section class="section">
             <div class="section-header">
                 <div class="section-num">05</div>
-                <h2 class="section-title">Scan Reports</h2>
+                <h2 class="section-title">Scan reports</h2>
             </div>
             <div class="section-content">
                 <p>Reports of VirusTotal are published for versions up to 1.8. For newer versions, upload the file yourself, or compare its SHA-256 checksum with the one on the release page.</p>
                 <div class="clean-note">
-                    <i data-lucide="check-square"></i>
                     <span>See the <a href="../pages/security_pages/virustotal_reports.html">VirusTotal reports page</a>.</span>
                 </div>
             </div>
         </section>
-        <div class="section-divider"></div>
 
         <section class="section" id="wireshark-guide">
             <div class="section-header">
                 <div class="section-num">06</div>
-                <h2 class="section-title">Check It Yourself</h2>
+                <h2 class="section-title">Check it yourself</h2>
             </div>
             <div class="section-content">
                 <p>You can watch the connections of the app with a network tool:</p>
                 <ul class="clean-list">
                     <li>
-                        <i data-lucide="chevron-right"></i>
                         <div>
                             <strong>Step 1: Install Wireshark</strong>
                             <span>Get it from <a href="https://www.wireshark.org/" target="_blank" rel="noopener">wireshark.org</a>.</span>
                         </div>
                     </li>
                     <li>
-                        <i data-lucide="chevron-right"></i>
                         <div>
-                            <strong>Step 2: Choose the Network Adapter</strong>
+                            <strong>Step 2: Choose the network adapter</strong>
                             <span>Open Wireshark and double-click your Wi-Fi or Ethernet adapter.</span>
                         </div>
                     </li>
                     <li>
-                        <i data-lucide="chevron-right"></i>
                         <div>
-                            <strong>Step 3: Hide the Local Network</strong>
+                            <strong>Step 3: Hide the local network</strong>
                             <span>Use this display filter, with your own address range: <code>!(ip.dst == 192.168.0.0/16)</code></span>
                         </div>
                     </li>
                     <li>
-                        <i data-lucide="chevron-right"></i>
                         <div>
-                            <strong>Step 4: Use the App</strong>
+                            <strong>Step 4: Use the app</strong>
                             <span>Connect your phone and use the tools you want to check. Other programs on the PC show up in the list too, so close them first.</span>
                         </div>
                     </li>
                     <li>
-                        <i data-lucide="chevron-right"></i>
                         <div>
                             <strong>Step 5: Compare</strong>
                             <span>The desktop app should open only the connections from the table above, and only when you use those features.</span>
@@ -368,7 +304,6 @@
                 </ul>
             </div>
         </section>
-        <div class="section-divider"></div>
 
         <section class="section" id="changelog">
             <div class="section-header">
@@ -401,135 +336,25 @@
 
         <div class="doc-info">
             <div class="doc-info-item">
-                <span>Last Updated</span>
+                <span>Last updated</span>
                 <strong>December 2026</strong>
             </div>
             <div class="doc-info-item">
-                <span>Document Version</span>
+                <span>Document version</span>
                 <strong>2.0</strong>
             </div>
             <div class="doc-info-item">
-                <span>Applies To</span>
+                <span>Applies to</span>
                 <strong>Version 2.0 and 2.1</strong>
             </div>
         </div>
 
-        <div class="related-link">
-            <p>See also: <a href="trust_center.html">Trust Center</a> | <a href="security_model.html">Security Model
-                    →</a></p>
-        </div>
+        <p class="more">See also <a href="trust_center.html">Trust Center</a> <a href="security_model.html">Security Model</a></p>
     </main>
 
-    <link rel="stylesheet" href="../pages/footer.css">
-    <footer class="footer">
-        <!-- Main Footer Content -->
-        <div class="footer-main">
-            <!-- Contact Column -->
-            <div class="footer-contact-section">
-                <h3 class="footer-column-title">Contact</h3>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path
-                                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"
-                                fill="currentColor" />
-                        </svg>
-                        <span>Repository</span>
-                    </a>
-                </div>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager/issues" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
-                            <circle cx="12" cy="12" r="3" fill="currentColor" />
-                        </svg>
-                        <span>Issues</span>
-                    </a>
-                </div>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager/releases" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            <circle cx="7" cy="7" r="1.5" fill="currentColor" />
-                        </svg>
-                        <span>App update</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Products Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Products</h3>
-                <div class="footer-links">
-                    <a href="../pages/download/windows_download.html">Windows App</a>
-                    <a href="../pages/download/android_download.html">Android App</a>
-                    <a href="../pages/download/mac_download.html">macOS App</a>
-                    <a href="../pages/download/linux_download.html">Linux App</a>
-                    <a href="../pages/features.html">All Features</a>
-                </div>
-            </div>
-
-            <!-- Resources Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Resources</h3>
-                <div class="footer-links">
-                    <a href="../docs/Docs.html">Documentation</a>
-                    <a href="../pages/Developers.html">Developers</a>
-                    <a href="../pages/security_pages/virustotal_reports.html">VirusTotal</a>
-                </div>
-            </div>
-
-            <!-- Security Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Security</h3>
-                <div class="footer-links">
-                    <a href="trust_center.html">Trust Center</a>
-                    <a href="privacy_policy.html">Privacy Policy</a>
-                    <a href="security_model.html">Security Model</a>
-                    <a href="transparency_model.html">Transparency Report</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer Bottom -->
-        <div class="footer-bottom">
-            <p class="footer-copyright">© 2026 <a href="https://github.com/Shrey113">Shrey113</a>. All rights reserved.
-            </p>
-            <div class="footer-bottom-links">
-                <a href="privacy_policy.html">Privacy Policy</a>
-                <a href="../pages/security_pages/app_terms.html">App Terms</a>
-                <a href="../pages/support.html">Support &amp; FAQ</a>
-            </div>
-        </div>
-
-        <!-- Gradient Border -->
-        <div class="footer-gradient-border"></div>
-    </footer>
-
-    <!-- CDN Lucide Icons initialization -->
-    <script src="https://cdn.jsdelivr.net/npm/lucide@0.400.0/dist/umd/lucide.min.js"></script>
-    <script>
-        lucide.createIcons();
-
-        // Theme Toggle Click Handler
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        if (themeToggleBtn) {
-            themeToggleBtn.addEventListener('click', () => {
-                const currentTheme = document.documentElement.getAttribute('data-theme');
-                if (currentTheme === 'dark') {
-                    document.documentElement.removeAttribute('data-theme');
-                    localStorage.setItem('theme', 'light');
-                } else {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                    localStorage.setItem('theme', 'dark');
-                }
-            });
-        }
-    </script>
+    <footer>
+            <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+            <nav aria-label="More"><a href="../pages/features.html">Features</a><a href="../docs/Docs.html">Documentation</a><a href="../pages/Developers_pages/changelog.html">Changelog</a><a href="../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../pages/support.html">Support</a><a href="../security/transparency_model.html">Transparency</a><a href="../pages/security_pages/app_terms.html">Terms</a></nav>
+        </footer>
 </body>
-
 </html>
