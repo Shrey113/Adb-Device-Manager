@@ -4,461 +4,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Systems Reference — ADB Device Manager</title>
+    <title>ADB Device Manager: data models</title>
     <link rel="icon" type="image/x-icon" href="../../images/app_icon_100.ico">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="../head.css">
-    <link rel="stylesheet" href="data_models.css">
+    <meta name="theme-color" content="#0e1819">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../../site/theme.js"></script>
+    <link rel="stylesheet" href="../../site/theme.css">
+    <link rel="stylesheet" href="../../site/home.css">
+    <link rel="stylesheet" href="../../site/docs.css">
 </head>
 
-<body>
-    <div class="page-background"></div>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../../index.html"><img src="../../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Docs</a><a href="../../pages/support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../../index.html#download">Download</a>
+    </header>
 
-    <div class="docs-container highlight-models">
-        <!-- Navigation Header -->
-        <header class="page-nav">
-            <button class="back-btn" onclick="window.location.href='../Developers.html'" title="Return to Hub">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M19 12H5M12 19l-7-7 7-7" />
-                </svg>
-                <span>Developers Hub</span>
-            </button>
-            <div class="nav-breadcrumbs">
-                <span class="crumb-root">Core Modules</span>
-                <span class="crumb-sep">/</span>
-                <span class="crumb-current">Data Reference</span>
-            </div>
-        </header>
-
-        <main class="main-content">
-            <!-- Hero Section -->
-            <div class="hero-section center-hero">
-                <h1>Data Models</h1>
-                <p class="hero-desc">
-                    What the desktop app knows about phones and apps, and what it stores.
-                </p>
-
-                <!-- Quick Nav Chips -->
-                <div class="quick-nav-pills">
-                    <a href="#model-device" class="pill-link">📱 Device</a>
-                    <a href="#model-app" class="pill-link">📦 App</a>
-                    <a href="#model-wifi" class="pill-link">📡 Stored Profile</a>
-                </div>
-            </div>
-
-            <!-- Intro Alert -->
-            <div class="persistence-alert">
-                <div class="alert-icon">💡</div>
-                <div class="alert-content">
-                    <h3>Where the Data Is</h3>
-                    <p>Settings are in the preferences file of the app. The profile, apps with icons and wallpaper of each phone are in
-                        their own folder on the PC. You can see and delete them on the <strong>Device Storage</strong> page. See also the
-                        <a href="../../security/privacy_policy.html">Privacy Policy</a>.</p>
-                </div>
-            </div>
-
-            <!-- MODELS STACK -->
-            <div class="models-stack">
-
-                <!-- DEVICE MODEL -->
-                <section id="model-device" class="model-section">
-                    <div class="model-header-bar">
-                        <div class="header-main">
-                            <div class="model-icon device-icon">📱</div>
-                            <div>
-                                <h2>Device Model</h2>
-                                <span class="badge primary">Phone</span>
-                            </div>
-                        </div>
-                        <p class="model-intro">A phone in the app, with its connections.</p>
-                    </div>
-
-                    <div class="table-wrapper">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th width="25%">Property</th>
-                                    <th width="15%">Type</th>
-                                    <th>Description</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr class="group-header">
-                                    <td colspan="3">Identification</td>
-                                </tr>
-                                <tr>
-                                    <td><code>deviceId</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>ID of the phone in the app</td>
-                                </tr>
-                                <tr>
-                                    <td><code>displayName</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Name of the phone</td>
-                                </tr>
-                                <tr>
-                                    <td><code>deviceModel</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Model</td>
-                                </tr>
-                                <tr>
-                                    <td><code>brand</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Brand</td>
-                                </tr>
-                                <tr class="group-header">
-                                    <td colspan="3">Connection State</td>
-                                </tr>
-                                <tr>
-                                    <td><code>isAdbConnected</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>Connected with ADB</td>
-                                </tr>
-                                <tr>
-                                    <td><code>isAppConnected</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>Connected with the companion app</td>
-                                </tr>
-                                <tr>
-                                    <td><code>isUsbConnected</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>Connected with a cable</td>
-                                </tr>
-                                <tr>
-                                    <td><code>isAdbConnecting</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>ADB is connecting</td>
-                                </tr>
-                                <tr>
-                                    <td><code>isAppConnecting</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>The companion app is connecting</td>
-                                </tr>
-                                <tr>
-                                    <td><code>isDefaultDevice</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>Hotkeys and panels use this phone</td>
-                                </tr>
-                                <tr class="group-header">
-                                    <td colspan="3">Addresses</td>
-                                </tr>
-                                <tr>
-                                    <td><code>currentIp</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>IP address now</td>
-                                </tr>
-                                <tr>
-                                    <td><code>adbSerial</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Address that ADB uses now</td>
-                                </tr>
-                                <tr>
-                                    <td><code>usbSerialNumber</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Serial number over USB</td>
-                                </tr>
-                                <tr>
-                                    <td><code>wifiAdbSerial</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Address of wireless debugging</td>
-                                </tr>
-                                <tr>
-                                    <td><code>currentWifi</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Name of the Wi-Fi network</td>
-                                </tr>
-                                <tr class="group-header">
-                                    <td colspan="3">Companion App</td>
-                                </tr>
-                                <tr>
-                                    <td><code>isAppInstalled</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>The companion app is on the phone</td>
-                                </tr>
-                                <tr>
-                                    <td><code>companionAppVersion</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Its version</td>
-                                </tr>
-                                <tr>
-                                    <td><code>companionVersionCode</code></td>
-                                    <td><span class="type number">Number</span></td>
-                                    <td>Its internal version number</td>
-                                </tr>
-                                <tr>
-                                    <td><code>isSpecialOnlyApp</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>This phone uses App Mode only</td>
-                                </tr>
-                                <tr class="group-header">
-                                    <td colspan="3">Google Account (only after sign-in)</td>
-                                </tr>
-                                <tr>
-                                    <td><code>googleEmail</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Email of the account</td>
-                                </tr>
-                                <tr>
-                                    <td><code>googleDisplayName</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Name of the account</td>
-                                </tr>
-                                <tr class="group-header">
-                                    <td colspan="3">Dates</td>
-                                </tr>
-                                <tr>
-                                    <td><code>firstSeen</code></td>
-                                    <td><span class="type date">DateTime</span></td>
-                                    <td>First connection</td>
-                                </tr>
-                                <tr>
-                                    <td><code>lastSeen</code></td>
-                                    <td><span class="type date">DateTime</span></td>
-                                    <td>Last connection</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-
-                <!-- APP MODEL -->
-                <section id="model-app" class="model-section">
-                    <div class="model-header-bar">
-                        <div class="header-main">
-                            <div class="model-icon app-icon">📦</div>
-                            <div>
-                                <h2>App Model</h2>
-                                <span class="badge secondary">Application</span>
-                            </div>
-                        </div>
-                        <p class="model-intro">An app on the phone, and how its window opens in Desktop Mode.</p>
-                    </div>
-
-                    <div class="table-wrapper">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th width="25%">Property</th>
-                                    <th width="15%">Type</th>
-                                    <th>Description</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr class="group-header">
-                                    <td colspan="3">App</td>
-                                </tr>
-                                <tr>
-                                    <td><code>packageName</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Package name in Android</td>
-                                </tr>
-                                <tr>
-                                    <td><code>appName</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Name of the app</td>
-                                </tr>
-                                <tr>
-                                    <td><code>iconBase64</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Icon</td>
-                                </tr>
-                                <tr>
-                                    <td><code>isSystem</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>App of the system</td>
-                                </tr>
-                                <tr>
-                                    <td><code>apkPath</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Place of the app on the phone</td>
-                                </tr>
-                                <tr>
-                                    <td><code>apkSizeBytes</code></td>
-                                    <td><span class="type number">Number</span></td>
-                                    <td>Size of the app</td>
-                                </tr>
-                                <tr>
-                                    <td><code>uid</code></td>
-                                    <td><span class="type number">Number</span></td>
-                                    <td>User ID in Android</td>
-                                </tr>
-                                <tr>
-                                    <td><code>targetSdk</code></td>
-                                    <td><span class="type number">Number</span></td>
-                                    <td>Android version the app was made for</td>
-                                </tr>
-                                <tr class="group-header">
-                                    <td colspan="3">Version</td>
-                                </tr>
-                                <tr>
-                                    <td><code>versionName</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Version that people see</td>
-                                </tr>
-                                <tr>
-                                    <td><code>versionCode</code></td>
-                                    <td><span class="type number">Number</span></td>
-                                    <td>Internal version number</td>
-                                </tr>
-                                <tr>
-                                    <td><code>firstInstallTime</code></td>
-                                    <td><span class="type date">DateTime</span></td>
-                                    <td>When it was installed</td>
-                                </tr>
-                                <tr>
-                                    <td><code>lastUpdateTime</code></td>
-                                    <td><span class="type date">DateTime</span></td>
-                                    <td>When it was updated</td>
-                                </tr>
-                                <tr class="group-header">
-                                    <td colspan="3">Window in Desktop Mode</td>
-                                </tr>
-                                <tr>
-                                    <td><code>openingMode</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Normal, resizable or flex</td>
-                                </tr>
-                                <tr>
-                                    <td><code>newDisplayDpi</code></td>
-                                    <td><span class="type number">Number</span></td>
-                                    <td>Text size of the window</td>
-                                </tr>
-                                <tr>
-                                    <td><code>videoCodec</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Video format, H.265 by default</td>
-                                </tr>
-                                <tr>
-                                    <td><code>alwaysOnTop</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>Keep the window in front</td>
-                                </tr>
-                                <tr>
-                                    <td><code>displayImePolicyLocal</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>Show the keyboard in the window</td>
-                                </tr>
-                                <tr>
-                                    <td><code>noVdSystemDecorations</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>Hide the system bars</td>
-                                </tr>
-                                <tr>
-                                    <td><code>noVdDestroyContent</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>Keep the app open on the phone after you close the window</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-
-                <!-- WIFI MODEL -->
-                <section id="model-wifi" class="model-section">
-                    <div class="model-header-bar">
-                        <div class="header-main">
-                            <div class="model-icon wifi-icon">📡</div>
-                            <div>
-                                <h2>Stored Profile</h2>
-                                <span class="badge tertiary">On the PC</span>
-                            </div>
-                        </div>
-                        <p class="model-intro">What stays on the PC when the phone is not connected.</p>
-                    </div>
-
-                    <div class="table-wrapper">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th width="25%">Property</th>
-                                    <th width="15%">Type</th>
-                                    <th>Description</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr class="group-header">
-                                    <td colspan="3">Device Profile</td>
-                                </tr>
-                                <tr>
-                                    <td><code>deviceId</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>ID of the phone in the app</td>
-                                </tr>
-                                <tr>
-                                    <td><code>lastKnownIp</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Last IP address, to find the phone again</td>
-                                </tr>
-                                <tr>
-                                    <td><code>usbSerial</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Serial number over USB</td>
-                                </tr>
-                                <tr>
-                                    <td><code>wifiSerial</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Address of wireless debugging</td>
-                                </tr>
-                                <tr>
-                                    <td><code>firstConnectedAt</code></td>
-                                    <td><span class="type date">DateTime</span></td>
-                                    <td>First connection</td>
-                                </tr>
-                                <tr>
-                                    <td><code>lastConnectedAt</code></td>
-                                    <td><span class="type date">DateTime</span></td>
-                                    <td>Last connection</td>
-                                </tr>
-                                <tr>
-                                    <td><code>lastSyncedAt</code></td>
-                                    <td><span class="type date">DateTime</span></td>
-                                    <td>When the stored data was updated</td>
-                                </tr>
-                                <tr class="group-header">
-                                    <td colspan="3">Settings of the Phone</td>
-                                </tr>
-                                <tr>
-                                    <td><code>useSamsungDex</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>Use Samsung Dex instead of default Android Dex</td>
-                                </tr>
-                                <tr>
-                                    <td><code>samsungDexResolution</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Screen size for Samsung Dex</td>
-                                </tr>
-                                <tr>
-                                    <td><code>scrcpy_*_extra_args</code></td>
-                                    <td><span class="type string">String</span></td>
-                                    <td>Own scrcpy options for screen, audio and input</td>
-                                </tr>
-                                <tr>
-                                    <td><code>fileManagerGridView</code></td>
-                                    <td><span class="type bool">Boolean</span></td>
-                                    <td>Show files in a grid</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-
-            </div>
+    <div class="docs-container dev">
+        <aside class="sidebar"><nav class="sidebar-nav" aria-label="Developer pages"><details class="toc" open><summary>Developer pages</summary><div class="nav-section"><a class="nav-section-link" href="../Developers.html">All developer pages</a></div><div class="nav-section"><span class="nav-section-link">Core modules</span><ul class="nav-subsection"><li><a href="add_new_device.html">Add new device</a></li><li><a href="android_dex.html">Android Dex</a></li><li><a href="android_desktop.html">Desktop mode</a></li><li><a href="device_control.html">Device control</a></li><li><a href="device_camera.html">Device camera</a></li><li><a href="communication.html">Communication</a></li><li><a href="media_notification.html">Media and notifications</a></li></ul></div><div class="nav-section"><span class="nav-section-link">System reference</span><ul class="nav-subsection"><li><a href="data_models.html" class="here" aria-current="page">Data models</a></li><li><a href="server_architecture.html">Server architecture</a></li><li><a href="changelog.html">Version history</a></li></ul></div></details></nav></aside>
+        <main class="docs-content" id="main">
+            <article class="intro-section"><h1>Data models</h1><p class="intro-text">What the desktop app knows about phones and apps, and what it stores.</p></article>
+            <div class="alert-box"><div class="alert-title">Where the data is</div><div class="alert-text">Settings are in the preferences file of the app. The profile, apps with icons and wallpaper of each phone are in their own folder on the PC. You can see and delete them on the <strong>Device Storage</strong> page. See also the <a href="../../security/privacy_policy.html">Privacy Policy</a>.</div></div>
+            <section class="doc-section" id="model-device">
+                <h2>Device model</h2>
+                <p class="section-intro">A phone in the app, with its connections.</p>
+<div class="table-wrapper"><table><thead><tr><th>Property</th><th>Type</th><th>Description</th></tr></thead><tbody><tr class="group"><td colspan="3">Identification</td></tr><tr><td><code>deviceId</code></td><td>String</td><td>ID of the phone in the app</td></tr><tr><td><code>displayName</code></td><td>String</td><td>Name of the phone</td></tr><tr><td><code>deviceModel</code></td><td>String</td><td>Model</td></tr><tr><td><code>brand</code></td><td>String</td><td>Brand</td></tr><tr class="group"><td colspan="3">Connection state</td></tr><tr><td><code>isAdbConnected</code></td><td>Boolean</td><td>Connected with ADB</td></tr><tr><td><code>isAppConnected</code></td><td>Boolean</td><td>Connected with the companion app</td></tr><tr><td><code>isUsbConnected</code></td><td>Boolean</td><td>Connected with a cable</td></tr><tr><td><code>isAdbConnecting</code></td><td>Boolean</td><td>ADB is connecting</td></tr><tr><td><code>isAppConnecting</code></td><td>Boolean</td><td>The companion app is connecting</td></tr><tr><td><code>isDefaultDevice</code></td><td>Boolean</td><td>Hotkeys and panels use this phone</td></tr><tr class="group"><td colspan="3">Addresses</td></tr><tr><td><code>currentIp</code></td><td>String</td><td>IP address now</td></tr><tr><td><code>adbSerial</code></td><td>String</td><td>Address that ADB uses now</td></tr><tr><td><code>usbSerialNumber</code></td><td>String</td><td>Serial number over USB</td></tr><tr><td><code>wifiAdbSerial</code></td><td>String</td><td>Address of wireless debugging</td></tr><tr><td><code>currentWifi</code></td><td>String</td><td>Name of the Wi-Fi network</td></tr><tr class="group"><td colspan="3">Companion app</td></tr><tr><td><code>isAppInstalled</code></td><td>Boolean</td><td>The companion app is on the phone</td></tr><tr><td><code>companionAppVersion</code></td><td>String</td><td>Its version</td></tr><tr><td><code>companionVersionCode</code></td><td>Number</td><td>Its internal version number</td></tr><tr><td><code>isSpecialOnlyApp</code></td><td>Boolean</td><td>This phone uses App Mode only</td></tr><tr class="group"><td colspan="3">Google account (only after sign-in)</td></tr><tr><td><code>googleEmail</code></td><td>String</td><td>Email of the account</td></tr><tr><td><code>googleDisplayName</code></td><td>String</td><td>Name of the account</td></tr><tr class="group"><td colspan="3">Dates</td></tr><tr><td><code>firstSeen</code></td><td>DateTime</td><td>First connection</td></tr><tr><td><code>lastSeen</code></td><td>DateTime</td><td>Last connection</td></tr></tbody></table></div>
+            </section>
+            <section class="doc-section" id="model-app">
+                <h2>App model</h2>
+                <p class="section-intro">An app on the phone, and how its window opens in Desktop Mode.</p>
+<div class="table-wrapper"><table><thead><tr><th>Property</th><th>Type</th><th>Description</th></tr></thead><tbody><tr class="group"><td colspan="3">App</td></tr><tr><td><code>packageName</code></td><td>String</td><td>Package name in Android</td></tr><tr><td><code>appName</code></td><td>String</td><td>Name of the app</td></tr><tr><td><code>iconBase64</code></td><td>String</td><td>Icon</td></tr><tr><td><code>isSystem</code></td><td>Boolean</td><td>App of the system</td></tr><tr><td><code>apkPath</code></td><td>String</td><td>Place of the app on the phone</td></tr><tr><td><code>apkSizeBytes</code></td><td>Number</td><td>Size of the app</td></tr><tr><td><code>uid</code></td><td>Number</td><td>User ID in Android</td></tr><tr><td><code>targetSdk</code></td><td>Number</td><td>Android version the app was made for</td></tr><tr class="group"><td colspan="3">Version</td></tr><tr><td><code>versionName</code></td><td>String</td><td>Version that people see</td></tr><tr><td><code>versionCode</code></td><td>Number</td><td>Internal version number</td></tr><tr><td><code>firstInstallTime</code></td><td>DateTime</td><td>When it was installed</td></tr><tr><td><code>lastUpdateTime</code></td><td>DateTime</td><td>When it was updated</td></tr><tr class="group"><td colspan="3">Window in desktop mode</td></tr><tr><td><code>openingMode</code></td><td>String</td><td>Normal, resizable or flex</td></tr><tr><td><code>newDisplayDpi</code></td><td>Number</td><td>Text size of the window</td></tr><tr><td><code>videoCodec</code></td><td>String</td><td>Video format, H.265 by default</td></tr><tr><td><code>alwaysOnTop</code></td><td>Boolean</td><td>Keep the window in front</td></tr><tr><td><code>displayImePolicyLocal</code></td><td>Boolean</td><td>Show the keyboard in the window</td></tr><tr><td><code>noVdSystemDecorations</code></td><td>Boolean</td><td>Hide the system bars</td></tr><tr><td><code>noVdDestroyContent</code></td><td>Boolean</td><td>Keep the app open on the phone after you close the window</td></tr></tbody></table></div>
+            </section>
+            <section class="doc-section" id="model-wifi">
+                <h2>Stored profile</h2>
+                <p class="section-intro">What stays on the PC when the phone is not connected.</p>
+<div class="table-wrapper"><table><thead><tr><th>Property</th><th>Type</th><th>Description</th></tr></thead><tbody><tr class="group"><td colspan="3">Device profile</td></tr><tr><td><code>deviceId</code></td><td>String</td><td>ID of the phone in the app</td></tr><tr><td><code>lastKnownIp</code></td><td>String</td><td>Last IP address, to find the phone again</td></tr><tr><td><code>usbSerial</code></td><td>String</td><td>Serial number over USB</td></tr><tr><td><code>wifiSerial</code></td><td>String</td><td>Address of wireless debugging</td></tr><tr><td><code>firstConnectedAt</code></td><td>DateTime</td><td>First connection</td></tr><tr><td><code>lastConnectedAt</code></td><td>DateTime</td><td>Last connection</td></tr><tr><td><code>lastSyncedAt</code></td><td>DateTime</td><td>When the stored data was updated</td></tr><tr class="group"><td colspan="3">Settings of the phone</td></tr><tr><td><code>useSamsungDex</code></td><td>Boolean</td><td>Use Samsung Dex instead of default Android Dex</td></tr><tr><td><code>samsungDexResolution</code></td><td>String</td><td>Screen size for Samsung Dex</td></tr><tr><td><code>scrcpy_*_extra_args</code></td><td>String</td><td>Own scrcpy options for screen, audio and input</td></tr><tr><td><code>fileManagerGridView</code></td><td>Boolean</td><td>Show files in a grid</td></tr></tbody></table></div>
+            </section>
         </main>
     </div>
 
-    <!-- Smooth Scroll Script -->
+    <footer>
+            <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+            <nav aria-label="More"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Documentation</a><a href="../../pages/Developers_pages/changelog.html">Changelog</a><a href="../../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../../pages/support.html">Support</a><a href="../../security/transparency_model.html">Transparency</a><a href="../../pages/security_pages/app_terms.html">Terms</a></nav>
+        </footer>
+
     <script>
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
+        // The page list is open on wide screens and folded on narrow ones
+        const toc = document.querySelector('.toc'), narrow = matchMedia('(max-width: 960px)');
+        const fit = () => { toc.open = !narrow.matches; };
+        narrow.addEventListener('change', fit); fit();
+        toc.addEventListener('click', e => { if (narrow.matches && e.target.closest('a')) toc.open = false; });
+        document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
+            navigator.clipboard.writeText(b.closest('.code').querySelector('code').innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 2000); });
+        }));
+        // Marks the section you are reading, on pages with their own list
+        const own = [...document.querySelectorAll('.sidebar a[href^="#"]')];
+        if (own.length) {
+            const mark = () => {
+                let now = null;
+                own.forEach(a => { const t = document.querySelector(a.hash); if (t && t.getBoundingClientRect().top < 200) now = a; });
+                own.forEach(a => a.classList.toggle('active', a === now));
+            };
+            addEventListener('scroll', mark, { passive: true }); mark();
+        }
     </script>
 </body>
-
 </html>

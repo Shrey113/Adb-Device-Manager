@@ -4,375 +4,204 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live Sync Engine — ADB Device Manager</title>
+    <title>ADB Device Manager: media and notifications</title>
     <link rel="icon" type="image/x-icon" href="../../images/app_icon_100.ico">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="../head.css">
-    <link rel="stylesheet" href="media_notification.css">
+    <meta name="theme-color" content="#0e1819">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../../site/theme.js"></script>
+    <link rel="stylesheet" href="../../site/theme.css">
+    <link rel="stylesheet" href="../../site/home.css">
+    <link rel="stylesheet" href="../../site/docs.css">
 </head>
 
-<body>
-    <div class="page-background"></div>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../../index.html"><img src="../../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Docs</a><a href="../../pages/support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../../index.html#download">Download</a>
+    </header>
 
-    <div class="docs-container highlight-media">
-        <!-- Navigation Header -->
-        <header class="page-nav">
-            <button class="back-btn" onclick="window.location.href='../Developers.html'" title="Return to Hub">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M19 12H5M12 19l-7-7 7-7" />
-                </svg>
-                <span>Developers Hub</span>
-            </button>
-            <div class="nav-breadcrumbs">
-                <span class="crumb-root">Core Modules</span>
-                <span class="crumb-sep">/</span>
-                <span class="crumb-current">Media & Notifications</span>
-            </div>
-        </header>
-
-        <main class="main-content">
-            <!-- Hero Section -->
-            <div class="hero-section">
-                <div class="hero-text">
-                    <h1>Live Sync<br>Engine</h1>
-                    <p class="hero-desc">
-                        Two connections between the companion app and the desktop app: one for the media player and one for notifications.
-                    </p>
-                    <div class="tech-stack-pills">
-                        <span class="pill">TCP 9632 and 9633</span>
-                        <span class="pill">JSON Lines</span>
-                        <span class="pill">App Mode</span>
-                    </div>
+    <div class="docs-container dev">
+        <aside class="sidebar"><nav class="sidebar-nav" aria-label="Developer pages"><details class="toc" open><summary>Developer pages</summary><div class="nav-section"><a class="nav-section-link" href="../Developers.html">All developer pages</a></div><div class="nav-section"><span class="nav-section-link">Core modules</span><ul class="nav-subsection"><li><a href="add_new_device.html">Add new device</a></li><li><a href="android_dex.html">Android Dex</a></li><li><a href="android_desktop.html">Desktop mode</a></li><li><a href="device_control.html">Device control</a></li><li><a href="device_camera.html">Device camera</a></li><li><a href="communication.html">Communication</a></li><li><a href="media_notification.html" class="here" aria-current="page">Media and notifications</a></li></ul></div><div class="nav-section"><span class="nav-section-link">System reference</span><ul class="nav-subsection"><li><a href="data_models.html">Data models</a></li><li><a href="server_architecture.html">Server architecture</a></li><li><a href="changelog.html">Version history</a></li></ul></div></details></nav></aside>
+        <main class="docs-content" id="main">
+            <article class="intro-section"><h1>Live sync engine</h1><p class="intro-text">Two connections between the companion app and the desktop app: one for the media player and one for notifications.</p><ul class="chips-text"><li>TCP 9632 and 9633</li><li>JSON lines</li><li>App mode</li></ul></article>
+            <section class="doc-section" id="how-the-connection-works">
+                <h2>How the connection works</h2>
+                <p class="section-intro">The desktop app itself opens both ports. Older versions used separate programs for this.</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>The PC listens</h3></div>
+                    <p>When the desktop app starts, it opens port <code>9632</code> for media and port <code>9633</code> for notifications.</p>
                 </div>
-
-                <div class="process-visual">
-                    <div class="proc-node main-proc">
-                        <span class="proc-icon">⚡</span>
-                        <span class="proc-name">Desktop App</span>
-                    </div>
-                    <div class="proc-arrow">Listens</div>
-                    <div class="child-processes">
-                        <div class="proc-node child-proc media-proc">
-                            <span class="proc-icon">🎵</span>
-                            <span class="proc-name">Media 9632</span>
-                        </div>
-                        <div class="proc-node child-proc notif-proc">
-                            <span class="proc-icon">🔔</span>
-                            <span class="proc-name">Notifications 9633</span>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>The phone connects</h3></div>
+                    <p>The companion app connects to both ports as soon as it knows the PC. Its first message has the ID of the phone.</p>
                 </div>
-            </div>
-
-            <!-- Technical Architecture -->
-            <section class="tech-architecture">
-                <div class="arch-container">
-                    <div class="arch-box execution-flow">
-                        <h3><span class="icon">⚙️</span> How the Connection Works</h3>
-                        <p>
-                            The desktop app itself opens both ports. Older versions used separate programs for this.
-                        </p>
-                        <br>
-                        <div class="timeline-steps">
-                            <div class="step">
-                                <span class="step-num">01</span>
-                                <div class="step-content">
-                                    <h4>The PC Listens</h4>
-                                    <p>When the desktop app starts, it opens port <code>9632</code> for media and port <code>9633</code> for notifications.</p>
-                                </div>
-                            </div>
-                            <div class="step">
-                                <span class="step-num">02</span>
-                                <div class="step-content">
-                                    <h4>The Phone Connects</h4>
-                                    <p>The companion app connects to both ports as soon as it knows the PC. Its first message has the ID of the phone.</p>
-                                </div>
-                            </div>
-                            <div class="step">
-                                <span class="step-num">03</span>
-                                <div class="step-content">
-                                    <h4>Full List First</h4>
-                                    <p>The phone sends all notifications and players once, and then only changes. Each message is one line of JSON.</p>
-                                </div>
-                            </div>
-                            <div class="step">
-                                <span class="step-num">04</span>
-                                <div class="step-content">
-                                    <h4>Commands Go Back</h4>
-                                    <p>Play, seek, reply and dismiss use the same connection.</p>
-                                </div>
-                            </div>
-                            <div class="step">
-                                <span class="step-num">05</span>
-                                <div class="step-content">
-                                    <h4>The Phone Leaves</h4>
-                                    <p>When the connection ends, the player and notifications of this phone go away on the PC. The phone connects again by itself when the PC is back.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Full list first</h3></div>
+                    <p>The phone sends all notifications and players once, and then only changes. Each message is one line of JSON.</p>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Commands go back</h3></div>
+                    <p>Play, seek, reply and dismiss use the same connection.</p>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>The phone leaves</h3></div>
+                    <p>When the connection ends, the player and notifications of this phone go away on the PC. The phone connects again by itself when the PC is back.</p>
                 </div>
             </section>
-
-            <!-- API PROTOCOL REFERENCE -->
-            <section class="api-protocol-section">
-
-                <!-- COLUMN 1: NOTIFICATION PROTOCOL -->
-                <div class="proto-column">
-                    <div class="col-header header-accent-notif">
-                        <span class="icon">🔔</span> Notification Protocol
-                    </div>
-
-                    <!-- Android -> Server -->
-                    <div class="direction-block">
-                        <div class="direction-badge dir-in">Android ➔ Server (Events)</div>
-
-                        <!-- Notification -->
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">notification</span>
-                                <span class="ep-desc">Real-time event when a notification is posted.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"notification"</span>,
-<span class="j-key">"notification_id"</span>: <span class="j-str">"..."</span>,
-<span class="j-key">"app_package_name"</span>: <span class="j-str">"com.whatsapp"</span>,
-<span class="j-key">"app_name"</span>: <span class="j-str">"WhatsApp"</span>,
-<span class="j-key">"title"</span>: <span class="j-str">"Meta AI"</span>,
-<span class="j-key">"text"</span>: <span class="j-str">"Hello world"</span>,
-<span class="j-key">"sub_text"</span>: <span class="j-str">"Personal"</span>,
-<span class="j-key">"when"</span>: <span class="j-num">1700000000000</span>,
-<span class="j-key">"is_big_img"</span>: <span class="j-bool">true</span>,
-<span class="j-key">"actions"</span>: [
+            <section class="doc-section" id="notification-protocol">
+                <h2>Notification protocol</h2>
+                <p class="section-intro"></p>
+                <h3 class="dir">Android to Server (Events)</h3>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>notification</code></h3></div>
+                    <p>Real-time event when a notification is posted.</p><div class="code"><pre><code>"type": <span class="v">"notification"</span>,
+"notification_id": <span class="v">"..."</span>,
+"app_package_name": <span class="v">"com.whatsapp"</span>,
+"app_name": <span class="v">"WhatsApp"</span>,
+"title": <span class="v">"Meta AI"</span>,
+"text": <span class="v">"Hello world"</span>,
+"sub_text": <span class="v">"Personal"</span>,
+"when": <span class="v">1700000000000</span>,
+"is_big_img": <span class="v">true</span>,
+"actions": [
   {
-    <span class="j-key">"title"</span>: <span class="j-str">"Reply"</span>,
-    <span class="j-key">"is_text_field"</span>: <span class="j-bool">true</span>
+    "title": <span class="v">"Reply"</span>,
+    "is_text_field": <span class="v">true</span>
   }
-]</pre>
-                            </div>
-                        </div>
-
-                        <!-- Notification List -->
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">notification_list</span>
-                                <span class="ep-desc">Full sync sent on connection or set change.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"notification_list"</span>,
-<span class="j-key">"notifications"</span>: [ <span class="j-cmt">/* Array of notification objects */</span> ]</pre>
-                            </div>
-                        </div>
-
-                        <!-- Notification Removed -->
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">notification_removed</span>
-                                <span class="ep-desc">Sent when a notification is dismissed.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"notification_removed"</span>,
-<span class="j-key">"notification_id"</span>: <span class="j-str">"..."</span>,
-<span class="j-key">"app_package_name"</span>: <span class="j-str">"..."</span></pre>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Server -> Android -->
-                    <div class="direction-block">
-                        <div class="direction-badge dir-out">Server ➔ Android (Commands)</div>
-
-                        <!-- Resend -->
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">resend_notifications</span>
-                                <span class="ep-desc">Force refresh of all data.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre
-                                    class="json-pre">{ <span class="j-key">"type"</span>: <span class="j-str">"resend_notifications"</span> }</pre>
-                            </div>
-                        </div>
-
-                        <!-- Reply -->
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">send_reply</span>
-                                <span class="ep-desc">Trigger inline text reply.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"send_reply"</span>,
-<span class="j-key">"notification_id"</span>: <span class="j-str">"..."</span>,
-<span class="j-key">"text"</span>: <span class="j-str">"I'll be there soon!"</span></pre>
-                            </div>
-                        </div>
-
-                        <!-- Action Click -->
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">action_click</span>
-                                <span class="ep-desc">Trigger a standard button action by title.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"action_click"</span>,
-<span class="j-key">"notification_id"</span>: <span class="j-str">"..."</span>,
-<span class="j-key">"title"</span>: <span class="j-str">"Mark as read"</span></pre>
-                            </div>
-                        </div>
-
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">dismiss_notification</span>
-                                <span class="ep-desc">Remove one notification on the phone.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"dismiss_notification"</span>,
-<span class="j-key">"notification_key"</span>: <span class="j-str">"..."</span></pre>
-                            </div>
-                        </div>
-
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">clear_all_notifications</span>
-                                <span class="ep-desc">Remove all notifications that can be removed.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre class="json-pre">{ <span class="j-key">"type"</span>: <span class="j-str">"clear_all_notifications"</span> }</pre>
-                            </div>
-                        </div>
-                    </div>
+]</code></pre></div>
                 </div>
-
-                <!-- COLUMN 2: MEDIA PROTOCOL -->
-                <div class="proto-column">
-                    <div class="col-header header-accent-media">
-                        <span class="icon">🎧</span> Media Protocol
-                    </div>
-
-                    <!-- Android -> Server -->
-                    <div class="direction-block">
-                        <div class="direction-badge dir-in">Android ➔ Server (Events)</div>
-
-                        <!-- Core Info -->
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">core_info</span>
-                                <span class="ep-desc">Main playback state. Sent frequently on metadata/state
-                                    change.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"core_info"</span>,
-<span class="j-key">"package_name"</span>: <span class="j-str">"com.spotify.music"</span>,
-<span class="j-key">"song_title"</span>: <span class="j-str">"Believer"</span>,
-<span class="j-key">"song_subtitle"</span>: <span class="j-str">"Imagine Dragons"</span>,
-<span class="j-key">"is_currently_playing"</span>: <span class="j-bool">true</span>,
-<span class="j-key">"current_time"</span>: <span class="j-num">45231</span>,
-<span class="j-key">"end_time"</span>: <span class="j-num">204000</span>,
-<span class="j-key">"last_position_update_time"</span>: <span class="j-num">1700000000123</span></pre>
-                            </div>
-                        </div>
-
-                        <!-- App Icon -->
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">app_icon</span>
-                                <span class="ep-desc">Sent once per package or on reset.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"app_icon"</span>,
-<span class="j-key">"package_name"</span>: <span class="j-str">"com.spotify.music"</span>,
-<span class="j-key">"app_icon_base64"</span>: <span class="j-str">"base64_png..."</span></pre>
-                            </div>
-                        </div>
-
-                        <!-- Album Art -->
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">album_art</span>
-                                <span class="ep-desc">Sent only if track title/metadata changes.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"album_art"</span>,
-<span class="j-key">"song_title"</span>: <span class="j-str">"Believer"</span>,
-<span class="j-key">"album_art_base64"</span>: <span class="j-str">"base64_jpeg..."</span></pre>
-                            </div>
-                        </div>
-
-                        <!-- Remove Info -->
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">remove_info</span>
-                                <span class="ep-desc">Sent when a media session ends.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"remove_info"</span>,
-<span class="j-key">"package_name"</span>: <span class="j-str">"com.spotify.music"</span></pre>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Server -> Android -->
-                    <div class="direction-block">
-                        <div class="direction-badge dir-out">Server ➔ Android (Commands)</div>
-
-                        <!-- Playback Cmd -->
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">playback_cmd</span>
-                                <span class="ep-desc">Transport controls.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre
-                                    class="json-pre"><span class="j-key">"type"</span>: <span class="j-str">"playback_cmd"</span>,
-<span class="j-key">"package_name"</span>: <span class="j-str">"com.spotify.music"</span>,
-<span class="j-key">"cmd"</span>: <span class="j-str">"play"</span> <span class="j-cmt">// play | pause | next | prev</span></pre>
-                            </div>
-                        </div>
-
-                        <!-- Seek Update -->
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">seek_update</span>
-                                <span class="ep-desc">Precise seek or relative skip.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre class="json-pre"><span class="j-cmt">// SEEK</span>
-{
-  <span class="j-key">"type"</span>: <span class="j-str">"seek_update"</span>,
-  <span class="j-key">"package_name"</span>: <span class="j-str">"com.spotify.music"</span>,
-  <span class="j-key">"cmd"</span>: <span class="j-str">"seek_to"</span>,
-  <span class="j-key">"position"</span>: <span class="j-num">60000</span>
-}
-<span class="j-cmt">// SKIP</span>
-{
-  <span class="j-key">"type"</span>: <span class="j-str">"seek_update"</span>,
-  <span class="j-key">"package_name"</span>: <span class="j-str">"com.spotify.music"</span>,
-  <span class="j-key">"cmd"</span>: <span class="j-str">"skip"</span>,
-  <span class="j-key">"value"</span>: <span class="j-num">10000</span>
-}</pre>
-                            </div>
-                        </div>
-
-                        <!-- Resend All -->
-                        <div class="endpoint-card">
-                            <div class="endpoint-header">
-                                <span class="ep-title">resend_all</span>
-                                <span class="ep-desc">Request full resync of media sessions.</span>
-                            </div>
-                            <div class="json-box">
-                                <pre
-                                    class="json-pre">{ <span class="j-key">"type"</span>: <span class="j-str">"resend_all"</span> }</pre>
-                            </div>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>notification_list</code></h3></div>
+                    <p>Full sync sent on connection or set change.</p><div class="code"><pre><code>"type": <span class="v">"notification_list"</span>,
+"notifications": [ <span class="c">/* Array of notification objects */</span> ]</code></pre></div>
                 </div>
-
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>notification_removed</code></h3></div>
+                    <p>Sent when a notification is dismissed.</p><div class="code"><pre><code>"type": <span class="v">"notification_removed"</span>,
+"notification_id": <span class="v">"..."</span>,
+"app_package_name": <span class="v">"..."</span></code></pre></div>
+                </div>
+                <h3 class="dir">Server to Android (Commands)</h3>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>resend_notifications</code></h3></div>
+                    <p>Force refresh of all data.</p><div class="code"><pre><code>{ "type": <span class="v">"resend_notifications"</span> }</code></pre></div>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>send_reply</code></h3></div>
+                    <p>Trigger inline text reply.</p><div class="code"><pre><code>"type": <span class="v">"send_reply"</span>,
+"notification_id": <span class="v">"..."</span>,
+"text": <span class="v">"I'll be there soon!"</span></code></pre></div>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>action_click</code></h3></div>
+                    <p>Trigger a standard button action by title.</p><div class="code"><pre><code>"type": <span class="v">"action_click"</span>,
+"notification_id": <span class="v">"..."</span>,
+"title": <span class="v">"Mark as read"</span></code></pre></div>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>dismiss_notification</code></h3></div>
+                    <p>Remove one notification on the phone.</p><div class="code"><pre><code>"type": <span class="v">"dismiss_notification"</span>,
+"notification_key": <span class="v">"..."</span></code></pre></div>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>clear_all_notifications</code></h3></div>
+                    <p>Remove all notifications that can be removed.</p><div class="code"><pre><code>{ "type": <span class="v">"clear_all_notifications"</span> }</code></pre></div>
+                </div>
             </section>
-
+            <section class="doc-section" id="media-protocol">
+                <h2>Media protocol</h2>
+                <p class="section-intro"></p>
+                <h3 class="dir">Android to Server (Events)</h3>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>core_info</code></h3></div>
+                    <p>Main playback state. Sent frequently on metadata/state change.</p><div class="code"><pre><code>"type": <span class="v">"core_info"</span>,
+"package_name": <span class="v">"com.spotify.music"</span>,
+"song_title": <span class="v">"Believer"</span>,
+"song_subtitle": <span class="v">"Imagine Dragons"</span>,
+"is_currently_playing": <span class="v">true</span>,
+"current_time": <span class="v">45231</span>,
+"end_time": <span class="v">204000</span>,
+"last_position_update_time": <span class="v">1700000000123</span></code></pre></div>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>app_icon</code></h3></div>
+                    <p>Sent once per package or on reset.</p><div class="code"><pre><code>"type": <span class="v">"app_icon"</span>,
+"package_name": <span class="v">"com.spotify.music"</span>,
+"app_icon_base64": <span class="v">"base64_png..."</span></code></pre></div>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>album_art</code></h3></div>
+                    <p>Sent only if track title/metadata changes.</p><div class="code"><pre><code>"type": <span class="v">"album_art"</span>,
+"song_title": <span class="v">"Believer"</span>,
+"album_art_base64": <span class="v">"base64_jpeg..."</span></code></pre></div>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>remove_info</code></h3></div>
+                    <p>Sent when a media session ends.</p><div class="code"><pre><code>"type": <span class="v">"remove_info"</span>,
+"package_name": <span class="v">"com.spotify.music"</span></code></pre></div>
+                </div>
+                <h3 class="dir">Server to Android (Commands)</h3>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>playback_cmd</code></h3></div>
+                    <p>Transport controls.</p><div class="code"><pre><code>"type": <span class="v">"playback_cmd"</span>,
+"package_name": <span class="v">"com.spotify.music"</span>,
+"cmd": <span class="v">"play"</span> <span class="c">// play | pause | next | prev</span></code></pre></div>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>seek_update</code></h3></div>
+                    <p>Precise seek or relative skip.</p><div class="code"><pre><code><span class="c">// SEEK</span>
+{
+  "type": <span class="v">"seek_update"</span>,
+  "package_name": <span class="v">"com.spotify.music"</span>,
+  "cmd": <span class="v">"seek_to"</span>,
+  "position": <span class="v">60000</span>
+}
+<span class="c">// SKIP</span>
+{
+  "type": <span class="v">"seek_update"</span>,
+  "package_name": <span class="v">"com.spotify.music"</span>,
+  "cmd": <span class="v">"skip"</span>,
+  "value": <span class="v">10000</span>
+}</code></pre></div>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3><code>resend_all</code></h3></div>
+                    <p>Request full resync of media sessions.</p><div class="code"><pre><code>{ "type": <span class="v">"resend_all"</span> }</code></pre></div>
+                </div>
+            </section>
         </main>
     </div>
-</body>
 
+    <footer>
+            <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+            <nav aria-label="More"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Documentation</a><a href="../../pages/Developers_pages/changelog.html">Changelog</a><a href="../../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../../pages/support.html">Support</a><a href="../../security/transparency_model.html">Transparency</a><a href="../../pages/security_pages/app_terms.html">Terms</a></nav>
+        </footer>
+
+    <script>
+        // The page list is open on wide screens and folded on narrow ones
+        const toc = document.querySelector('.toc'), narrow = matchMedia('(max-width: 960px)');
+        const fit = () => { toc.open = !narrow.matches; };
+        narrow.addEventListener('change', fit); fit();
+        toc.addEventListener('click', e => { if (narrow.matches && e.target.closest('a')) toc.open = false; });
+        document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
+            navigator.clipboard.writeText(b.closest('.code').querySelector('code').innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 2000); });
+        }));
+        // Marks the section you are reading, on pages with their own list
+        const own = [...document.querySelectorAll('.sidebar a[href^="#"]')];
+        if (own.length) {
+            const mark = () => {
+                let now = null;
+                own.forEach(a => { const t = document.querySelector(a.hash); if (t && t.getBoundingClientRect().top < 200) now = a; });
+                own.forEach(a => a.classList.toggle('active', a === now));
+            };
+            addEventListener('scroll', mark, { passive: true }); mark();
+        }
+    </script>
+</body>
 </html>
