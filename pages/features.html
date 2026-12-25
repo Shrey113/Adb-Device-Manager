@@ -72,796 +72,99 @@
     ========================== -->
   <link rel="icon" href="../images/app_png.png">
   <link rel="apple-touch-icon" href="../images/app_png.png">
+    <meta name="theme-color" content="#0e1819">
 
-  <!-- =========================
-         PERFORMANCE
-    ========================== -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <!-- Google Font (non-blocking) -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"
-    media="print" onload="this.media='all'">
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  </noscript>
-
-  <!-- =========================
-         STYLES
-    ========================== -->
-  <link rel="stylesheet" href="features.css">
-  <link rel="stylesheet" href="head.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../site/theme.js"></script>
+    <link rel="stylesheet" href="../site/theme.css">
+    <link rel="stylesheet" href="../site/home.css">
+    <link rel="stylesheet" href="../site/pages.css">
 </head>
 
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../index.html"><img src="../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="features.html" aria-current="page">Features</a><a href="../docs/Docs.html">Docs</a><a href="support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../index.html#download">Download</a>
+    </header>
 
-<body>
+    <main id="main">
+        <section class="wide top">
+            <h1>Everything the app can do</h1>
+            <p class="lead">The tag after a name shows what it needs: <span class="tag adb">ADB</span> a cable or wireless debugging, <span class="tag app">App</span> the companion app on the same Wi-Fi</p>
+            <nav class="jump" aria-label="Features"><a href="#screen">Screen and sound</a><a href="#windows">Apps in windows</a><a href="#messages">Messages and calls</a><a href="#files">Files and apps</a><a href="#pc">Android without a phone</a><a href="#desktop">On your desktop</a></nav>
+        </section>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="header-container">
-      <div class="logo">
-        <picture>
-          <source srcset="../images/app_webp_50.webp" type="image/webp">
-          <img src="../images/app_webp_100.webp" class="logo-icon" alt="ADB Device Manager" width="49" height="49"
-            loading="lazy">
-        </picture>
+        <section class="wide feat" id="screen">
+            <figure><img src="../site/shots/mirror.webp" alt="The phone's photo app is open on the phone and in a window on the laptop" width="1200" height="900"></figure>
+            <div><h2>Screen and sound</h2><p class="intro">See the phone, hear it and control it from your desk</p>
+                <ul>
+                    <li><h3><a href="../docs/Docs.html#screen-mirroring">Screen mirroring</a><span class="tags"><span class="tag adb">ADB</span><span class="tag app">App</span></span></h3><p>The phone's screen in a window. Use it with mouse and keyboard, and copy and paste between the two. App mode shows it on Windows only</p></li>
+                    <li><h3><a href="../docs/Docs.html#audio-mirroring">Audio streaming</a><span class="tags"><span class="tag adb">ADB</span></span></h3><p>Music, videos and games on your computer's speakers. Needs Android 11 or newer. The sound of phone calls stays on the phone</p></li>
+                    <li><h3><a href="../docs/Docs.html#input-control">Input control</a><span class="tags"><span class="tag adb">ADB</span></span></h3><p>Your keyboard and mouse work on the phone itself, without a mirror window</p></li>
+                    <li><h3><a href="../docs/Docs.html#camera-view">Camera</a><span class="tags"><span class="tag adb">ADB</span></span></h3><p>Use the phone's cameras on your computer, and as a webcam in video calls. Needs Android 12 or newer</p></li>
+                </ul></div>
+        </section>
+        <section class="wide feat" id="windows">
+            <figure><img src="../site/shots/windows.webp" alt="Messages, Music and Photos from the phone, each in its own window in front of the laptop" width="1200" height="900" loading="lazy"></figure>
+            <div><h2>Apps in windows</h2><p class="intro">Open several phone apps next to each other while the phone stays free</p>
+                <ul>
+                    <li><h3><a href="../docs/Docs.html#desktop-mode">App windows</a><span class="tags"><span class="tag adb">ADB</span></span></h3><p>Search your phone's apps and open each one in a window you can resize. Needs Android 10 or newer</p></li>
+                    <li><h3><a href="../docs/Docs.html#android-dex">Android Dex</a><span class="tags"><span class="tag adb">ADB</span></span></h3><p>A desktop made of your phone's apps on a second screen, up to 4K. Samsung Dex also works on phones that have it</p></li>
+                    <li><h3><a href="../docs/Docs.html#audio-mirroring">Sound of one app</a><span class="tags"><span class="tag adb">ADB</span></span></h3><p>Play a single app on the computer while the rest stays on the phone. Needs Android 13 or newer</p></li>
+                </ul></div>
+        </section>
+        <section class="wide feat" id="messages">
+            <figure><img src="../site/shots/alerts.webp" alt="An incoming call from the phone, shown on the laptop with buttons to decline and answer" width="1200" height="900" loading="lazy"></figure>
+            <div><h2>Messages and calls</h2><p class="intro">Answer from the keyboard and leave the phone where it is</p>
+                <ul>
+                    <li><h3><a href="../docs/Docs.html#notification-center">Notifications</a><span class="tags"><span class="tag app">App</span></span></h3><p>Read them, reply, use their buttons and dismiss them. You choose which apps may show up</p></li>
+                    <li><h3><a href="../docs/Docs.html#sms-messages">Messages</a><span class="tags"><span class="tag adb">ADB</span><span class="tag app">App</span></span></h3><p>Read your conversations and send SMS through the phone</p></li>
+                    <li><h3><a href="../docs/Docs.html#call-history">Calls and call history</a><span class="tags"><span class="tag adb">ADB</span><span class="tag app">App</span></span></h3><p>Read the call log and start a call on the phone. With App mode you also see who is calling and can answer</p></li>
+                    <li><h3><a href="../docs/Docs.html#contacts">Contacts</a><span class="tags"><span class="tag adb">ADB</span><span class="tag app">App</span></span></h3><p>Search your contacts, and call or write from there</p></li>
+                    <li><h3><a href="../docs/Docs.html#music-control">Media control</a><span class="tags"><span class="tag app">App</span></span></h3><p>Song, artist and cover with play, skip and volume. The player has several styles and can sit in the Windows 11 taskbar</p></li>
+                </ul></div>
+        </section>
+        <section class="wide feat" id="files">
+            <figure><img src="../site/shots/files.webp" alt="Photos fly from the phone to the laptop, where a window shows the copy progress" width="1200" height="900" loading="lazy"></figure>
+            <div><h2>Files and apps</h2><p class="intro">Everything goes directly between the two devices</p>
+                <ul>
+                    <li><h3><a href="../docs/Docs.html#device-files">File manager</a><span class="tags"><span class="tag adb">ADB</span><span class="tag app">App</span></span></h3><p>Search, copy, move, rename and delete the files on your phone or tablet, over a cable or Wi-Fi</p></li>
+                    <li><h3><a href="../docs/Docs.html#photo-gallery">Photo gallery</a><span class="tags"><span class="tag app">App</span></span></h3><p>Browse photos and videos and save them to your computer</p></li>
+                    <li><h3><a href="../docs/Docs.html#app-installer">App installer</a><span class="tags"><span class="tag adb">ADB</span></span></h3><p>Install APK, XAPK, APKM and APKS files, with split parts and game data</p></li>
+                    <li><h3><a href="../docs/Docs.html#app-manager">App manager</a><span class="tags"><span class="tag adb">ADB</span></span></h3><p>Uninstall or disable apps, change permissions and clear data</p></li>
+                </ul></div>
+        </section>
+        <section class="wide feat" id="pc">
+            <figure><img src="../site/shots/pc.webp" alt="Android on the laptop, with Messages and Photos open in their own windows" width="1200" height="900" loading="lazy"></figure>
+            <div><h2>Android without a phone</h2><p class="intro">Run Android on the computer itself</p>
+                <ul>
+                    <li><h3><a href="../docs/Docs.html#hyper-v-android">Hyper-V Android</a><span class="tags"><span class="tag">PC only</span></span></h3><p>Android 16 or 17 on Windows 11, with Play Store, other stores and apps from a file. Every app opens in its own Windows window</p></li>
+                    <li><h3><a href="../docs/Docs.html#hyper-v-android">Games</a><span class="tags"><span class="tag">PC only</span></span></h3><p>Keyboard and mouse mapping for each game, and gamepads</p></li>
+                    <li><h3><a href="../docs/Docs.html#google-emulator">Google Android Emulator</a><span class="tags"><span class="tag">PC only</span></span></h3><p>The official Android images from Google on Windows, Linux and macOS</p></li>
+                </ul></div>
+        </section>
 
-        <span class="logo-text">ADB Device Manager</span>
-      </div>
+        <section class="wide feat keys" id="desktop">
+            <div><h2>On your desktop</h2><p class="intro">Small things that save the way to the phone</p>
+                <ul>
+                    <li><h3><a href="../docs/Docs.html#keyboard-shortcuts">Hotkeys</a></h3><p>They work in every program while the app runs. You can change each key or turn it off. On Linux with Wayland the app window must be in front</p></li>
+                    <li><h3><a href="../docs/Docs.html#desktop-mode">App launcher</a></h3><p>Search your phone's apps over the desktop and open them in windows</p></li>
+                    <li><h3><a href="../docs/Docs.html#bluetooth-pairing">Bluetooth audio</a></h3><p>Pair the phone and hear its sound on your computer. For Windows</p></li>
+                </ul></div>
+            <dl><div><dt><kbd>Alt</kbd> <kbd>S</kbd></dt><dd>Screen mirroring</dd></div><div><dt><kbd>Alt</kbd> <kbd>A</kbd></dt><dd>Audio streaming</dd></div><div><dt><kbd>Alt</kbd> <kbd>I</kbd></dt><dd>Input control</dd></div><div><dt><kbd>Alt</kbd> <kbd>N</kbd></dt><dd>Notifications</dd></div><div><dt><kbd>Alt</kbd> <kbd>M</kbd></dt><dd>Media controller</dd></div><div><dt><kbd>Alt</kbd> <kbd>Space</kbd></dt><dd>Play or pause</dd></div><div><dt><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd></dt><dd>App windows</dd></div><div><dt><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>A</kbd></dt><dd>Android Dex</dd></div><div><dt><kbd>Alt</kbd> <kbd>1</kbd> to <kbd>9</kbd></dt><dd>Open the app you gave this key</dd></div><div><dt><kbd>Alt</kbd> <kbd>Home</kbd></dt><dd>Home on the phone</dd></div></dl>
+        </section>
 
-      <nav class="nav">
-        <a href="../index.html" class="nav-link">Home</a>
-        <a href="#" class="nav-link active">Features</a>
-        <a href="../docs/Docs.html" class="nav-link">Docs</a>
-        <a href="support.html" class="nav-link">Support</a>
-      </nav>
-    </div>
-  </header>
+        <section class="wide end"><h2>Try it with your phone</h2><p class="actions"><a class="btn" href="../index.html#download">Download</a><a class="btn quiet" href="../docs/installation.html">Setup guide</a></p></section>
+    </main>
 
-  <!-- Header (kept as div per your request) -->
-  <div class="header-section">
-    <br>
-    <br>
-    <h1 class="main-title">Work from anywhere</h1>
-
-    <div class="btn-row">
-      <a href="download/windows_download.html" class="btn black">Download for PC</a>
-      <a href="download/android_download.html" class="btn gray">Companion app</a>
-    </div>
-
-    <p class="view-devices">View supported devices ›</p>
-  </div>
-
-  <!-- The single full tall screenshot (your placeholder) -->
-  <div class="image-wrapper">
-    <img src="../images/features/features_main.png" class="full-image" alt="Full features screenshot">
-  </div>
-
-  <!-- ================================
-      MULTI-APP PREVIEW SECTION
-================================ -->
-  <section class="multi-app-section">
-
-    <!-- TOP TEXT -->
-    <div class="multi-app-top">
-      <h2>Open multiple apps at the same time</h2>
-      <p>
-        Each phone app gets its own window on your PC, and the phone stays free.
-        You choose the size of the window and the keys that open your favorite apps.
-      </p>
-    </div>
-
-    <!-- BOTTOM IMAGE PREVIEW -->
-    <div class="multi-app-bottom">
-
-      <div class="multi-app-visual">
-        <img src="../images/features/window screen.png" class="multi-app-bg" alt="Windows Screen">
-
-        <img src="../images/features/phone App 1.png" class="phone-app phone-app-1" alt="">
-        <img src="../images/features/phone App 2.png" class="phone-app phone-app-2" alt="">
-        <img src="../images/features/phone App 3.png" class="phone-app phone-app-3" alt="">
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- ===== File management section ===== -->
-  <section class="features-section">
-    <div class="container">
-      <h2 class="section-title">File management</h2>
-
-      <div class="feature-row">
-        <!-- Card 1: Text (left) + Image (right) -->
-        <div class="feature-card">
-          <div class="feature-text">
-            <span class="eyebrow">Cross-device file management</span>
-            <h3 class="card-title">Access phone/tablet files from your PC</h3>
-            <p class="card-copy">
-              Search, preview, copy, move, rename and delete the files on your phone or tablet from your PC.
-              It works with a cable and over Wi-Fi.
-            </p>
-          </div>
-          <div class="feature-media">
-            <img src="../images/features/File management 1.png" alt="File management preview" class="card-image">
-          </div>
-        </div>
-
-        <!-- Card 2: Image (left) + Text (right) -->
-        <div class="feature-card">
-          <div class="feature-media">
-            <img src="../images/features/File management 2.png" alt="Remote file management preview" class="card-image">
-          </div>
-          <div class="feature-text">
-            <span class="eyebrow">Files both ways</span>
-            <h3 class="card-title">Copy files between phone and PC</h3>
-            <p class="card-copy">
-              Send files from your PC to any folder on the phone, and download files from the phone to your PC.
-              Everything goes directly between the two devices.
-            </p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ===== Cross-device interactions section ===== -->
-  <section class="cross-device-section">
-    <div class="container">
-      <h2 class="section-title-blue">Cross-device interactions</h2>
-
-      <div class="interaction-grid">
-        <!-- Screencast Card -->
-        <div class="interaction-card">
-          <div class="interaction-content">
-            <span class="interaction-label">Screencast</span>
-            <h3 class="interaction-title">Control your phone from your PC</h3>
-            <p class="interaction-desc">Cast your phone screen to your PC or use your phone apps on it.</p>
-          </div>
-          <div class="Cross_device_img">
-            <img src="../images/features/Cross-device 1.png" alt="Remote file management preview" class="card-image">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================
-      Android Dex — VIP FLAGSHIP
-  ================================ -->
-  <section class="dex-section">
-    <div class="container">
-      <h2 class="section-title-gold">Android Dex</h2>
-      <p class="dex-subtitle">A desktop made of your phone apps, in its own window on your PC</p>
-
-      <div class="dex-grid">
-        <!-- Dex Feature 1 -->
-        <div class="dex-card" onclick="window.location.href='../docs/Docs.html#android-dex'" style="cursor: pointer;">
-          <div class="dex-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="3" width="20" height="14" rx="2" />
-              <path d="M8 21H16M12 17V21" />
-            </svg>
-          </div>
-          <h3>Virtual Display</h3>
-          <p>A second screen for the phone on your PC, up to 4K</p>
-        </div>
-
-        <!-- Dex Feature 2 -->
-        <div class="dex-card" onclick="window.location.href='../docs/Docs.html#android-dex'" style="cursor: pointer;">
-          <div class="dex-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-            </svg>
-          </div>
-          <h3>Two modes</h3>
-          <p>Default Android Dex for most phones, or Samsung Dex on Samsung phones that have it</p>
-        </div>
-
-        <!-- Dex Feature 3 -->
-        <div class="dex-card" onclick="window.location.href='../docs/Docs.html#android-dex'" style="cursor: pointer;">
-          <div class="dex-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="4" width="20" height="5" rx="1" />
-              <path d="M6 15V19M10 15V19M14 15V19M18 15V19" />
-            </svg>
-          </div>
-          <h3>Keyboard and mouse</h3>
-          <p>Use the keyboard and mouse of your PC in all phone apps</p>
-        </div>
-
-        <!-- Dex Feature 4 -->
-        <div class="dex-card" onclick="window.location.href='../docs/Docs.html#android-dex'" style="cursor: pointer;">
-          <div class="dex-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <path d="M3 9H21M9 9V21" />
-            </svg>
-          </div>
-          <h3>Apps in windows</h3>
-          <p>Open several phone apps next to each other in windows you can resize</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================
-      Android on the PC
-  ================================ -->
-  <section class="dex-section">
-    <div class="container">
-      <h2 class="section-title-gold">Android on your PC</h2>
-      <p class="dex-subtitle">New in 2.1. Run Android on the PC itself, without a phone</p>
-
-      <div class="dex-grid">
-        <div class="dex-card" onclick="window.location.href='../docs/Docs.html#hyper-v-android'" style="cursor: pointer;">
-          <div class="dex-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9H21" />
-            </svg>
-          </div>
-          <h3>Hyper-V Android</h3>
-          <p>Android 16 or 17 on Windows 11. Every Android app opens in its own Windows window</p>
-        </div>
-
-        <div class="dex-card" onclick="window.location.href='../docs/Docs.html#hyper-v-android'" style="cursor: pointer;">
-          <div class="dex-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M6 4L18 12L6 20Z" />
-            </svg>
-          </div>
-          <h3>Google services</h3>
-          <p>Play Store, other stores, and apps from a file</p>
-        </div>
-
-        <div class="dex-card" onclick="window.location.href='../docs/Docs.html#hyper-v-android'" style="cursor: pointer;">
-          <div class="dex-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="7" width="20" height="10" rx="5" /><path d="M7 10V14M5 12H9M15.5 12H15.51M18 12H18.01" />
-            </svg>
-          </div>
-          <h3>Game mode</h3>
-          <p>Keyboard and mouse mapping for each game, and gamepads</p>
-        </div>
-
-        <div class="dex-card" onclick="window.location.href='../docs/Docs.html#google-emulator'" style="cursor: pointer;">
-          <div class="dex-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21H16M12 17V21" />
-            </svg>
-          </div>
-          <h3>Google Android Emulator</h3>
-          <p>The official Android images from Google on Windows, Linux and macOS</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="features-section audio-section">
-    <div class="container">
-      <div class="feature-row">
-        <div class="feature-card" onclick="window.location.href='../docs/Docs.html#audio-mirroring'"
-          style="cursor: pointer;">
-          <div class="feature-text">
-            <span class="eyebrow">Audio streaming</span>
-            <h3 class="card-title">Stream device audio to your PC</h3>
-            <p class="card-copy">
-              Hear music, videos and games from your phone on your PC speakers. It needs Android 11 or newer.
-              The sound of phone calls stays on the phone.
-            </p>
-          </div>
-          <div class="feature-media">
-            <div class="audio-visual">
-              <div class="audio-wave"></div>
-              <div class="audio-wave"></div>
-              <div class="audio-wave"></div>
-              <div class="audio-wave"></div>
-              <div class="audio-wave"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature-card" onclick="window.location.href='../docs/Docs.html#music-control'" style="cursor: pointer;">
-          <div class="feature-media">
-            <div class="music-control-visual">
-              <div class="album-art"></div>
-              <div class="music-info">
-                <div class="music-title"></div>
-                <div class="music-artist"></div>
-              </div>
-              <div class="music-controls">
-                <div class="control-btn">◀◀</div>
-                <div class="control-btn play">▶</div>
-                <div class="control-btn">▶▶</div>
-              </div>
-            </div>
-          </div>
-          <div class="feature-text">
-            <span class="eyebrow">Media control</span>
-            <h3 class="card-title">Control phone media from PC</h3>
-            <p class="card-copy">
-              See the song, artist and cover, and play, pause, skip and change the volume. The player on your
-              desktop comes in several styles, and on Windows 11 it can sit in the taskbar.
-            </p>
-          </div>
-        </div>
-
-        <div class="feature-card" onclick="window.location.href='../docs/Docs.html#notification-center'"
-          style="cursor: pointer;">
-          <div class="feature-text">
-            <span class="eyebrow">Notifications</span>
-            <h3 class="card-title">Phone notifications on your PC</h3>
-            <p class="card-copy">
-              See the notifications of your phone on your desktop, reply to messages, use their buttons and dismiss
-              them. You choose which apps may show up.
-            </p>
-          </div>
-          <div class="feature-media">
-            <div class="notification-visual">
-              <div class="notif-item">
-                <div class="notif-icon"></div>
-                <div class="notif-content">
-                  <div class="notif-title"></div>
-                  <div class="notif-text"></div>
-                </div>
-              </div>
-              <div class="notif-item">
-                <div class="notif-icon purple"></div>
-                <div class="notif-content">
-                  <div class="notif-title"></div>
-                  <div class="notif-text"></div>
-                </div>
-              </div>
-              <div class="notif-item">
-                <div class="notif-icon green"></div>
-                <div class="notif-content">
-                  <div class="notif-title"></div>
-                  <div class="notif-text"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================
-      DEVICE OPERATIONS
-  ================================ -->
-  <section class="cross-device-section device-ops-section">
-    <div class="container">
-      <h2 class="section-title-blue">Device Operations</h2>
-
-      <div class="ops-grid">
-        <!-- Camera Card -->
-        <div class="ops-card" onclick="window.location.href='../docs/Docs.html#camera-view'" style="cursor: pointer;">
-          <div class="ops-icon camera">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9" />
-              <circle cx="12" cy="12" r="4" />
-            </svg>
-          </div>
-          <h3>Camera</h3>
-          <p>Use the cameras of your phone on your PC, and as a webcam in video calls.</p>
-        </div>
-
-        <!-- Contacts Card -->
-        <div class="ops-card" onclick="window.location.href='../docs/Docs.html#contacts'" style="cursor: pointer;">
-          <div class="ops-icon contacts">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="7" r="4" />
-              <path d="M5.5 21a8.5 8.5 0 0 1 13 0" />
-            </svg>
-          </div>
-          <h3>Contacts</h3>
-          <p>Search your phone contacts, and call or write from there.</p>
-        </div>
-
-        <!-- Call History Card -->
-        <div class="ops-card" onclick="window.location.href='../docs/Docs.html#call-history'" style="cursor: pointer;">
-          <div class="ops-icon calls">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path
-                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
-          </div>
-          <h3>Call History</h3>
-          <p>Read the call log, start calls on the phone, and see who is calling.</p>
-        </div>
-
-        <!-- SMS Card -->
-        <div class="ops-card" onclick="window.location.href='../docs/Docs.html#sms-messages'" style="cursor: pointer;">
-          <div class="ops-icon sms">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-            </svg>
-          </div>
-          <h3>SMS Messages</h3>
-          <p>Read your conversations and send messages through your phone.</p>
-        </div>
-
-        <!-- App Installer Card -->
-        <div class="ops-card" onclick="window.location.href='../docs/Docs.html#app-installer'" style="cursor: pointer;">
-          <div class="ops-icon installer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-          </div>
-          <h3>App Installer</h3>
-          <p>Install APK, XAPK, APKM and APKS files, and manage the apps on the phone.</p>
-        </div>
-
-        <!-- Photo Gallery Card -->
-        <div class="ops-card" onclick="window.location.href='../docs/Docs.html#photo-gallery'" style="cursor: pointer;">
-          <div class="ops-icon gallery">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <circle cx="8.5" cy="8.5" r="1.5" />
-              <path d="M21 15L16 10L5 21" />
-            </svg>
-          </div>
-          <h3>Photo Gallery</h3>
-          <p>Browse the photos and videos on your phone and save them to your PC.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================
-      DESKTOP INTEGRATION
-  ================================ -->
-  <section class="content-sync-section windows-section">
-    <div class="container">
-      <h2 class="section-title-blue">Desktop Integration</h2>
-
-      <div class="sync-grid three-col">
-        <!-- Hotkeys Card -->
-        <div class="sync-card windows-card" onclick="window.location.href='../docs/Docs.html#keyboard-shortcuts'"
-          style="cursor: pointer;">
-          <div class="windows-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="6" width="20" height="12" rx="2" />
-              <path d="M6 10H6.01M10 10H10.01M14 10H14.01M18 10H18.01M8 14H16" />
-            </svg>
-          </div>
-          <h3 class="sync-card-title">Hotkeys</h3>
-          <p class="sync-card-desc">Start tools and open phone apps with keys. You can change or turn off each one.
-          </p>
-        </div>
-
-        <!-- Bluetooth Card -->
-        <div class="sync-card windows-card" onclick="window.location.href='../docs/Docs.html#bluetooth-pairing'"
-          style="cursor: pointer;">
-          <div class="windows-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11" />
-            </svg>
-          </div>
-          <h3 class="sync-card-title">Bluetooth audio</h3>
-          <p class="sync-card-desc">Pair the phone and hear its sound on your PC. For Windows.</p>
-        </div>
-
-        <!-- App Launcher Card -->
-        <div class="sync-card windows-card" onclick="window.location.href='../docs/Docs.html#desktop-mode'"
-          style="cursor: pointer;">
-          <div class="windows-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-          </div>
-          <h3 class="sync-card-title">App launcher</h3>
-          <p class="sync-card-desc">Search the apps of your phone over your desktop and open them in windows.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <br>
-  <br>
-  <br>
-
+    <footer>
+        <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+        <nav aria-label="More"><a href="features.html">Features</a><a href="../docs/Docs.html">Documentation</a><a href="Developers_pages/changelog.html">Changelog</a><a href="Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="support.html">Support</a><a href="../security/transparency_model.html">Transparency</a><a href="security_pages/app_terms.html">Terms</a></nav>
+    </footer>
 </body>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-  // --- FIX 1: Mobile browser height & layout issues ---
-  document.body.style.minHeight = "100vh";
-  document.documentElement.style.scrollBehavior = "smooth";
-
-  // --- FIX 2: GSAP ScrollTrigger Android bug patch ---
-  gsap.registerPlugin(ScrollTrigger);
-
-  ScrollTrigger.config({
-    ignoreMobileResize: true,    // prevents Android from breaking triggers
-    autoRefreshEvents: "visibilitychange,DOMContentLoaded,load,resize"
-  });
-
-  // --- FIX 3: Force refresh after page fully loads ---
-  window.addEventListener("load", () => {
-    setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 200);
-  });
-</script>
-
-<script>
-  gsap.registerPlugin(ScrollTrigger);
-
-  /* ======================================================
-     GENERAL REVEAL (scroll down → show, scroll up → hide)
-  ====================================================== */
-  gsap.utils.toArray(".reveal").forEach((el) => {
-    gsap.fromTo(el,
-      { opacity: 0, y: 60 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 85%",
-          end: "bottom 40%",
-          scrub: true,       // <— smooth reversible scroll animation
-        }
-      }
-    );
-  });
-  /* ======================================================
-     MULTI-APP PREVIEW — FAST SEQUENCE, SHORT SCROLL RANGE
-  ====================================================== */
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: ".multi-app-bottom",
-      start: "top 80%",   // animation begins early
-      end: "top 20%",     // short range → fast complete
-      scrub: 0.2,         // smooth but quick
-    }
-  });
-
-  // Background (quick pop-in)
-  tl.fromTo(".multi-app-bg",
-    { opacity: 0, y: 25, scale: 0.97 },
-    { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power1.out" }
-  );
-
-  // Phone App 1
-  tl.fromTo(".phone-app-1",
-    { opacity: 0, y: 20, scale: 0.95 },
-    { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "power1.out" },
-    "-=0.15"
-  );
-
-  // Phone App 2
-  tl.fromTo(".phone-app-2",
-    { opacity: 0, y: 20, scale: 0.95 },
-    { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "power1.out" },
-    "-=0.2"
-  );
-
-  // Phone App 3
-  tl.fromTo(".phone-app-3",
-    { opacity: 0, y: 20, scale: 0.95 },
-    { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "power1.out" },
-    "-=0.2"
-  );
-
-
-  /* ======================================================
-     FEATURE CARDS (left/right depending on index)
-  ====================================================== */
-  gsap.utils.toArray(".feature-card").forEach((card, index) => {
-    gsap.fromTo(card,
-      {
-        opacity: 0,
-        x: index % 2 === 0 ? -80 : 80
-      },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: card,
-          start: "top 85%",
-          end: "bottom 40%",
-          scrub: true,     // reversible
-        }
-      }
-    );
-  });
-
-  /* ======================================================
-     GRID ITEMS (fade up reversible)
-  ====================================================== */
-  gsap.utils.toArray(".interaction-card, .sync-card, .ops-card, .windows-card").forEach((item) => {
-    gsap.fromTo(item,
-      { opacity: 0, y: 60 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.9,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: item,
-          start: "top 85%",
-          end: "bottom 40%",
-          scrub: true,    // reversible
-        }
-      }
-    );
-  });
-
-  /* ======================================================
-     DEX CARDS — STAGGERED REVEAL
-  ====================================================== */
-  gsap.utils.toArray(".dex-card").forEach((card, index) => {
-    gsap.fromTo(card,
-      {
-        opacity: 0,
-        y: 40,
-        scale: 0.95
-      },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.8,
-        delay: index * 0.1,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".dex-grid",
-          start: "top 80%",
-          end: "bottom 50%",
-          scrub: true,
-        }
-      }
-    );
-  });
-
-  /* ======================================================
-     DEX SECTION TITLE — FADE UP
-  ====================================================== */
-  gsap.fromTo(".section-title-gold, .dex-subtitle",
-    { opacity: 0, y: 30 },
-    {
-      opacity: 1,
-      y: 0,
-      duration: 0.8,
-      stagger: 0.15,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".dex-section",
-        start: "top 80%",
-        end: "top 40%",
-        scrub: true,
-      }
-    }
-  );
-</script>
-
-
-<script>
-  let lastScroll = 0;
-  const header = document.querySelector(".header");
-
-  window.addEventListener("scroll", () => {
-    const current = window.pageYOffset;
-
-    if (current > lastScroll) {
-      // scrolling DOWN → hide
-      header.classList.remove("show");
-      header.classList.add("hide");
-    } else {
-      // scrolling UP → show
-      header.classList.remove("hide");
-      header.classList.add("show");
-    }
-
-    lastScroll = current;
-  });
-</script>
-
-<!-- Footer -->
-<link rel="stylesheet" href="footer.css">
-<footer class="footer">
-
-  <!-- Main Footer Content -->
-  <div class="footer-main">
-    <!-- Contact Column -->
-    <div class="footer-contact-section">
-      <h3 class="footer-column-title">Contact</h3>
-      <div class="footer-contact-list">
-        <a href="https://github.com/Shrey113/Adb-Device-Manager" class="footer-contact-item" target="_blank"
-          rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path
-              d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"
-              fill="currentColor" />
-          </svg>
-          <span>Repository</span>
-        </a>
-
-      </div>
-      <div class="footer-contact-list">
-        <a href="https://github.com/Shrey113/Adb-Device-Manager/issues" class="footer-contact-item" target="_blank"
-          rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
-            <circle cx="12" cy="12" r="3" fill="currentColor" />
-          </svg>
-          <span>Issues</span>
-        </a>
-
-      </div>
-      <div class="footer-contact-list">
-        <a href="https://github.com/Shrey113/Adb-Device-Manager/releases" class="footer-contact-item" target="_blank"
-          rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="7" cy="7" r="1.5" fill="currentColor" />
-          </svg>
-          <span>App update</span>
-        </a>
-
-      </div>
-    </div>
-
-    <!-- Products Column -->
-    <div class="footer-column">
-      <h3 class="footer-column-title">Products</h3>
-      <div class="footer-links">
-        <a href="download/windows_download.html">Windows App</a>
-        <a href="download/android_download.html">Android App</a>
-        <a href="download/mac_download.html">macOS App</a>
-        <a href="download/linux_download.html">Linux App</a>
-        <a href="features.html">All Features</a>
-      </div>
-    </div>
-
-    <!-- Resources Column -->
-    <div class="footer-column">
-      <h3 class="footer-column-title">Resources</h3>
-      <div class="footer-links">
-        <a href="../docs/Docs.html">Documentation</a>
-
-        <a href="Developers.html">Developers</a>
-        <a href="security_pages/virustotal_reports.html">VirusTotal</a>
-      </div>
-    </div>
-
-    <!-- Security Column -->
-    <div class="footer-column">
-      <h3 class="footer-column-title">Security</h3>
-      <div class="footer-links">
-        <a href="../security/security_model.html">Security Model</a>
-        <a href="../security/transparency_model.html">Transparency</a>
-        <a href="../security/privacy_policy.html">Privacy Policy</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer Bottom -->
-  <div class="footer-bottom">
-    <p class="footer-copyright">© 2026 <a href="https://github.com/Shrey113">Shrey113</a>. All rights
-      reserved.</p>
-    <div class="footer-bottom-links">
-      <a href="../security/privacy_policy.html">Privacy Policy</a>
-      <a href="security_pages/app_terms.html">App Terms</a>
-      <a href="support.html">Support & FAQ</a>
-    </div>
-  </div>
-
-  <!-- Gradient Border -->
-  <div class="footer-gradient-border"></div>
-</footer>
-
 </html>

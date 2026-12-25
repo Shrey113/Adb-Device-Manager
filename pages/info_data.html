@@ -3,112 +3,72 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Intro Video Tutorial</title>
-  <link rel="stylesheet" href="./info_data.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADB Device Manager: video guides</title>
   <style>
     body {
       font-family: 'Inter', 'Segoe UI', sans-serif;
     }
   </style>
+    <meta name="theme-color" content="#0e1819">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../site/theme.js"></script>
+    <link rel="stylesheet" href="../site/theme.css">
+    <link rel="stylesheet" href="../site/home.css">
+    <link rel="stylesheet" href="../site/docs.css">
 </head>
 
-<body>
-  <div class="container">
-    <!-- Left Sidebar with Video Titles -->
-    <aside class="sidebar">
-      <div class="sidebar-box">
-        <div class="nav-track">
-          <div class="nav-dots" id="navDots"></div>
-        </div>
-        <ul class="video-titles" id="videoTitles"></ul>
-      </div>
-    </aside>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../index.html"><img src="../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../pages/features.html">Features</a><a href="../docs/Docs.html">Docs</a><a href="../pages/support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../index.html#download">Download</a>
+    </header>
 
-    <!-- Main Video Area -->
-    <main class="main-video">
-      <video id="videoPlayer" autoplay muted playsinline></video>
-
-      <!-- Helpful Links Section - Shows for USB Debugging video -->
-      <div class="helpful-links-section" id="helpfulLinksSection" style="display: none;">
-        <h3>
-          <span class="icon">🔗</span>
-          USB Debugging Guides by Brand
-        </h3>
-        <div class="links-grid">
-          <a href="https://help.airdroid.com/hc/en-us/articles/360045329413-How-to-Enable-USB-debugging-on-Xiaomi"
-            target="_blank" rel="noopener" class="brand-link xiaomi">
-            <span class="brand-icon">📱</span>
-            <span>Xiaomi</span>
-            <span class="external-icon">↗</span>
-          </a>
-          <a href="https://help.airdroid.com/hc/en-us/articles/360044847394-How-to-Enable-USB-debugging-on-Huawei"
-            target="_blank" rel="noopener" class="brand-link huawei">
-            <span class="brand-icon">📱</span>
-            <span>Huawei</span>
-            <span class="external-icon">↗</span>
-          </a>
-          <a href="https://help.airdroid.com/hc/en-us/articles/360045374013-How-to-Enable-USB-debugging-on-Samsung"
-            target="_blank" rel="noopener" class="brand-link samsung">
-            <span class="brand-icon">📱</span>
-            <span>Samsung</span>
-            <span class="external-icon">↗</span>
-          </a>
-          <a href="https://help.airdroid.com/hc/en-us/articles/360045661674-How-to-Enable-USB-debugging-on-Vivo"
-            target="_blank" rel="noopener" class="brand-link vivo">
-            <span class="brand-icon">📱</span>
-            <span>Vivo</span>
-            <span class="external-icon">↗</span>
-          </a>
-          <a href="https://help.airdroid.com/hc/en-us/articles/360045202593-How-to-Enable-USB-debugging-on-Smartisan"
-            target="_blank" rel="noopener" class="brand-link smartisan">
-            <span class="brand-icon">📱</span>
-            <span>Smartisan</span>
-            <span class="external-icon">↗</span>
-          </a>
+    <main class="wide top videos" id="main">
+        <h1>Video guides</h1>
+        <div class="videos-grid">
+            <ul class="video-titles" id="videoTitles"></ul>
+            <div>
+                <video id="videoPlayer" autoplay muted playsinline></video>
+                <div class="video-controls">
+                    <button id="playPauseBtn" class="play-btn" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
+                    <span id="currentTime">0:00</span>
+                    <div class="progress-container" id="progressContainer"><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div><div class="progress-bar-thumb" id="progressThumb"></div></div></div>
+                    <span id="totalTime">0:00</span>
+                </div>
+                <div id="helpfulLinksSection" style="display: none;"><h2>USB debugging guides by brand</h2><p class="more"><a href="https://help.airdroid.com/hc/en-us/articles/360045329413-How-to-Enable-USB-debugging-on-Xiaomi" target="_blank" rel="noopener">Xiaomi</a><a href="https://help.airdroid.com/hc/en-us/articles/360044847394-How-to-Enable-USB-debugging-on-Huawei" target="_blank" rel="noopener">Huawei</a><a href="https://help.airdroid.com/hc/en-us/articles/360045374013-How-to-Enable-USB-debugging-on-Samsung" target="_blank" rel="noopener">Samsung</a><a href="https://help.airdroid.com/hc/en-us/articles/360045661674-How-to-Enable-USB-debugging-on-Vivo" target="_blank" rel="noopener">Vivo</a><a href="https://help.airdroid.com/hc/en-us/articles/360045202593-How-to-Enable-USB-debugging-on-Smartisan" target="_blank" rel="noopener">Smartisan</a></p></div>
+            </div>
         </div>
-      </div>
-
-      <!-- Video Controls -->
-      <div class="video-controls">
-        <button id="playPauseBtn" class="play-btn">
-          <span id="playIcon">⏸</span>
-        </button>
-        <span id="currentTime">0:00</span>
-        <div class="progress-container" id="progressContainer">
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" id="progressFill"></div>
-            <div class="progress-bar-thumb" id="progressThumb"></div>
-          </div>
-        </div>
-        <span id="totalTime">0:00</span>
-      </div>
     </main>
-  </div>
 
-  <script>
+    <footer>
+            <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+            <nav aria-label="More"><a href="../pages/features.html">Features</a><a href="../docs/Docs.html">Documentation</a><a href="../pages/Developers_pages/changelog.html">Changelog</a><a href="../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../pages/support.html">Support</a><a href="../security/transparency_model.html">Transparency</a><a href="../pages/security_pages/app_terms.html">Terms</a></nav>
+        </footer>
+    <script>
     // Video data with URL hash IDs for deep linking
     const videos = [
-      { src: "./../images/videos/test_1.mp4", title: "1. How to Add New Devices", hasLinks: false, id: "add_devices" },
-      { src: "./../images/videos/test_2.mp4", title: "2. How to Turn On USB Debugging", hasLinks: true, id: "usb_debugging" },
-      { src: "./../images/videos/test_3.mp4", title: "3. How to Connect via ADB", hasLinks: false, id: "connect_adb" },
-      { src: "./../images/videos/test_4.mp4", title: "4. How to Connect via App Mode", hasLinks: false, id: "app_mode" },
-      { src: "./../images/videos/test_5.mp4", title: "5. How to Fix Desktop Connection", hasLinks: false, id: "fix_desktop_connection" }
+      { src: "./../images/videos/test_1.mp4", title: "1. How to add new devices", hasLinks: false, id: "add_devices" },
+      { src: "./../images/videos/test_2.mp4", title: "2. How to turn on USB debugging", hasLinks: true, id: "usb_debugging" },
+      { src: "./../images/videos/test_3.mp4", title: "3. How to connect via ADB", hasLinks: false, id: "connect_adb" },
+      { src: "./../images/videos/test_4.mp4", title: "4. How to connect via app mode", hasLinks: false, id: "app_mode" },
+      { src: "./../images/videos/test_5.mp4", title: "5. How to fix desktop connection", hasLinks: false, id: "fix_desktop_connection" }
     ];
 
     const videoPlayer = document.getElementById("videoPlayer");
     const titlesContainer = document.getElementById("videoTitles");
-    const dotsContainer = document.getElementById("navDots");
     const progressContainer = document.getElementById("progressContainer");
     const progressFill = document.getElementById("progressFill");
     const progressThumb = document.getElementById("progressThumb");
     const currentTimeEl = document.getElementById("currentTime");
     const totalTimeEl = document.getElementById("totalTime");
     const playPauseBtn = document.getElementById("playPauseBtn");
-    const playIcon = document.getElementById("playIcon");
     const helpfulLinksSection = document.getElementById("helpfulLinksSection");
 
     let currentIndex = 0;
@@ -116,20 +76,16 @@
     // Create sidebar items
     videos.forEach((video, index) => {
       const li = document.createElement("li");
-      li.textContent = video.title;
+      const pick = document.createElement("button");
+      pick.type = "button";
+      pick.textContent = video.title;
+      li.appendChild(pick);
       li.dataset.id = video.id;
       li.addEventListener("click", () => {
         switchVideo(index);
         updateUrlHash(video.id);
       });
       titlesContainer.appendChild(li);
-
-      const dot = document.createElement("div");
-      dot.addEventListener("click", () => {
-        switchVideo(index);
-        updateUrlHash(video.id);
-      });
-      dotsContainer.appendChild(dot);
     });
 
     // Update URL hash when switching videos
@@ -154,14 +110,10 @@
       updateActive();
       updateHelpfulLinks();
       updateProgress(0);
-      playIcon.textContent = "⏸";
     }
 
     function updateActive() {
       document.querySelectorAll(".video-titles li").forEach((el, i) => {
-        el.classList.toggle("active", i === currentIndex);
-      });
-      document.querySelectorAll(".nav-dots div").forEach((el, i) => {
         el.classList.toggle("active", i === currentIndex);
       });
     }
@@ -258,14 +210,16 @@
     });
 
     videoPlayer.addEventListener("click", togglePlayPause);
+    ["play", "pause"].forEach(e => videoPlayer.addEventListener(e, () => {
+      playPauseBtn.classList.toggle("paused", videoPlayer.paused);
+      playPauseBtn.setAttribute("aria-label", videoPlayer.paused ? "Play" : "Pause");
+    }));
 
     function togglePlayPause() {
       if (videoPlayer.paused) {
         videoPlayer.play();
-        playIcon.textContent = "⏸";
       } else {
         videoPlayer.pause();
-        playIcon.textContent = "▶️";
       }
     }
 
@@ -285,5 +239,4 @@
     }
   </script>
 </body>
-
 </html>

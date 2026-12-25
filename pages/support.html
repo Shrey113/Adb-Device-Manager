@@ -42,317 +42,238 @@
 
     <!-- ========================= STRUCTURED DATA — SUPPORT ========================== -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How do I connect my Android device?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ADB Device Manager connects via ADB Mode or App Mode. Follow the setup instructions in the app to pair your device."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why is screen mirroring not working?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Make sure USB debugging is enabled and the device is trusted. Check the troubleshooting section for more fixes."
-          }
-        }
-      ]
+      "@type": "Question",
+      "name": "The phone does not show up over USB",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Turn on USB debugging in the developer options, unlock the phone and allow the computer when Android asks. Some cables only charge, so try another one. On Windows a few brands need their USB driver. On Linux install the udev rules, see the setup guide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wireless debugging does not connect",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Phone and computer must be on the same Wi-Fi, and wireless debugging must be on. Android changes the port when you turn it off and on, so scan a new QR code or enter the new address. Guest networks often keep devices apart."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "App mode does not connect",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check that both devices are on the same Wi-Fi and that the computer's firewall allows ADB Device Manager on private networks. The companion app and the desktop app must have the same version. If they differ, reinstall it from the Companion App Manager."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The wireless connection drops",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Common reasons are weak Wi-Fi, a phone that goes to sleep, or battery saving that stops the companion app. Turn off battery limits for the companion app and keep both devices on the same Wi-Fi. A USB cable is the most stable connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The phone asks me to allow something",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The first time you connect a computer, Android asks \"Allow USB debugging?\". Check the box to always allow this computer. Android Streaming in App mode is different: Android asks each time before an app may capture the screen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The sound is late or breaks up",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The phone encodes the sound, sends it, and the computer plays it. A USB cable gives the shortest delay. If the sound breaks up, add --audio-buffer=100 to the audio options on the Scrcpy settings page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The picture stutters",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A weak or busy Wi-Fi can cause it, so try a cable. The phone encodes the picture with its own chip, and on older phones a smaller size or a lower frame rate can work better."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "An app opens on the phone, not in a window",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Apps in their own windows need Android 10 or newer, and phone brands handle them differently. A few apps always open on the phone's screen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My notifications do not appear",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They need the companion app and its notification access. Check it in the Android settings under notification access. On Android 14 or newer you may have to choose \"Allow restricted settings\" in the app info first. Also check that the app is not on your list of blocked apps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "No messages are shown",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some brands, like Xiaomi and Samsung, limit which apps may read messages. If one mode shows none, try the other mode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I cannot reply to a notification",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can reply and use buttons only when the app on the phone offers them in its notification."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I get the companion app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is inside the desktop app. Connect the phone with ADB once, and the desktop app installs the version that fits. If you see a message about a different version, open the Companion App Manager and choose reinstall."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it without the companion app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Screen, audio, input, app windows, camera, files and the App Manager work over ADB alone. You need the companion app for notifications, media control, incoming calls and Android Streaming."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does it ask for so many permissions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each permission belongs to one feature, like notifications, calls, messages or files. You can refuse any of them, and only that feature stops working. The permission list says what each one is for."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does my data go?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From your phone to your computer, over the cable or your local network. The app has no server in between. Read more in the privacy policy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hyper-V Android does not start",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It needs Windows 11 with virtualization turned on in the BIOS. After the setup turned on a Windows feature, restart the computer once before you go on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is missing on Linux and macOS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hyper-V Android, Android Streaming, Bluetooth audio and the taskbar player exist only on Windows. On macOS some panels on the desktop are missing. On Linux with Wayland the shortcuts work only while the app window is in front."
+      }
     }
+  ]
+}
     </script>
 
     <!-- ========================= FAVICONS ========================== -->
     <link rel="icon" href="../images/app_png.png">
     <link rel="apple-touch-icon" href="../images/app_png.png">
+    <meta name="theme-color" content="#0e1819">
 
-    <!-- ========================= PERFORMANCE IMPROVEMENTS ========================== -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Google Font (non-blocking) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"
-        media="print" onload="this.media='all'">
-    <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    </noscript>
-
-    <!-- ========================= STYLES ========================== -->
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="head.css">
-
-
-
-    <style>
-        body {
-            background: #f7f6f9;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        .support-section {
-            flex: 1;
-            padding: 6rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .support-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .support-title {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #1f2937 0%, #4b5563 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .support-subtitle {
-            font-size: 1.2rem;
-            color: #6b7280;
-        }
-
-        .support-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            width: 100%;
-        }
-
-        .support-card {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(20px);
-            border-radius: 20px;
-            padding: 2.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .support-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
-            border-color: rgba(99, 102, 241, 0.3);
-        }
-
-        .card-icon {
-            width: 64px;
-            height: 64px;
-            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.5rem;
-            color: white;
-            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
-        }
-
-        .card-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #1f2937;
-            margin-bottom: 0.75rem;
-        }
-
-        .card-desc {
-            color: #6b7280;
-            line-height: 1.6;
-        }
-    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../site/theme.js"></script>
+    <link rel="stylesheet" href="../site/theme.css">
+    <link rel="stylesheet" href="../site/home.css">
+    <link rel="stylesheet" href="../site/pages.css">
 </head>
 
-<body>
-
-    <!-- Header -->
-    <header class="header">
-        <div class="header-container">
-            <div class="logo">
-                <picture>
-                    <source srcset="../images/app_webp_50.webp" type="image/webp">
-                    <img src="../images/app_webp_100.webp" class="logo-icon" alt="ADB Device Manager" width="49"
-                        height="49" loading="lazy">
-                </picture>
-
-                <span class="logo-text">ADB Device Manager</span>
-            </div>
-
-            <nav class="nav">
-                <a href="../index.html" class="nav-link">Home</a>
-                <a href="features.html" class="nav-link">Features</a>
-                <a href="../docs/Docs.html" class="nav-link">Docs</a>
-                <a href="#" class="nav-link active">Support</a>
-            </nav>
-        </div>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../index.html"><img src="../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="features.html">Features</a><a href="../docs/Docs.html">Docs</a><a href="support.html" aria-current="page">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../index.html#download">Download</a>
     </header>
 
-    <!-- Support Content -->
-    <main class="support-section">
-        <div class="support-header">
-            <h1 class="support-title">Support & Community</h1>
-            <p class="support-subtitle">Read the guide, report a problem, or suggest a feature.</p>
+    <main id="main">
+        <section class="wide top">
+            <h1>What went wrong?</h1>
+            <label class="find"><span>Search the answers</span><input type="search" id="find" placeholder="For example: USB" autocomplete="off"></label>
+            <p id="none" role="status" hidden>No answer has these words. <a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Ask on GitHub</a></p>
+        </section>
+
+        <div class="wide help">
+            <div class="answers">
+                <section><h2>Connecting</h2>
+                    <details><summary>The phone does not show up over USB</summary><p>Turn on USB debugging in the developer options, unlock the phone and allow the computer when Android asks. Some cables only charge, so try another one. On Windows a few brands need their USB driver. On Linux install the udev rules, see the <a href="../docs/installation.html#linux">setup guide</a>.</p></details>
+                    <details><summary>Wireless debugging does not connect</summary><p>Phone and computer must be on the same Wi-Fi, and wireless debugging must be on. Android changes the port when you turn it off and on, so scan a new QR code or enter the new address. Guest networks often keep devices apart.</p></details>
+                    <details><summary>App mode does not connect</summary><p>Check that both devices are on the same Wi-Fi and that the computer's firewall allows ADB Device Manager on private networks. The companion app and the desktop app must have the same version. If they differ, reinstall it from the Companion App Manager.</p></details>
+                    <details><summary>The wireless connection drops</summary><p>Common reasons are weak Wi-Fi, a phone that goes to sleep, or battery saving that stops the companion app. Turn off battery limits for the companion app and keep both devices on the same Wi-Fi. A USB cable is the most stable connection.</p></details>
+                    <details><summary>The phone asks me to allow something</summary><p>The first time you connect a computer, Android asks "Allow USB debugging?". Check the box to always allow this computer. Android Streaming in App mode is different: Android asks each time before an app may capture the screen.</p></details>
+                </section>
+                <section><h2>Sound and picture</h2>
+                    <details><summary>The sound is late or breaks up</summary><p>The phone encodes the sound, sends it, and the computer plays it. A USB cable gives the shortest delay. If the sound breaks up, add <code>--audio-buffer=100</code> to the audio options on the Scrcpy settings page.</p></details>
+                    <details><summary>The picture stutters</summary><p>A weak or busy Wi-Fi can cause it, so try a cable. The phone encodes the picture with its own chip, and on older phones a smaller size or a lower frame rate can work better.</p></details>
+                    <details><summary>An app opens on the phone, not in a window</summary><p>Apps in their own windows need Android 10 or newer, and phone brands handle them differently. A few apps always open on the phone's screen.</p></details>
+                </section>
+                <section><h2>Notifications and messages</h2>
+                    <details><summary>My notifications do not appear</summary><p>They need the companion app and its notification access. Check it in the Android settings under notification access. On Android 14 or newer you may have to choose "Allow restricted settings" in the app info first. Also check that the app is not on your list of blocked apps.</p></details>
+                    <details><summary>No messages are shown</summary><p>Some brands, like Xiaomi and Samsung, limit which apps may read messages. If one mode shows none, try the other mode.</p></details>
+                    <details><summary>I cannot reply to a notification</summary><p>You can reply and use buttons only when the app on the phone offers them in its notification.</p></details>
+                </section>
+                <section><h2>The app</h2>
+                    <details><summary>Where do I get the companion app?</summary><p>It is inside the desktop app. Connect the phone with ADB once, and the desktop app installs the version that fits. If you see a message about a different version, open the Companion App Manager and choose reinstall.</p></details>
+                    <details><summary>Can I use it without the companion app?</summary><p>Yes. Screen, audio, input, app windows, camera, files and the App Manager work over ADB alone. You need the companion app for notifications, media control, incoming calls and Android Streaming.</p></details>
+                    <details><summary>Why does it ask for so many permissions?</summary><p>Each permission belongs to one feature, like notifications, calls, messages or files. You can refuse any of them, and only that feature stops working. The <a href="../docs/Docs.html#security-privacy">permission list</a> says what each one is for.</p></details>
+                    <details><summary>Where does my data go?</summary><p>From your phone to your computer, over the cable or your local network. The app has no server in between. Read more in the <a href="../security/privacy_policy.html">privacy policy</a>.</p></details>
+                    <details><summary>Hyper-V Android does not start</summary><p>It needs Windows 11 with virtualization turned on in the BIOS. After the setup turned on a Windows feature, restart the computer once before you go on.</p></details>
+                    <details><summary>What is missing on Linux and macOS?</summary><p>Hyper-V Android, Android Streaming, Bluetooth audio and the taskbar player exist only on Windows. On macOS some panels on the desktop are missing. On Linux with Wayland the shortcuts work only while the app window is in front.</p></details>
+                </section>
+            </div>
+            <aside>
+                <h2>Still stuck?</h2>
+                <p>Report a problem or suggest a feature on GitHub. Say which system, phone and app version you use</p>
+                <a class="btn" href="https://github.com/Shrey113/Adb-Device-Manager/issues">Open an issue</a>
+                <ul>
+                    <li><a href="../docs/installation.html">Setup guide</a></li>
+                    <li><a href="../docs/Docs.html">Documentation</a></li>
+                    <li><a href="Developers_pages/changelog.html">What changed in each version</a></li>
+                    <li><a href="https://github.com/Shrey113/Adb-Device-Manager">Repository</a></li>
+                    <li><a href="https://github.com/Shrey113/">Other projects by Shrey113</a></li>
+                </ul>
+            </aside>
         </div>
 
-        <div class="support-grid">
-            <!-- Repository Card -->
-            <a href="https://github.com/Shrey113/Adb-Device-Manager" target="_blank" class="support-card">
-                <div class="card-icon">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path
-                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                        </path>
-                    </svg>
-                </div>
-                <h3 class="card-title">Repository</h3>
-                <p class="card-desc">Downloads, guides and the list of changes.
-                </p>
-            </a>
-
-            <!-- Issues Card -->
-            <a href="https://github.com/Shrey113/Adb-Device-Manager/issues" target="_blank" class="support-card">
-                <div class="card-icon">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="12" y1="8" x2="12" y2="12"></line>
-                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                    </svg>
-                </div>
-                <h3 class="card-title">Report an Issue</h3>
-                <p class="card-desc">Found a bug? Have a feature request? Open an issue on GitHub to let us know.</p>
-            </a>
-
-            <!-- Developer Card -->
-            <a href="https://github.com/Shrey113/" target="_blank" class="support-card">
-                <div class="card-icon">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                    </svg>
-                </div>
-                <h3 class="card-title">Developer Profile</h3>
-                <p class="card-desc">Check out other projects and contributions by the developer.</p>
-            </a>
-        </div>
+        <script>
+            /* shows only the answers that hold every word of the search */
+            const find = document.getElementById('find'), all = [...document.querySelectorAll('.answers details')];
+            find.addEventListener('input', () => {
+                const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
+                all.forEach(d => { d.hidden = !words.every(w => d.textContent.toLowerCase().includes(w)); });
+                document.querySelectorAll('.answers section').forEach(s => { s.hidden = !s.querySelector('details:not([hidden])'); });
+                const left = all.filter(d => !d.hidden); document.getElementById('none').hidden = left.length > 0;
+                if (words.length && left.length === 1) left[0].open = true;
+            });
+        </script>
     </main>
 
-    <!-- Footer -->
-    <link rel="stylesheet" href="footer.css">
-    <footer class="footer">
-
-
-        <!-- Main Footer Content -->
-        <div class="footer-main">
-            <!-- Contact Column -->
-            <div class="footer-contact-section">
-                <h3 class="footer-column-title">Contact</h3>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path
-                                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"
-                                fill="currentColor" />
-                        </svg>
-                        <span>Repository</span>
-                    </a>
-
-                </div>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager/issues" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
-                            <circle cx="12" cy="12" r="3" fill="currentColor" />
-                        </svg>
-                        <span>Issues</span>
-                    </a>
-
-                </div>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager/releases" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            <circle cx="7" cy="7" r="1.5" fill="currentColor" />
-                        </svg>
-                        <span>App update</span>
-                    </a>
-
-                </div>
-            </div>
-
-            <!-- Products Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Products</h3>
-                <div class="footer-links">
-                    <a href="download/windows_download.html">Windows App</a>
-                    <a href="download/android_download.html">Android App</a>
-                    <a href="download/mac_download.html">macOS App</a>
-                    <a href="download/linux_download.html">Linux App</a>
-                    <a href="features.html">All Features</a>
-                </div>
-            </div>
-
-            <!-- Resources Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Resources</h3>
-                <div class="footer-links">
-                    <a href="../docs/Docs.html">Documentation</a>
-
-                    <a href="Developers.html">Developers</a>
-                    <a href="security_pages/virustotal_reports.html">VirusTotal</a>
-                </div>
-            </div>
-
-            <!-- Security Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Security</h3>
-                <div class="footer-links">
-                    <a href="../security/security_model.html">Security Model</a>
-                    <a href="../security/transparency_model.html">Transparency</a>
-                    <a href="../security/privacy_policy.html">Privacy Policy</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer Bottom -->
-        <div class="footer-bottom">
-            <p class="footer-copyright">© 2026 <a href="https://github.com/Shrey113">Shrey113</a>. All rights
-                reserved.</p>
-            <div class="footer-bottom-links">
-                <a href="../security/privacy_policy.html">Privacy Policy</a>
-                <a href="security_pages/app_terms.html">App Terms</a>
-                <a href="#">Support & FAQ</a>
-            </div>
-        </div>
-
-        <!-- Gradient Border -->
-        <div class="footer-gradient-border"></div>
+    <footer>
+        <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+        <nav aria-label="More"><a href="features.html">Features</a><a href="../docs/Docs.html">Documentation</a><a href="Developers_pages/changelog.html">Changelog</a><a href="Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="support.html">Support</a><a href="../security/transparency_model.html">Transparency</a><a href="security_pages/app_terms.html">Terms</a></nav>
     </footer>
-
 </body>
-
 </html>
