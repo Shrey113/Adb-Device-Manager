@@ -4,206 +4,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SECURITY ALERT | UNAUTHORIZED</title>
-    <link rel="stylesheet" href="unauthorized-access.css">
+    <title>ADB Device Manager: access denied</title>
     <link rel="icon" type="image/x-icon" href="../../images/app_icon_100.ico">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <meta name="theme-color" content="#0e1819">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../../site/theme.js"></script>
+    <link rel="stylesheet" href="../../site/theme.css">
+    <link rel="stylesheet" href="../../site/home.css">
+    <link rel="stylesheet" href="../../site/docs.css">
 </head>
 
-<body>
-    <!-- Animated Grid Background -->
-    <div class="grid-background"></div>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../../index.html"><img src="../../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Docs</a><a href="../../pages/support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../../index.html#download">Download</a>
+    </header>
 
-    <!-- Floating Particles -->
-    <div class="particles-container">
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-    </div>
-
-    <div class="background-globes">
-        <div class="globe globe-1"></div>
-        <div class="globe globe-2"></div>
-        <div class="globe globe-3"></div>
-    </div>
-
-    <div class="noise-overlay"></div>
-
-    <main class="main-interface">
-        <div class="content-split">
-            <section class="visual-warning">
-                <!-- Enhanced Shield with Multiple Rings -->
-                <div class="lock-assembly">
-                    <div class="shield-glow"></div>
-                    <div class="lock-ring ring-1"></div>
-                    <div class="lock-ring ring-2"></div>
-                    <div class="lock-ring ring-3"></div>
-                    <div class="lock-body">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M12 2.5l7.5 3.8v5.7c0 5.6-3.6 9.4-7.5 11-3.9-1.6-7.5-5.4-7.5-11V6.3L12 2.5z" />
-                            <path d="M9.5 12.5l1.8 1.8 3.7-3.7" />
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- Enhanced Glitch Text -->
-                <h1 class="glitch-text" data-text="ACCESS DENIED">ACCESS DENIED</h1>
-
-                <span class="badge-text">
-                    <span class="badge-line">For system Protected Of</span>
-                    <span class="badge-highlight">ADB Device Manager (Windows)</span>
-                </span>
-
-                <!-- Enhanced Session ID with Cyber Look -->
-                <div class="session-id">
-                    <span class="session-label">TRACE ID:</span>
-                    <span id="session-hash" class="session-value">INIT-SEC</span>
-                    <span class="session-indicator"></span>
-                </div>
-            </section>
-
-            <section class="info-panel">
-                <div class="glass-panel">
-                    <!-- Decorative Corner Elements -->
-                    <div class="corner-deco top-left"></div>
-                    <div class="corner-deco top-right"></div>
-                    <div class="corner-deco bottom-left"></div>
-                    <div class="corner-deco bottom-right"></div>
-
-
-
-                    <div class="panel-header">
-                        <div class="logo-container">
-                            <img src="../../images/app_png_100.png" alt="ADB Device Manager Logo" class="app-logo">
-                        </div>
-                        <div class="text-content">
-                            <h2>Access Control Violation</h2>
-                        </div>
-                    </div>
-
-                    <div class="text-content">
-                        <p>
-                            You have attempted to access a protected internal component of
-                            <strong>ADB Device Manager (Windows)</strong>.
-                        </p>
-                        <p id="dynamic-warning" class="highlight-text"
-                            style="display: none; color: #ff3333; margin-top: 10px;">
-                            <!-- Dynamic content will be injected here -->
-                        </p>
-                        <p class="highlight-text law-warning">
-                            Unauthorized access, IPC misuse, or exploitation of this software is strictly prohibited
-                            and may result in legal action under applicable international cybersecurity and computer
-                            fraud laws.
-                        </p>
-                    </div>
-
-                    <div class="actions-grid">
-                        <a href="https://github.com/Shrey113/" target="_blank" class="action-card secondary">
-                            <div class="card-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                                </svg>
-                            </div>
-
-                            <div class="card-text">
-                                <span class="card-label">Administrator Contact</span>
-                                <span class="card-sub">Report Security Incident</span>
-                            </div>
-
-                            <div class="card-arrow">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <path d="M5 12h14M12 5l7 7-7 7" />
-                                </svg>
-                            </div>
-                        </a>
-                    </div>
-
-                    <footer class="panel-footer">
-                        <div class="status-item">
-                            <span class="status-dot online"></span>
-                            <span>SERVICE STATUS: <strong>ONLINE</strong></span>
-                        </div>
-                        <div class="status-item">
-                            <span class="status-dot error"></span>
-                            <span>ERROR CODE: <strong>403_FORBIDDEN</strong></span>
-                        </div>
-                    </footer>
-                </div>
-            </section>
-        </div>
+    <main class="wide top denied" id="main">
+        <h1>Access denied</h1>
+        <p class="lead">You have attempted to access a protected internal component of ADB Device Manager (Windows).</p>
+        <p id="dynamic-warning" hidden></p>
+        <p>Unauthorized access, IPC misuse, or exploitation of this software is strictly prohibited and may result in legal action under applicable international cybersecurity and computer fraud laws.</p>
+        <p class="actions"><a class="btn" href="../../index.html">Go to the home page</a><a class="btn quiet" href="https://github.com/Shrey113/" target="_blank" rel="noopener">Contact the administrator</a></p>
     </main>
 
+    <footer>
+            <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+            <nav aria-label="More"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Documentation</a><a href="../../pages/Developers_pages/changelog.html">Changelog</a><a href="../../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../../pages/support.html">Support</a><a href="../../security/transparency_model.html">Transparency</a><a href="../../pages/security_pages/app_terms.html">Terms</a></nav>
+        </footer>
     <script>
-        // TRACE ID generator with typing effect
-        const chars = 'ABCDEF0123456789';
-        function generateTraceId() {
-            let result = 'TRC-';
-            for (let i = 0; i < 8; i++) {
-                result += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            return result;
-        }
-
-        setInterval(() => {
-            const el = document.getElementById('session-hash');
-            if (el) {
-                const newId = generateTraceId();
-                el.classList.add('updating');
-                setTimeout(() => {
-                    el.innerText = newId;
-                    el.classList.remove('updating');
-                }, 150);
-            }
-        }, 2500);
-
-        // URL Parameter Parsing
-        window.addEventListener('DOMContentLoaded', () => {
-            const urlParams = new URLSearchParams(window.location.search);
-            const attemptArg = urlParams.get('attempt');
-
-            if (attemptArg) {
-                const warningEl = document.getElementById('dynamic-warning');
-                // Sanitize input to prevent XSS (basic)
-                const safeAttempt = attemptArg.replace(/[<>]/g, '');
-                warningEl.innerHTML = `Invalid Access Attempt detected for <br><strong style="color: white;">${safeAttempt}</strong>`;
-                warningEl.style.display = 'block';
-            }
-        });
-
-        // Particle animation enhancement
-        document.querySelectorAll('.particle').forEach((particle, index) => {
-            particle.style.setProperty('--delay', `${index * 0.5}s`);
-            particle.style.setProperty('--duration', `${15 + Math.random() * 10}s`);
-            particle.style.setProperty('--x-start', `${Math.random() * 100}%`);
-            particle.style.setProperty('--y-start', `${Math.random() * 100}%`);
-        });
+        // The app opens this page with ?attempt=... and the name of what was opened
+        const attempt = new URLSearchParams(location.search).get('attempt'), box = document.getElementById('dynamic-warning');
+        if (attempt) { box.textContent = 'Invalid access attempt detected for ' + attempt; box.hidden = false; }
     </script>
 </body>
-
 </html>
