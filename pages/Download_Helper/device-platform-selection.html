@@ -4,58 +4,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Choose Your Computer OS - ADB Device Manager</title>
+    <title>ADB Device Manager: choose your computer</title>
     <meta name="description" content="Select your computer's operating system">
-    <link rel="stylesheet" href="../head.css">
-    <link rel="stylesheet" href="interface-core.css">
+    <meta name="theme-color" content="#0e1819">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../../site/theme.js"></script>
+    <link rel="stylesheet" href="../../site/theme.css">
+    <link rel="stylesheet" href="../../site/home.css">
+    <link rel="stylesheet" href="../../site/docs.css">
 </head>
 
-<body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-container">
-            <div class="logo">
-                <picture>
-                    <source srcset="../../images/app_webp_50.webp" type="image/webp">
-                    <img src="../../images/app_webp_100.webp" class="logo-icon" alt="ADB Device Manager" width="49"
-                        height="49" loading="lazy">
-                </picture>
-                <span class="logo-text">ADB Device Manager</span>
-            </div>
-
-            <nav class="nav">
-                <a href="../../index.html" class="nav-link">Home</a>
-                <a href="../features.html" class="nav-link">Features</a>
-                <a href="../../docs/Docs.html" class="nav-link">Docs</a>
-                <a href="../support.html" class="nav-link">Support</a>
-            </nav>
-        </div>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../../index.html"><img src="../../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Docs</a><a href="../../pages/support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../../index.html#download">Download</a>
     </header>
 
-    <div class="page-container">
-        <div class="content-wrapper">
-            <h1 class="page-title">Choose Your Computer OS</h1>
+    <main class="wide top choose" id="main">
+        <h1>Choose your computer</h1>
+        <div class="picks"><div class="platform-card pick" data-platform="windows" onclick="selectPlatform('windows')"><img src="Img/ic_windows.png" alt="" width="40" height="40"><strong>Windows</strong></div><div class="platform-card pick" data-platform="linux" onclick="selectPlatform('linux')"><img src="Img/ic_linux.png" alt="" width="40" height="40"><strong>Linux</strong></div><div class="platform-card pick" data-platform="macos" onclick="selectPlatform('macos')"><img src="Img/ic_mac.png" alt="" width="40" height="40"><strong>macOS</strong></div></div>
+    </main>
 
-            <div class="card-container">
-                <div class="platform-card" data-platform="windows" onclick="selectPlatform('windows')">
-                    <img src="Img/ic_windows.png" alt="Windows" class="platform-icon">
-                    <span class="platform-name">Windows</span>
-                </div>
-
-                <div class="platform-card" data-platform="linux" onclick="selectPlatform('linux')">
-                    <img src="Img/ic_linux.png" alt="Linux" class="platform-icon">
-                    <span class="platform-name">Linux</span>
-                </div>
-
-                <div class="platform-card" data-platform="macos" onclick="selectPlatform('macos')">
-                    <img src="Img/ic_mac.png" alt="macOS" class="platform-icon">
-                    <span class="platform-name">macOS</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
+    <footer>
+            <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+            <nav aria-label="More"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Documentation</a><a href="../../pages/Developers_pages/changelog.html">Changelog</a><a href="../../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../../pages/support.html">Support</a><a href="../../security/transparency_model.html">Transparency</a><a href="../../pages/security_pages/app_terms.html">Terms</a></nav>
+        </footer>
     <script src="interaction-controller.js"></script>
 </body>
-
 </html>

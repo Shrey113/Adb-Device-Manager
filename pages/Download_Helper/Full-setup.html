@@ -4,85 +4,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Windows Installation Guide - ADB Device Manager</title>
+    <title>ADB Device Manager: Windows installation, step by step</title>
     <meta name="description" content="Step-by-step installation guide for ADB Device Manager on Windows">
-    <link rel="stylesheet" href="../head.css">
-    <link rel="stylesheet" href="interface-core.css">
-    <link rel="stylesheet" href="Full-setup.css">
+    <meta name="theme-color" content="#0e1819">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../../site/theme.js"></script>
+    <link rel="stylesheet" href="../../site/theme.css">
+    <link rel="stylesheet" href="../../site/home.css">
+    <link rel="stylesheet" href="../../site/docs.css">
 </head>
 
-<body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-container">
-            <div class="logo">
-                <picture>
-                    <source srcset="../../images/app_webp_50.webp" type="image/webp">
-                    <img src="../../images/app_webp_100.webp" class="logo-icon" alt="ADB Device Manager" width="49"
-                        height="49" loading="lazy">
-                </picture>
-                <span class="logo-text">ADB Device Manager</span>
-            </div>
-
-            <nav class="nav">
-                <a href="../../index.html" class="nav-link">Home</a>
-                <a href="../features.html" class="nav-link">Features</a>
-                <a href="../../docs/Docs.html" class="nav-link">Docs</a>
-                <a href="../support.html" class="nav-link">Support</a>
-            </nav>
-        </div>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../../index.html"><img src="../../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Docs</a><a href="../../pages/support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../../index.html#download">Download</a>
     </header>
 
-    <div class="page-container" style="padding: 0px;padding-top: 60px;">
-        <div class="content-wrapper">
-            <!-- Wizard Card -->
-            <div class="wizard-container">
-                <div class="wizard-header">
-                    <div style="display: flex; align-items: center; gap: 16px;">
-                        <button class="back-button" onclick="history.back()"
-                            style="position: static; transform: none; margin-bottom: 0; padding: 8px 12px; font-size: 14px; border: none; background: #f3f4f6; color: #4b5563;">
-                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
-                                style="width: 16px; height: 16px;">
-                                <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                            Back
-                        </button>
-                        <h2 class="step-title" id="flow-title" style="font-size: 20px; color: #1a1a1a; margin: 0;">
-                            Windows Installation Guide</h2>
-                    </div>
-                    <span class="step-indicator" id="step-count">Step 1 of 8</span>
-                </div>
-
-                <div class="step-content">
-                    <div class="step-info">
-                        <h1 class="step-title" id="step-title">Downloading Installer...</h1>
-                        <p class="step-description" id="step-desc">Please wait while we prepare the instructions.</p>
-
-                        <div id="action-container">
-                            <!-- Helper buttons will be injected here -->
-                        </div>
-                    </div>
-
-                    <div class="step-image-container">
-                        <img src="" alt="Step Preview" class="step-image" id="step-img">
-                    </div>
-                </div>
-
-                <div class="wizard-footer">
-                    <button class="nav-btn btn-prev" id="btn-prev" onclick="prevStep()" disabled>Previous</button>
-                    <button class="nav-btn btn-next" id="btn-next" onclick="nextStep()">Next Step</button>
-                </div>
-            </div>
+    <main class="wide top wizard" id="main">
+        <div class="wizard-top"><button class="btn quiet small" type="button" onclick="history.back()">Back</button><h2 id="flow-title">Windows installation guide</h2><span id="step-count">Step 1 of 8</span></div>
+        <div class="wizard-step">
+            <div aria-live="polite"><h1 id="step-title">Download ADB Device Manager for Windows</h1><p id="step-desc"></p><div id="action-container"></div></div>
+            <div class="wizard-image"><img src="windows_steps/win_step_1.png" alt="" id="step-img"></div>
         </div>
-    </div>
+        <div class="actions"><button class="btn quiet" type="button" id="btn-prev" onclick="prevStep()" disabled>Previous</button><button class="btn" type="button" id="btn-next" onclick="nextStep()">Next step</button></div>
+    </main>
 
-    <!-- Data & Logic -->
+    <footer>
+            <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+            <nav aria-label="More"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Documentation</a><a href="../../pages/Developers_pages/changelog.html">Changelog</a><a href="../../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../../pages/support.html">Support</a><a href="../../security/transparency_model.html">Transparency</a><a href="../../pages/security_pages/app_terms.html">Terms</a></nav>
+        </footer>
     <script>
         // Sample Data embedded directly
         const windows_data = {
             "platform": "windows",
-            "flow_title": "Windows Installation Guide",
+            "flow_title": "Windows installation guide",
             "flow_description": "Follow the steps below to install and launch ADB Device Manager on your Windows PC.",
             "steps": [
                 {
@@ -91,7 +52,7 @@
                     "description": "Download the setup of ADB Device Manager for Windows from the GitHub releases page.",
                     "download_button": true,
                     "download": {
-                        "label": "Download Setup (.exe)",
+                        "label": "Download setup (.exe)",
                         "type": "direct_latest_from_github",
                         "base_url": "https://github.com/Shrey113/Adb-Device-Manager/releases/latest/download/ADB-Device-Manager-Setup.exe",
                         "file_name": "ADB-Device-Manager-Setup.exe",
@@ -101,35 +62,35 @@
                 },
                 {
                     "id": "win_step_2",
-                    "title": "Open the Downloaded File",
+                    "title": "Open the downloaded file",
                     "description": "Find the downloaded file ADB-Device-Manager-Setup.exe and open it with a double click.",
                     "download_button": false,
                     "image": "windows_steps/win_step_2.png"
                 },
                 {
                     "id": "win_step_3",
-                    "title": "Click 'More Info' on Windows SmartScreen",
+                    "title": "Click 'More info' on Windows SmartScreen",
                     "description": "If Windows displays a SmartScreen warning, click on 'More info' to proceed with running the installer.",
                     "download_button": false,
                     "image": "windows_steps/win_step_3.png"
                 },
                 {
                     "id": "win_step_4",
-                    "title": "Click 'Run Anyway'",
+                    "title": "Click 'Run anyway'",
                     "description": "After expanding the SmartScreen details, click 'Run anyway' to continue launching the installer.",
                     "download_button": false,
                     "image": "windows_steps/win_step_4.png"
                 },
                 {
                     "id": "win_step_5",
-                    "title": "Allow Administrator Permission",
+                    "title": "Allow administrator permission",
                     "description": "When prompted by User Account Control (UAC), click 'Yes' to grant administrator permissions and continue installation.",
                     "download_button": false,
                     "image": "windows_steps/win_step_5.png"
                 },
                 {
                     "id": "win_step_6",
-                    "title": "Choose Installation Options",
+                    "title": "Choose installation options",
                     "description": "Click 'Next', optionally check 'Create a desktop shortcut', and continue by clicking 'Next' again.",
                     "download_button": false,
                     "image": "windows_steps/win_step_6.png"
@@ -143,7 +104,7 @@
                 },
                 {
                     "id": "win_step_8",
-                    "title": "Finish and Launch the Application",
+                    "title": "Finish and launch the application",
                     "description": "After installation completes, click 'Finish' to launch ADB Device Manager. The application will now open and be ready to use.",
                     "download_button": false,
                     "image": "windows_steps/win_step_8.png"
@@ -191,15 +152,11 @@
             elActionContainer.innerHTML = ''; // Clear previous
             if (step.download_button && step.download) {
                 const btn = document.createElement('a');
-                btn.className = 'download-btn';
+                btn.className = 'btn';
                 btn.href = step.download.base_url; // Direct link for now, logic below
                 btn.target = '_blank';
-                btn.innerHTML = `
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    ${step.download.label}
-                `;
+                btn.rel = 'noopener';
+                btn.textContent = step.download.label;
                 elActionContainer.appendChild(btn);
             }
 
@@ -207,10 +164,10 @@
             btnPrev.disabled = index === 0;
 
             if (index === totalSteps - 1) {
-                btnNext.textContent = 'Finish Setup';
+                btnNext.textContent = 'Finish';
                 btnNext.classList.add('finish');
             } else {
-                btnNext.textContent = 'Next Step';
+                btnNext.textContent = 'Next step';
                 btnNext.classList.remove('finish');
             }
         }
@@ -222,7 +179,6 @@
                 renderStep(currentStepIndex);
             } else {
                 // Finish action
-                alert("Setup Complete! You can now use ADB Device Manager.");
                 window.location.href = '../../index.html'; // Go home or wherever
             }
         }
@@ -245,5 +201,4 @@
 
     </script>
 </body>
-
 </html>
