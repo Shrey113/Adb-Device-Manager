@@ -7,106 +7,74 @@
     <meta name="description"
         content="How to install ADB Device Manager on Windows, Linux and macOS, connect an Android phone and install the companion app.">
     <meta name="author" content="Shrey113">
-    <meta name="theme-color" content="#2563eb">
     <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
+    <title>Installation guide: ADB Device Manager</title>
+    <meta name="theme-color" content="#0e1819">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="installation.css">
-    <title>Installation guide: ADB Device Manager</title>
-    <script>
-        // Set theme as early as possible to prevent flashing
-        (function () {
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            } else {
-                document.documentElement.removeAttribute('data-theme');
-            }
-        })();
-    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../site/theme.js"></script>
+    <link rel="stylesheet" href="../site/theme.css">
+    <link rel="stylesheet" href="../site/home.css">
+    <link rel="stylesheet" href="../site/docs.css">
 </head>
 
-<body>
-    <header class="header">
-        <div class="header-content">
-            <a href="../index.html" class="logo">
-                <img src="https://cdn.jsdelivr.net/gh/shrey113/Adb-Device-Manager@latest/images/app_webp_50.webp"
-                    class="logo-icon" alt="ADB Device Manager" width="32" height="32">
-                <span>ADB Device Manager</span>
-            </a>
-            <nav class="nav">
-                <a href="../pages/features.html" class="nav-link">Features</a>
-                <a href="Docs.html" class="nav-link">Docs</a>
-                <a href="../pages/support.html" class="nav-link">Support</a>
-                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme" title="Toggle Theme">
-                    <i data-lucide="sun" class="sun-icon"></i>
-                    <i data-lucide="moon" class="moon-icon"></i>
-                </button>
-            </nav>
-        </div>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../index.html"><img src="../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../pages/features.html">Features</a><a href="../docs/Docs.html" aria-current="page">Docs</a><a href="../pages/support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../index.html#download">Download</a>
     </header>
 
-    <main class="main-container">
+    <main class="text guide" id="main">
         <section class="hero">
-            <h1 class="hero-title">Installation Guide</h1>
+            <h1 class="hero-title">Installation guide</h1>
             <p class="hero-subtitle">Choose your system to see how to install the app and connect your phone.</p>
         </section>
 
         <!-- Platform Selector Grid -->
         <div class="platform-selector">
-            <button class="platform-card active" data-platform="windows" id="btn-windows">
+            <button type="button" class="platform-card active" aria-pressed="true" data-platform="windows" id="btn-windows">
                 <img src="../images/OS/windows.png" alt="Windows" class="platform-icon">
                 <div class="platform-info">
                     <span class="platform-name">Windows</span>
-                    <span class="platform-status">Desktop App</span>
+                    <span class="platform-status">Desktop app</span>
                 </div>
             </button>
-            <button class="platform-card" data-platform="android" id="btn-android">
+            <button type="button" class="platform-card" aria-pressed="false" data-platform="android" id="btn-android">
                 <img src="../images/OS/android.png" alt="Android" class="platform-icon">
                 <div class="platform-info">
                     <span class="platform-name">Android</span>
-                    <span class="platform-status">Companion App</span>
+                    <span class="platform-status">Companion app</span>
                 </div>
             </button>
-            <button class="platform-card" data-platform="linux" id="btn-linux">
+            <button type="button" class="platform-card" aria-pressed="false" data-platform="linux" id="btn-linux">
                 <img src="../images/OS/linux.png" alt="Linux" class="platform-icon">
                 <div class="platform-info">
                     <span class="platform-name">Linux</span>
                     <span class="platform-status">deb and tar.gz</span>
                 </div>
             </button>
-            <button class="platform-card" data-platform="mac" id="btn-mac">
+            <button type="button" class="platform-card" aria-pressed="false" data-platform="mac" id="btn-mac">
                 <img src="../images/OS/mac.png" alt="macOS" class="platform-icon">
                 <div class="platform-info">
                     <span class="platform-name">macOS</span>
-                    <span class="platform-status">Desktop App</span>
+                    <span class="platform-status">Desktop app</span>
                 </div>
             </button>
         </div>
 
         <!-- ==================== WINDOWS PANEL ==================== -->
         <div id="panel-windows" class="platform-panel active">
-            <div class="summary-badges">
-                <div class="summary-badge-item">
-                    <i data-lucide="monitor"></i>
-                    <span>Windows 10 / 11</span>
-                </div>
-                <div class="summary-badge-item">
-                    <i data-lucide="package"></i>
-                    <span>Setup or portable</span>
-                </div>
-                <div class="summary-badge-item">
-                    <i data-lucide="cable"></i>
-                    <span>USB &amp; Wi-Fi</span>
-                </div>
-            </div>
+            <ul class="chips-text"><li>Windows 10 / 11</li><li>Setup or portable</li><li>USB &amp; Wi-Fi</li></ul>
 
             <!-- Page Summary Block -->
             <div class="page-summary-block">
                 <div class="summary-index">
-                    <h4>On this page</h4>
+                    <h2>On this page</h2>
                     <ul>
                         <li><a href="#win-reqs">Requirements</a></li>
                         <li><a href="#win-install">Install</a></li>
@@ -129,21 +97,18 @@
                 <div class="section-content">
                     <ul class="clean-list">
                         <li>
-                            <i data-lucide="cpu"></i>
                             <div>
                                 <strong>System</strong>
                                 <span>Windows 10 or Windows 11, 64-bit</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="app-window"></i>
                             <div>
                                 <strong>For Hyper-V Android (2.1)</strong>
                                 <span>Windows 11 with virtualization turned on in the BIOS, and free disk space for the Android image of about 1.5 to 1.8 GB plus your apps</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="usb"></i>
                             <div>
                                 <strong>Connection</strong>
                                 <span>A USB cable that carries data, or a Wi-Fi network that the phone and the PC share</span>
@@ -152,7 +117,6 @@
                     </ul>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="win-install" class="section">
                 <div class="section-header">
@@ -162,21 +126,18 @@
                 <div class="section-content">
                     <ul class="clean-list font-spaced">
                         <li>
-                            <i data-lucide="download"></i>
                             <div>
                                 <strong>Step 1: Download</strong>
                                 <span>Get <code>ADB-Device-Manager-Setup.exe</code> from the <a href="../pages/download/windows_download.html" class="text-link">Windows download page</a> or the <a href="https://github.com/Shrey113/Adb-Device-Manager/releases" target="_blank" class="text-link">Releases page</a>.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="play-circle"></i>
                             <div>
                                 <strong>Step 2: Run the setup</strong>
                                 <span>Open the file and follow the steps. The setup asks for administrator rights. It is not signed with a paid certificate, so Windows SmartScreen may show a warning. Choose "More info" and then "Run anyway" if you downloaded the file from the pages above.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="shield-alert"></i>
                             <div>
                                 <strong>Step 3: Allow the firewall</strong>
                                 <span>When Windows asks, allow ADB Device Manager on private networks. The companion app on your phone needs this to reach the PC over Wi-Fi.</span>
@@ -184,12 +145,10 @@
                         </li>
                     </ul>
                     <div class="clean-note">
-                        <i data-lucide="info"></i>
                         <span>Without installing: download <code>ADB_Device_Manager_Windows_Portable.zip</code>, unpack all of it into a folder and start <code>adb_devices.exe</code>.</span>
                     </div>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="win-connect" class="section">
                 <div class="section-header">
@@ -199,21 +158,18 @@
                 <div class="section-content">
                     <ul class="clean-list font-spaced">
                         <li>
-                            <i data-lucide="smartphone"></i>
                             <div>
                                 <strong>Step 1: Turn on USB debugging</strong>
                                 <span>See the <a href="#btn-android" class="text-link js-tab-switch" data-target="android">Android tab</a> for the steps on the phone.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="cable"></i>
                             <div>
                                 <strong>Step 2: Add the device</strong>
                                 <span>Connect the cable, or add the phone in the app with a QR code, a pairing code or its IP address.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="package-check"></i>
                             <div>
                                 <strong>Step 3: Companion app</strong>
                                 <span>Let the desktop app install the companion app if you want notifications, media control and calls. ADB comes with the desktop app, so you do not install it yourself.</span>
@@ -222,7 +178,6 @@
                     </ul>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="win-hyperv" class="section">
                 <div class="section-header">
@@ -233,21 +188,18 @@
                     <p>Runs Android on Windows 11 without a phone. Open the page for your own Android in the app and follow its three steps:</p>
                     <ul class="clean-list font-spaced">
                         <li>
-                            <i data-lucide="list-checks"></i>
                             <div>
                                 <strong>Step 1: Check Windows</strong>
                                 <span>The app checks your PC and turns on what is missing. If it turned on a Windows feature, restart the PC once before you go on.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="wrench"></i>
                             <div>
                                 <strong>Step 2: Install the tools</strong>
                                 <span>The app installs a small set of tools that starts Android.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="download"></i>
                             <div>
                                 <strong>Step 3: Download Android</strong>
                                 <span>Choose Android 16 or Android 17. Between 90% and 99% the download may look stuck for a few minutes while the files are put in place.</span>
@@ -256,7 +208,6 @@
                     </ul>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="win-drivers" class="section">
                 <div class="section-header">
@@ -269,30 +220,27 @@
                     <div class="data-list-grid">
                         <div class="data-item">
                             <div class="data-item-header">
-                                <i data-lucide="external-link"></i>
                                 <h4>Google USB driver</h4>
                             </div>
                             <p>For Pixel phones and many others</p>
-                            <span class="status-badge"><a href="https://developer.android.com/studio/run/win-usb" target="_blank" rel="noopener"
-                                    class="text-link">Open →</a></span>
+                            <a href="https://developer.android.com/studio/run/win-usb" target="_blank" rel="noopener"
+                                    class="text-link">Open</a>
                         </div>
                         <div class="data-item">
                             <div class="data-item-header">
-                                <i data-lucide="external-link"></i>
                                 <h4>Samsung USB driver</h4>
                             </div>
                             <p>For Samsung Galaxy phones and tablets</p>
-                            <span class="status-badge"><a href="https://developer.samsung.com/android-usb-driver" target="_blank" rel="noopener"
-                                    class="text-link">Open →</a></span>
+                            <a href="https://developer.samsung.com/android-usb-driver" target="_blank" rel="noopener"
+                                    class="text-link">Open</a>
                         </div>
                         <div class="data-item">
                             <div class="data-item-header">
-                                <i data-lucide="external-link"></i>
                                 <h4>Other brands</h4>
                             </div>
                             <p>A list from Google with the driver pages of the brands</p>
-                            <span class="status-badge"><a href="https://developer.android.com/studio/run/oem-usb" target="_blank" rel="noopener"
-                                    class="text-link">Open →</a></span>
+                            <a href="https://developer.android.com/studio/run/oem-usb" target="_blank" rel="noopener"
+                                    class="text-link">Open</a>
                         </div>
                     </div>
                 </div>
@@ -301,25 +249,12 @@
 
         <!-- ==================== ANDROID PANEL ==================== -->
         <div id="panel-android" class="platform-panel">
-            <div class="summary-badges">
-                <div class="summary-badge-item">
-                    <i data-lucide="smartphone"></i>
-                    <span>Android 8.0 or newer</span>
-                </div>
-                <div class="summary-badge-item">
-                    <i data-lucide="package"></i>
-                    <span>Installed by the desktop app</span>
-                </div>
-                <div class="summary-badge-item">
-                    <i data-lucide="key-round"></i>
-                    <span>No sign-in needed</span>
-                </div>
-            </div>
+            <ul class="chips-text"><li>Android 8.0 or newer</li><li>Installed by the desktop app</li><li>No sign-in needed</li></ul>
 
             <!-- Page Summary Block -->
             <div class="page-summary-block">
                 <div class="summary-index">
-                    <h4>On this page</h4>
+                    <h2>On this page</h2>
                     <ul>
                         <li><a href="#android-reqs">Requirements</a></li>
                         <li><a href="#android-usb">Turn on USB debugging</a></li>
@@ -342,21 +277,18 @@
                 <div class="section-content">
                     <ul class="clean-list">
                         <li>
-                            <i data-lucide="smartphone"></i>
                             <div>
                                 <strong>Companion app</strong>
                                 <span>Android 8.0 or newer. The first start needs the internet once</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="monitor-play"></i>
                             <div>
                                 <strong>Tools over ADB</strong>
                                 <span>Android 5.0 for the screen, 10 for apps in windows, 11 for sound and wireless debugging, 12 for the camera</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="info"></i>
                             <div>
                                 <strong>Do I need the companion app?</strong>
                                 <span>Not for the screen, sound, input, files, camera and apps. You need it for notifications, media control, incoming calls and Android Streaming.</span>
@@ -365,7 +297,6 @@
                     </ul>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="android-usb" class="section">
                 <div class="section-header">
@@ -375,21 +306,18 @@
                 <div class="section-content">
                     <ul class="clean-list font-spaced">
                         <li>
-                            <i data-lucide="toggle-right"></i>
                             <div>
                                 <strong>Step 1: Developer options</strong>
                                 <span>Open Settings, About phone, and tap the build number 7 times.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="toggle-right"></i>
                             <div>
                                 <strong>Step 2: USB debugging</strong>
                                 <span>Open the developer options, often under Settings, System, and turn on USB debugging.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="cable"></i>
                             <div>
                                 <strong>Step 3: Allow the PC</strong>
                                 <span>Connect the cable, unlock the phone and allow USB debugging. Check "Always allow from this computer" so that Android does not ask again.</span>
@@ -397,12 +325,10 @@
                         </li>
                     </ul>
                     <div class="clean-note">
-                        <i data-lucide="info"></i>
                         <span>On Xiaomi, Redmi and POCO phones also turn on "USB debugging (Security settings)". Some Oppo, Realme and OnePlus phones have "Disable permission monitoring" instead. Without it the PC keyboard and mouse may not work.</span>
                     </div>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="android-wireless" class="section">
                 <div class="section-header">
@@ -413,14 +339,12 @@
                     <p>This works from Android 11. The phone and the PC must be on the same Wi-Fi.</p>
                     <ul class="clean-list font-spaced">
                         <li>
-                            <i data-lucide="wifi"></i>
                             <div>
                                 <strong>Step 1: Wireless debugging</strong>
                                 <span>Turn on Wireless debugging in the developer options and tap its name to open it.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="qr-code"></i>
                             <div>
                                 <strong>Step 2: Pair</strong>
                                 <span>Choose "Pair device with QR code" and scan the code that the desktop app shows, or use the pairing code.</span>
@@ -429,7 +353,6 @@
                     </ul>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="android-install-steps" class="section">
                 <div class="section-header">
@@ -439,21 +362,18 @@
                 <div class="section-content">
                     <ul class="clean-list font-spaced">
                         <li>
-                            <i data-lucide="monitor-smartphone"></i>
                             <div>
                                 <strong>Step 1: Connect with ADB</strong>
                                 <span>Connect the phone to the desktop app with a cable or wireless debugging.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="package-check"></i>
                             <div>
                                 <strong>Step 2: Install from the PC</strong>
                                 <span>The desktop app offers to install the companion app. You can also install or reinstall it later in the Companion App Manager.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="shield-check"></i>
                             <div>
                                 <strong>Step 3: Allow what you need</strong>
                                 <span>Open the companion app and allow the permissions for the features you want. On Android 14 or newer you may first have to choose "Allow restricted settings" in the app info.</span>
@@ -461,12 +381,10 @@
                         </li>
                     </ul>
                     <div class="clean-note">
-                        <i data-lucide="info"></i>
                         <span>Both apps must have the same version, so there is no separate download for the current version. To install without ADB, copy <code>ADB_Device_Manager_ADB_Client.apk</code> from the folder <code>All helper\_server_apk</code> of the desktop app to your phone and open it there.</span>
                     </div>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="android-bg" class="section">
                 <div class="section-header">
@@ -479,28 +397,24 @@
                     <div class="data-list-grid">
                         <div class="data-item">
                             <div class="data-item-header">
-                                <i data-lucide="battery-warning"></i>
                                 <h4>Samsung</h4>
                             </div>
                             <p>Settings, Battery, Background usage limits: add the companion app to "Never sleeping apps".</p>
                         </div>
                         <div class="data-item">
                             <div class="data-item-header">
-                                <i data-lucide="battery-warning"></i>
                                 <h4>Xiaomi, Redmi, POCO</h4>
                             </div>
                             <p>Settings, Apps, Manage apps, ADB Device Manager: set the battery saver to "No restrictions" and turn on autostart.</p>
                         </div>
                         <div class="data-item">
                             <div class="data-item-header">
-                                <i data-lucide="battery-warning"></i>
                                 <h4>Oppo, Realme, OnePlus, Vivo</h4>
                             </div>
                             <p>Settings, Apps, ADB Device Manager, Battery: allow background activity and auto launch.</p>
                         </div>
                         <div class="data-item">
                             <div class="data-item-header">
-                                <i data-lucide="battery-charging"></i>
                                 <h4>Google Pixel and others</h4>
                             </div>
                             <p>Settings, Apps, ADB Device Manager, App battery usage: choose "Unrestricted" if the connection drops.</p>
@@ -512,25 +426,12 @@
 
         <!-- ==================== LINUX PANEL ==================== -->
         <div id="panel-linux" class="platform-panel">
-            <div class="summary-badges">
-                <div class="summary-badge-item">
-                    <i data-lucide="terminal"></i>
-                    <span>Ubuntu / Debian / Fedora</span>
-                </div>
-                <div class="summary-badge-item">
-                    <i data-lucide="package"></i>
-                    <span>.deb, .tar.gz, .zip</span>
-                </div>
-                <div class="summary-badge-item">
-                    <i data-lucide="cpu"></i>
-                    <span>64-bit (x86_64)</span>
-                </div>
-            </div>
+            <ul class="chips-text"><li>Ubuntu / Debian / Fedora</li><li>.deb, .tar.gz, .zip</li><li>64-bit (x86_64)</li></ul>
 
             <!-- Page Summary Block -->
             <div class="page-summary-block">
                 <div class="summary-index">
-                    <h4>On this page</h4>
+                    <h2>On this page</h2>
                     <ul>
                         <li><a href="#linux-reqs">Requirements</a></li>
                         <li><a href="#linux-steps">Ubuntu and Debian</a></li>
@@ -553,21 +454,18 @@
                 <div class="section-content">
                     <ul class="clean-list">
                         <li>
-                            <i data-lucide="terminal"></i>
                             <div>
                                 <strong>System</strong>
                                 <span>64-bit Linux with glibc 2.35 or newer, like Ubuntu 22.04, Debian 12, a current Fedora or openSUSE</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="keyboard"></i>
                             <div>
                                 <strong>Desktop</strong>
                                 <span>X11 or Wayland. On Wayland the hotkeys work only while the app window is in front, and some panels on the desktop are missing.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="check"></i>
                             <div>
                                 <strong>ADB</strong>
                                 <span>Comes with the app, so you do not have to install it</span>
@@ -576,7 +474,6 @@
                     </ul>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="linux-steps" class="section">
                 <div class="section-header">
@@ -586,27 +483,22 @@
                 <div class="section-content">
                     <ul class="clean-list font-spaced">
                         <li>
-                            <i data-lucide="download"></i>
                             <div>
                                 <strong>Step 1: Download</strong>
                                 <span>Get <code>ADB_Device_Manager_Linux.deb</code> from the <a href="../pages/download/linux_download.html" class="text-link">Linux download page</a>.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="terminal"></i>
                             <div>
                                 <strong>Step 2: Install</strong>
                                 <span>Open a terminal in the download folder. The command also installs the system libraries the app needs:</span>
                                 <div class="code-block-wrapper">
                                     <pre class="code-box"><code>sudo apt install ./ADB_Device_Manager_Linux.deb</code></pre>
-                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy command">
-                                        <i data-lucide="copy" class="copy-icon"></i>
-                                    </button>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy command">Copy</button>
                                 </div>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="play"></i>
                             <div>
                                 <strong>Step 3: Start</strong>
                                 <span>Open ADB Device Manager from your app menu.</span>
@@ -615,7 +507,6 @@
                     </ul>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="linux-tar" class="section">
                 <div class="section-header">
@@ -625,50 +516,40 @@
                 <div class="section-content">
                     <ul class="clean-list font-spaced">
                         <li>
-                            <i data-lucide="download"></i>
                             <div>
                                 <strong>Step 1: Download and unpack</strong>
                                 <span>Get <code>ADB_Device_Manager_Linux_Tarball.tar.gz</code> and unpack it:</span>
                                 <div class="code-block-wrapper">
                                     <pre class="code-box"><code>tar -xzf ADB_Device_Manager_Linux_Tarball.tar.gz
 cd adb_device_manager</code></pre>
-                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy command">
-                                        <i data-lucide="copy" class="copy-icon"></i>
-                                    </button>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy command">Copy</button>
                                 </div>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="terminal"></i>
                             <div>
                                 <strong>Step 2: Install</strong>
                                 <span>The script lists the system libraries it needs, asks before it starts and puts the app in your app menu:</span>
                                 <div class="code-block-wrapper">
                                     <pre class="code-box"><code>./install.sh</code></pre>
-                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy command">
-                                        <i data-lucide="copy" class="copy-icon"></i>
-                                    </button>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy command">Copy</button>
                                 </div>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="play"></i>
                             <div>
                                 <strong>Or run it without installing</strong>
                                 <span>Start it from the folder. With <code>--check</code> it lists the system libraries that are missing.</span>
                                 <div class="code-block-wrapper">
                                     <pre class="code-box"><code>./run_adb_devices.sh --check
 ./run_adb_devices.sh</code></pre>
-                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy command">
-                                        <i data-lucide="copy" class="copy-icon"></i>
-                                    </button>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy command">Copy</button>
                                 </div>
                             </div>
                         </li>
                     </ul>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="linux-udev" class="section">
                 <div class="section-header">
@@ -679,39 +560,31 @@ cd adb_device_manager</code></pre>
                     <p>Linux needs rules that let normal users talk to Android phones over USB. Your distribution has a package for them.</p>
                     <ul class="clean-list font-spaced">
                         <li>
-                            <i data-lucide="shield"></i>
                             <div>
                                 <strong>Ubuntu and Debian</strong>
                                 <span>Install the rules:</span>
                                 <div class="code-block-wrapper">
                                     <pre class="code-box"><code>sudo apt install android-sdk-platform-tools-common</code></pre>
-                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy command">
-                                        <i data-lucide="copy" class="copy-icon"></i>
-                                    </button>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy command">Copy</button>
                                 </div>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="shield"></i>
                             <div>
                                 <strong>Fedora</strong>
                                 <span>Install the package that has the rules:</span>
                                 <div class="code-block-wrapper">
                                     <pre class="code-box"><code>sudo dnf install android-tools</code></pre>
-                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy command">
-                                        <i data-lucide="copy" class="copy-icon"></i>
-                                    </button>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy command">Copy</button>
                                 </div>
                             </div>
                         </li>
                     </ul>
                     <div class="clean-note">
-                        <i data-lucide="info"></i>
                         <span>Unplug the phone and connect it again after this. Wireless debugging works without these rules.</span>
                     </div>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="linux-remove" class="section">
                 <div class="section-header">
@@ -721,22 +594,18 @@ cd adb_device_manager</code></pre>
                 <div class="section-content">
                     <ul class="clean-list font-spaced">
                         <li>
-                            <i data-lucide="trash-2"></i>
                             <div>
                                 <strong>Ubuntu and Debian</strong>
                                 <span>Remove ADB Device Manager in your software center or with apt.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="trash-2"></i>
                             <div>
                                 <strong>Installed with the script</strong>
                                 <span>Run this in the unpacked folder:</span>
                                 <div class="code-block-wrapper">
                                     <pre class="code-box"><code>./install.sh --uninstall</code></pre>
-                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy command">
-                                        <i data-lucide="copy" class="copy-icon"></i>
-                                    </button>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy command">Copy</button>
                                 </div>
                             </div>
                         </li>
@@ -747,25 +616,12 @@ cd adb_device_manager</code></pre>
 
         <!-- ==================== MACOS PANEL ==================== -->
         <div id="panel-mac" class="platform-panel">
-            <div class="summary-badges">
-                <div class="summary-badge-item">
-                    <i data-lucide="monitor"></i>
-                    <span>macOS 12 or newer</span>
-                </div>
-                <div class="summary-badge-item">
-                    <i data-lucide="package"></i>
-                    <span>.dmg or .zip</span>
-                </div>
-                <div class="summary-badge-item">
-                    <i data-lucide="cpu"></i>
-                    <span>Intel / Apple Silicon</span>
-                </div>
-            </div>
+            <ul class="chips-text"><li>macOS 12 or newer</li><li>.dmg or .zip</li><li>Intel / Apple silicon</li></ul>
 
             <!-- Page Summary Block -->
             <div class="page-summary-block">
                 <div class="summary-index">
-                    <h4>On this page</h4>
+                    <h2>On this page</h2>
                     <ul>
                         <li><a href="#mac-reqs">Requirements</a></li>
                         <li><a href="#mac-install">Install</a></li>
@@ -787,21 +643,18 @@ cd adb_device_manager</code></pre>
                 <div class="section-content">
                     <ul class="clean-list">
                         <li>
-                            <i data-lucide="monitor"></i>
                             <div>
                                 <strong>System</strong>
                                 <span>macOS 12 Monterey or newer</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="cpu"></i>
                             <div>
                                 <strong>Processor</strong>
                                 <span>One download for Intel Macs and Apple Silicon</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="check"></i>
                             <div>
                                 <strong>ADB</strong>
                                 <span>Comes with the app, so you do not have to install it</span>
@@ -810,7 +663,6 @@ cd adb_device_manager</code></pre>
                     </ul>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="mac-install" class="section">
                 <div class="section-header">
@@ -820,14 +672,12 @@ cd adb_device_manager</code></pre>
                 <div class="section-content">
                     <ul class="clean-list font-spaced">
                         <li>
-                            <i data-lucide="download"></i>
                             <div>
                                 <strong>Step 1: Download</strong>
                                 <span>Get <code>ADB_Device_Manager_macOS.dmg</code> from the <a href="../pages/download/mac_download.html" class="text-link">macOS download page</a>.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="folder-input"></i>
                             <div>
                                 <strong>Step 2: Copy the app</strong>
                                 <span>Open the file and drag ADB Device Manager to Applications.</span>
@@ -836,7 +686,6 @@ cd adb_device_manager</code></pre>
                     </ul>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="mac-open" class="section">
                 <div class="section-header">
@@ -847,14 +696,12 @@ cd adb_device_manager</code></pre>
                     <p>The app is not notarized by Apple, so macOS blocks it the first time.</p>
                     <ul class="clean-list font-spaced">
                         <li>
-                            <i data-lucide="play-circle"></i>
                             <div>
                                 <strong>Step 1: Try to open it</strong>
                                 <span>Open ADB Device Manager from Applications and close the warning.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="shield-check"></i>
                             <div>
                                 <strong>Step 2: Allow it</strong>
                                 <span>Open System Settings, Privacy &amp; Security, scroll down and choose "Open Anyway". Do this only if you downloaded the app from our pages.</span>
@@ -863,7 +710,6 @@ cd adb_device_manager</code></pre>
                     </ul>
                 </div>
             </section>
-            <div class="section-divider"></div>
 
             <section id="mac-diff" class="section">
                 <div class="section-header">
@@ -873,21 +719,18 @@ cd adb_device_manager</code></pre>
                 <div class="section-content">
                     <ul class="clean-list">
                         <li>
-                            <i data-lucide="app-window"></i>
                             <div>
                                 <strong>Android on your PC</strong>
                                 <span>Use the Google Android Emulator. Hyper-V Android needs Windows 11.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="layers"></i>
                             <div>
                                 <strong>Panels on the desktop</strong>
                                 <span>Some panels outside the app window are missing, like the volume panel and the screenshot tool.</span>
                             </div>
                         </li>
                         <li>
-                            <i data-lucide="bluetooth"></i>
                             <div>
                                 <strong>Only on Windows</strong>
                                 <span>Android Streaming without ADB, Bluetooth audio and the taskbar player</span>
@@ -899,125 +742,19 @@ cd adb_device_manager</code></pre>
         </div>
     </main>
 
-    <footer class="footer">
-        <!-- Main Footer Content -->
-        <div class="footer-main">
-            <!-- Contact Column -->
-            <div class="footer-contact-section">
-                <h3 class="footer-column-title">Contact</h3>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path
-                                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"
-                                fill="currentColor" />
-                        </svg>
-                        <span>Repository</span>
-                    </a>
-                </div>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager/issues" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
-                            <circle cx="12" cy="12" r="3" fill="currentColor" />
-                        </svg>
-                        <span>Issues</span>
-                    </a>
-                </div>
-                <div class="footer-contact-list">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager/releases" class="footer-contact-item"
-                        target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            <circle cx="7" cy="7" r="1.5" fill="currentColor" />
-                        </svg>
-                        <span>App update</span>
-                    </a>
-                </div>
-            </div>
+    <footer>
+            <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+            <nav aria-label="More"><a href="../pages/features.html">Features</a><a href="../docs/Docs.html">Documentation</a><a href="../pages/Developers_pages/changelog.html">Changelog</a><a href="../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../pages/support.html">Support</a><a href="../security/transparency_model.html">Transparency</a><a href="../pages/security_pages/app_terms.html">Terms</a></nav>
+        </footer>
 
-            <!-- Products Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Products</h3>
-                <div class="footer-links">
-                    <a href="../pages/download/windows_download.html">Windows App</a>
-                    <a href="../pages/download/android_download.html">Android App</a>
-                    <a href="../pages/download/mac_download.html">macOS App</a>
-                    <a href="../pages/download/linux_download.html">Linux App</a>
-                    <a href="../pages/features.html">All Features</a>
-                </div>
-            </div>
-
-            <!-- Resources Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Resources</h3>
-                <div class="footer-links">
-                    <a href="Docs.html">Documentation</a>
-                    <a href="../pages/Developers.html">Developers</a>
-                    <a href="../pages/security_pages/virustotal_reports.html">VirusTotal</a>
-                </div>
-            </div>
-
-            <!-- Security Column -->
-            <div class="footer-column">
-                <h3 class="footer-column-title">Security</h3>
-                <div class="footer-links">
-                    <a href="../security/trust_center.html">Trust Center</a>
-                    <a href="../security/privacy_policy.html">Privacy Policy</a>
-                    <a href="../security/security_model.html">Security Model</a>
-                    <a href="../security/transparency_model.html">Transparency Report</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer Bottom -->
-        <div class="footer-bottom">
-            <p class="footer-copyright">© 2026 <a href="https://github.com/Shrey113">Shrey113</a>. All rights reserved.
-            </p>
-            <div class="footer-bottom-links">
-                <a href="../security/privacy_policy.html">Privacy Policy</a>
-                <a href="../pages/security_pages/app_terms.html">App Terms</a>
-                <a href="../pages/support.html">Support &amp; FAQ</a>
-            </div>
-        </div>
-
-        <!-- Gradient Border -->
-        <div class="footer-gradient-border"></div>
-    </footer>
-
-    <!-- CDN Lucide Icons initialization -->
-    <script src="https://cdn.jsdelivr.net/npm/lucide@0.400.0/dist/umd/lucide.min.js"></script>
     <script>
-        lucide.createIcons();
-
-        // Theme Toggle Click Handler
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        if (themeToggleBtn) {
-            themeToggleBtn.addEventListener('click', () => {
-                const currentTheme = document.documentElement.getAttribute('data-theme');
-                if (currentTheme === 'dark') {
-                    document.documentElement.removeAttribute('data-theme');
-                    localStorage.setItem('theme', 'light');
-                } else {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                    localStorage.setItem('theme', 'dark');
-                }
-            });
-        }
-
         // Copy to Clipboard utility
         function copyCode(button) {
             const wrapper = button.closest('.code-block-wrapper');
             const code = wrapper.querySelector('code').innerText;
             navigator.clipboard.writeText(code).then(() => {
-                const originalHTML = button.innerHTML;
-                button.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" style="width: 14px; height: 14px;"><path d="M20 6 9 17l-5-5"/></svg>`;
-                setTimeout(() => {
-                    button.innerHTML = originalHTML;
-                }, 2000);
+                button.textContent = 'Copied';
+                setTimeout(() => { button.textContent = 'Copy'; }, 2000);
             }).catch(err => {
                 console.error('Failed to copy: ', err);
             });
@@ -1030,7 +767,7 @@ cd adb_device_manager</code></pre>
 
             function switchPlatform(platformId) {
                 // Remove active classes from all cards and panels
-                cards.forEach(c => c.classList.remove('active'));
+                cards.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
                 panels.forEach(p => p.classList.remove('active'));
 
                 // Add active to targeted card and panel
@@ -1039,6 +776,7 @@ cd adb_device_manager</code></pre>
 
                 if (targetCard && targetPanel) {
                     targetCard.classList.add('active');
+                    targetCard.setAttribute('aria-pressed', 'true');
                     targetPanel.classList.add('active');
 
                     // Smooth scroll to panel top on mobile
@@ -1080,5 +818,4 @@ cd adb_device_manager</code></pre>
         });
     </script>
 </body>
-
 </html>
