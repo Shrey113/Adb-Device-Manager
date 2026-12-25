@@ -5,303 +5,38 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Language" content="en" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Developer Documentation — ADB Device Manager</title>
+    <title>ADB Device Manager: developer hub</title>
     <link rel="icon" href="../images/app_png.png">
+    <meta name="theme-color" content="#0e1819">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="Developers.css">
-    <link rel="stylesheet" href="head.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../site/theme.js"></script>
+    <link rel="stylesheet" href="../site/theme.css">
+    <link rel="stylesheet" href="../site/home.css">
+    <link rel="stylesheet" href="../site/docs.css">
 </head>
 
-<body>
-    <div class="page-background"></div>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../index.html"><img src="../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../pages/features.html">Features</a><a href="../docs/Docs.html">Docs</a><a href="../pages/support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../index.html#download">Download</a>
+    </header>
 
-    <div class="docs-container">
-        <!-- Sidebar Navigation -->
-        <!-- Sidebar Removed -->
+    <main id="main">
+        <section class="wide top"><h1>Developer Hub</h1><p class="lead">Architecture analysis and technical reference for ADB Device Manager.</p></section>
+        <section class="wide" id="architecture"><h2>Architecture</h2><p class="intro">The desktop app is written in Flutter and works on Windows, Linux and macOS. It talks with the phone over ADB or with the companion app.</p><ol class="how four"><li><h3>Open app</h3><p>Starts the desktop app and its background services</p></li><li><h3>State &amp; storage</h3><p>Loads settings and known devices from files on the PC</p></li><li><h3>Device connection</h3><p>Finds the phones again, with ADB and with the companion app</p></li><li><h3>Modules</h3><p>Each tool opens its own connection to the phone and shows the data</p></li></ol></section>
+        <section class="wide" id="modules"><h2>Core modules</h2><p class="intro">Explore the detailed technical documentation for each primary functional module of the application.</p><ul class="links"><li><a href="Developers_pages/add_new_device.html"><strong>Add new device</strong><span>USB, wireless debugging with a QR or pairing code, and the companion app.</span></a></li><li><a href="Developers_pages/android_dex.html"><strong>Android Dex</strong><span>A desktop made of phone apps, or Samsung DeX on a virtual screen.</span></a></li><li><a href="Developers_pages/android_desktop.html"><strong>Desktop mode</strong><span>Phone apps in their own windows, each on its own virtual screen.</span></a></li><li><a href="Developers_pages/device_control.html"><strong>Device control</strong><span>Screen mirroring, audio streaming and input control as separate processes.</span></a></li><li><a href="Developers_pages/device_camera.html"><strong>Device camera</strong><span>The phone camera in a window or as a webcam, with scrcpy.</span></a></li><li><a href="Developers_pages/communication.html"><strong>Communication</strong><span>Calls, contacts and SMS over ADB or the companion app.</span></a></li><li><a href="Developers_pages/media_notification.html"><strong>Media &amp; notifications</strong><span>Messages between the phone and the PC for the media player and notifications.</span></a></li></ul></section>
+        <section class="wide" id="system-reference"><h2>System reference</h2><p class="intro">How the parts of the app talk to each other.</p><ul class="links"><li><a href="Developers_pages/data_models.html"><strong>Data classification</strong><span>What the app keeps about devices and apps.</span></a></li><li><a href="Developers_pages/server_architecture.html"><strong>Server architecture</strong><span>Ports, requests and messages.</span></a></li><li><a href="Developers_pages/changelog.html"><strong>Version history</strong><span>Release notes and timeline.</span></a></li></ul></section>
+    </main>
 
-        <main class="docs-content">
-            <!-- Title Bar -->
-            <div class="title-bar">
-                <div class="title-content">
-                    <h1>Developer Hub</h1>
-                    <p>Architecture analysis and technical reference for ADB Device Manager.</p>
-                </div>
-            </div>
-
-            <!-- Architecture Overview -->
-            <section id="architecture" class="doc-section">
-                <h2 class="section-title">
-                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="3" width="7" height="7"></rect>
-                        <rect x="14" y="3" width="7" height="7"></rect>
-                        <rect x="14" y="14" width="7" height="7"></rect>
-                        <rect x="3" y="14" width="7" height="7"></rect>
-                    </svg>
-                    Architecture
-                </h2>
-                <p class="section-intro">The desktop app is written in Flutter and works on Windows, Linux and macOS. It talks with the phone over ADB or with the companion app.</p>
-
-                <div class="flow-diagram">
-                    <div class="flow-step">
-                        <div class="step-number">1</div>
-                        <div class="step-content">
-                            <div class="step-title">Open App</div>
-                            <div class="step-desc"> Starts the desktop app and its background services</div>
-                        </div>
-                    </div>
-                    <div class="flow-arrow">↓</div>
-                    <div class="flow-step">
-                        <div class="step-number">2</div>
-                        <div class="step-content">
-                            <div class="step-title">State & Storage</div>
-                            <div class="step-desc">Loads settings and known devices from files on the PC</div>
-                        </div>
-                    </div>
-                    <div class="flow-arrow">↓</div>
-                    <div class="flow-step">
-                        <div class="step-number">3</div>
-                        <div class="step-content">
-                            <div class="step-title">Device Connection</div>
-                            <div class="step-desc">Finds the phones again, with ADB and with the companion app
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flow-arrow">↓</div>
-                    <div class="flow-step">
-                        <div class="step-number">4</div>
-                        <div class="step-content">
-                            <div class="step-title">Modules</div>
-                            <div class="step-desc">Each tool opens its own connection to the phone and shows the data</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- CORE MODULES GRID -->
-            <section id="modules" class="doc-section">
-                <h2 class="section-title">
-                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-                    </svg>
-                    Core Modules
-                </h2>
-                <p class="section-intro">Explore the detailed technical documentation for each primary functional module
-                    of the application.</p>
-
-                <div class="modules-grid">
-                    <!-- Module 1 -->
-                    <a href="Developers_pages/add_new_device.html" class="module-card mod-1">
-                        <div class="card-inner">
-                            <div class="module-icon-wrapper">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
-                                    <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
-                                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
-                                    <line x1="12" y1="20" x2="12" y2="20"></line>
-                                </svg>
-                            </div>
-                            <h3>Add New Device</h3>
-                            <p>USB, wireless debugging with a QR or pairing code, and the companion app.</p>
-                            <div class="module-link-action">
-                                Read Documentation &rarr;
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- Module 2 -->
-                    <a href="Developers_pages/android_dex.html" class="module-card mod-2">
-                        <div class="card-inner">
-                            <div class="module-icon-wrapper">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                                    <line x1="8" y1="21" x2="16" y2="21"></line>
-                                    <line x1="12" y1="17" x2="12" y2="21"></line>
-                                </svg>
-                            </div>
-                            <h3>Android Dex</h3>
-                            <p>A desktop made of phone apps, or Samsung DeX on a virtual screen.</p>
-                            <div class="module-link-action">
-                                Read Documentation &rarr;
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- Module 3 -->
-                    <a href="Developers_pages/android_desktop.html" class="module-card mod-3">
-                        <div class="card-inner">
-                            <div class="module-icon-wrapper">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                                </svg>
-                            </div>
-                            <h3>Desktop Mode</h3>
-                            <p>Phone apps in their own windows, each on its own virtual screen.</p>
-                            <div class="module-link-action">
-                                Read Documentation &rarr;
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- Module 4 -->
-                    <a href="Developers_pages/device_control.html" class="module-card mod-4">
-                        <div class="card-inner">
-                            <div class="module-icon-wrapper">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-                                    <rect x="9" y="9" width="6" height="6"></rect>
-                                    <line x1="9" y1="1" x2="9" y2="4"></line>
-                                    <line x1="15" y1="1" x2="15" y2="4"></line>
-                                    <line x1="9" y1="20" x2="9" y2="23"></line>
-                                    <line x1="15" y1="20" x2="15" y2="23"></line>
-                                    <line x1="20" y1="9" x2="23" y2="9"></line>
-                                    <line x1="20" y1="14" x2="23" y2="14"></line>
-                                    <line x1="1" y1="9" x2="4" y2="9"></line>
-                                    <line x1="1" y1="14" x2="4" y2="14"></line>
-                                </svg>
-                            </div>
-                            <h3>Device Control</h3>
-                            <p>Screen mirroring, audio streaming and input control as separate processes.</p>
-                            <div class="module-link-action">
-                                Read Documentation &rarr;
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- Module 5 -->
-                    <a href="Developers_pages/device_camera.html" class="module-card mod-5">
-                        <div class="card-inner">
-                            <div class="module-icon-wrapper">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <path
-                                        d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z">
-                                    </path>
-                                    <circle cx="12" cy="13" r="4"></circle>
-                                </svg>
-                            </div>
-                            <h3>Device Camera</h3>
-                            <p>The phone camera in a window or as a webcam, with scrcpy.</p>
-                            <div class="module-link-action">
-                                Read Documentation &rarr;
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- Module 6 -->
-                    <a href="Developers_pages/communication.html" class="module-card mod-6">
-                        <div class="card-inner">
-                            <div class="module-icon-wrapper">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <path
-                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-                                    </path>
-                                </svg>
-                            </div>
-                            <h3>Communication</h3>
-                            <p>Calls, contacts and SMS over ADB or the companion app.</p>
-                            <div class="module-link-action">
-                                Read Documentation &rarr;
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- Module 7 -->
-                    <a href="Developers_pages/media_notification.html" class="module-card mod-7">
-                        <div class="card-inner">
-                            <div class="module-icon-wrapper">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <path d="M9 18V5l12-2v13"></path>
-                                    <circle cx="6" cy="18" r="3"></circle>
-                                    <circle cx="18" cy="16" r="3"></circle>
-                                </svg>
-                            </div>
-                            <h3>Media & Notifications</h3>
-                            <p>Messages between the phone and the PC for the media player and notifications.</p>
-                            <div class="module-link-action">
-                                Read Documentation &rarr;
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </section>
-
-            <!-- System Reference Section -->
-            <section id="system-reference" class="doc-section">
-                <h2 class="section-title">
-                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                    </svg>
-                    System Reference
-                </h2>
-                <p class="section-intro">How the parts of the app talk to each other.</p>
-
-                <div class="reference-grid">
-
-                    <!-- 1. Data Models Card -->
-                    <a href="Developers_pages/data_models.html" class="key-card data-card">
-                        <div class="k-icon-wrapper">
-                            <svg class="k-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                            </svg>
-                        </div>
-                        <div class="k-content">
-                            <h3>Data Classification</h3>
-                            <p>What the app keeps about devices and apps.</p>
-                            <span class="k-link">View Models &rarr;</span>
-                        </div>
-                    </a>
-
-                    <!-- 2. Server Architecture Card -->
-                    <a href="Developers_pages/server_architecture.html" class="key-card server-card">
-                        <div class="k-icon-wrapper">
-                            <svg class="k-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                            </svg>
-                        </div>
-                        <div class="k-content">
-                            <h3>Server Architecture</h3>
-                            <p>Ports, requests and messages.</p>
-                            <span class="k-link">View Protocols &rarr;</span>
-                        </div>
-                    </a>
-
-                    <!-- 3. Changelog Card -->
-                    <a href="Developers_pages/changelog.html" class="key-card change-card">
-                        <div class="k-icon-wrapper">
-                            <svg class="k-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12 6 12 12 16 14"></polyline>
-                            </svg>
-                        </div>
-                        <div class="k-content">
-                            <h3>Version History</h3>
-                            <p>Release notes and timeline.</p>
-                            <span class="k-link">View Changelog &rarr;</span>
-                        </div>
-                    </a>
-
-                </div>
-            </section>
-
-        </main>
-    </div>
+    <footer>
+            <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+            <nav aria-label="More"><a href="../pages/features.html">Features</a><a href="../docs/Docs.html">Documentation</a><a href="../pages/Developers_pages/changelog.html">Changelog</a><a href="../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../pages/support.html">Support</a><a href="../security/transparency_model.html">Transparency</a><a href="../pages/security_pages/app_terms.html">Terms</a></nav>
+        </footer>
 </body>
-
 </html>

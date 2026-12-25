@@ -4,1240 +4,445 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Version history: ADB Device Manager</title>
+    <title>ADB Device Manager: version history</title>
     <link rel="icon" type="image/x-icon" href="../../images/app_icon_100.ico">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="../head.css">
-    <link rel="stylesheet" href="changelog.css">
+    <meta name="theme-color" content="#0e1819">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../../site/theme.js"></script>
+    <link rel="stylesheet" href="../../site/theme.css">
+    <link rel="stylesheet" href="../../site/home.css">
+    <link rel="stylesheet" href="../../site/docs.css">
 </head>
 
-<body>
-    <div class="page-background"></div>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../../index.html"><img src="../../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Docs</a><a href="../../pages/support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../../index.html#download">Download</a>
+    </header>
 
-    <div class="docs-container highlight-changelog">
-
-        <!-- Navigation Header -->
-        <header class="page-nav">
-            <button class="back-btn" onclick="window.location.href='../Developers.html'" title="Return to Hub">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M19 12H5M12 19l-7-7 7-7" />
-                </svg>
-                <span>Developers Hub</span>
-            </button>
-            <div class="nav-breadcrumbs">
-                <span class="crumb-root">System Reference</span>
-                <span class="crumb-sep">/</span>
-                <span class="crumb-current">Version History</span>
-            </div>
-        </header>
-
-        <main class="main-content">
-
-            <!-- Hero Section -->
-            <div class="hero-section center-hero">
-                <h1>Version Changelog</h1>
-                <p class="hero-desc">
-                    What changed in each version of ADB Device Manager.
-                </p>
-                <div class="tech-stack-pills">
-                    <span class="pill">Current app: v2.1</span>
-                    <span class="pill">Latest release: v2.0</span>
+    <div class="docs-container dev">
+        <aside class="sidebar"><nav class="sidebar-nav" aria-label="Developer pages"><details class="toc" open><summary>On this page</summary><div class="nav-section"><a class="nav-section-link" href="../Developers.html">All developer pages</a></div><div class="nav-section"><span class="nav-section-link">Versions</span><ul class="nav-subsection"><li><a href="#v2-1">v2.1</a></li><li><a href="#v2-0">v2.0</a></li><li><a href="#v1-9">v1.9</a></li><li><a href="#v1-8">v1.8</a></li><li><a href="#v1-7">v1.7</a></li><li><a href="#v1-6">v1.6</a></li><li><a href="#v1-5">v1.5</a></li><li><a href="#v1-4">v1.4</a></li><li><a href="#v1-3">v1.3</a></li><li><a href="#v1-2">v1.2</a></li><li><a href="#v1-1">v1.1</a></li><li><a href="#v1-0">v1.0</a></li><li><a href="#v0-9">v0.9</a></li><li><a href="#v0-8">v0.8</a></li><li><a href="#v0-7">v0.7</a></li><li><a href="#v0-6">v0.6</a></li><li><a href="#v0-5">v0.5</a></li><li><a href="#v0-4">v0.4</a></li><li><a href="#v0-3">v0.3</a></li><li><a href="#v0-2">v0.2</a></li><li><a href="#v0-1">v0.1</a></li><li><a href="#v0-0">v0.0</a></li></ul></div></details></nav></aside>
+        <main class="docs-content" id="main">
+            <article class="intro-section"><h1>Version changelog</h1><p class="intro-text">What changed in each version of ADB Device Manager.</p><ul class="chips-text"><li>Current app: v2.1</li><li>Latest release: v2.0</li></ul><p class="actions"><a class="btn quiet" href="https://github.com/Shrey113/Adb-Device-Manager/releases">View all releases</a></p></article>
+            <section class="doc-section" id="v2-1">
+                <h2>v2.1<span class="tag">In development</span></h2>
+                <p class="section-intro">December 2026</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>What's new</h3></div>
+                    <p>Android on your PC without a phone, more kinds of app files, and a new look for the home screen and the settings. This version is not on the Releases page yet.</p>
                 </div>
-                <!-- Main GitHub Action -->
-                <div class="hero-actions">
-                    <a href="https://github.com/Shrey113/Adb-Device-Manager/releases" target="_blank"
-                        class="gh-main-btn">
-                        <svg height="20" viewBox="0 0 16 16" width="20" fill="currentColor">
-                            <path
-                                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z">
-                            </path>
-                        </svg>
-                        View All Releases
-                    </a>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>New features</h3></div>
+                    <ul><li>Hyper-V Android for Windows 11: Android 16 or Android 17 on the PC, with every Android app in its own Windows window.</li> <li>Google services for Hyper-V Android: Play Store, Google verification, other stores, and apps from a file.</li> <li>Game mode with keyboard and mouse mapping for each game, and gamepads.</li> <li>Shared Windows folders, encrypted backups with a recovery key, reset, Android widgets on the Windows desktop, a translator for ARM apps, and protected video.</li> <li>Google Android Emulator as a second way, on Windows, Linux and macOS.</li> <li>The app installer takes XAPK, APKM and APKS files next to APK, with split parts and game data (OBB). In Windows these files open with a double click.</li> <li>A small mascot that shows what the app is doing. You can change it or turn it off.</li></ul>
                 </div>
-            </div>
-
-            <div class="timeline">
-
-                <!-- v2.1 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v2.1</h2>
-                            <span class="tag-badge">IN DEVELOPMENT</span>
-                        </div>
-                        <div class="vc-date">December 2026</div>
-
-                        <div class="vc-section">
-                            <h3>What's New</h3>
-                            <p>Android on your PC without a phone, more kinds of app files, and a new look for the home screen and the settings. This version is not on the Releases page yet.</p>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>New Features</h3>
-                            <ul>
-                                <li>Hyper-V Android for Windows 11: Android 16 or Android 17 on the PC, with every Android app in its own Windows window.</li>
-                                <li>Google services for Hyper-V Android: Play Store, Google verification, other stores, and apps from a file.</li>
-                                <li>Game mode with keyboard and mouse mapping for each game, and gamepads.</li>
-                                <li>Shared Windows folders, encrypted backups with a recovery key, reset, Android widgets on the Windows desktop, a translator for ARM apps, and protected video.</li>
-                                <li>Google Android Emulator as a second way, on Windows, Linux and macOS.</li>
-                                <li>The app installer takes XAPK, APKM and APKS files next to APK, with split parts and game data (OBB). In Windows these files open with a double click.</li>
-                                <li>A small mascot that shows what the app is doing. You can change it or turn it off.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>Improvements</h3>
-                            <ul>
-                                <li>New home screen, window frame and settings pages.</li>
-                                <li>Better File Explorer, Photo Gallery, calls and messages pages.</li>
-                                <li>The desktop app and the companion app now share one version number.</li>
-                                <li>Each app can be hidden and shown again with its key (Alt + 1 to Alt + 9) in Hyper-V Android.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Improvements</h3></div>
+                    <ul><li>New home screen, window frame and settings pages.</li> <li>Better File Explorer, Photo Gallery, calls and messages pages.</li> <li>The desktop app and the companion app now share one version number.</li> <li>Each app can be hidden and shown again with its key (Alt + 1 to Alt + 9) in Hyper-V Android.</li></ul>
                 </div>
-
-                <!-- v2.0 -->
-                <div class="timeline-group latest">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v2.0</h2>
-                            <span class="tag-badge">LATEST RELEASE</span>
-                        </div>
-                        <div class="vc-date">December 2026</div>
-
-                        <div class="vc-section">
-                            <h3>What's New</h3>
-                            <p>A new base for the app, with a small server on the phone that makes the tools over ADB faster.</p>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>New Features</h3>
-                            <ul>
-                                <li>A Java server on the phone for apps, sync, volume, files and wallpaper. The desktop app starts it over ADB.</li>
-                                <li>New page for Android Dex with Default Android Dex and Samsung Dex.</li>
-                                <li>New App Installer and App Manager over ADB.</li>
-                                <li>New pages for calls, SMS, contacts and the photo gallery.</li>
-                                <li>Media controller and notification panels on the desktop. On Windows the player can sit in the Windows 11 taskbar and show the music of Windows itself.</li>
-                                <li>Hotkeys you can change, and tabs like in a browser.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>Improvements</h3>
-                            <ul>
-                                <li>Packages for Windows, Linux and macOS.</li>
-                                <li>The companion app comes with the desktop app and is installed from there.</li>
-                                <li>Checks of the packages before a release.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                            <a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.2.0" target="_blank" rel="noopener"
-                                class="gh-release-btn">
-                                View Release 2.0 &rarr;
-                            </a>
-                        </div>
-                    </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a></p>
+            </section>
+            <section class="doc-section" id="v2-0">
+                <h2>v2.0<span class="tag">Latest release</span></h2>
+                <p class="section-intro">December 2026</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>What's new</h3></div>
+                    <p>A new base for the app, with a small server on the phone that makes the tools over ADB faster.</p>
                 </div>
-
-                <!-- v1.9 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v1.9</h2>
-                        </div>
-                        <div class="vc-date">December 2026</div>
-
-                        <div class="vc-section">
-                            <h3>What's New</h3>
-                            <p>This release is about stability and the look of the app.</p>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>New Features</h3>
-                            <ul>
-                                <li>Desktop Mode launcher (Alt + Shift + D) with search, favorites first and right-click actions.</li>
-                                <li>Process Manager to stop a single stream.</li>
-                                <li>Panels on the desktop now work the same way on Windows, Linux and macOS.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>Improvements</h3>
-                            <ul>
-                                <li>Better handling of several devices over USB, Wi-Fi and App Mode.</li>
-                                <li>New dialogs for Android Dex, Keyboard Config and Device Setup.</li>
-                                <li>The companion app works without a sign-in.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>Bug Fixes</h3>
-                            <ul>
-                                <li>Alt + 1 to Alt + 9 no longer trigger more than once.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                            <a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.9" target="_blank" rel="noopener"
-                                class="gh-release-btn">
-                                View Release 1.9 &rarr;
-                            </a>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>New features</h3></div>
+                    <ul><li>A Java server on the phone for apps, sync, volume, files and wallpaper. The desktop app starts it over ADB.</li> <li>New page for Android Dex with Default Android Dex and Samsung Dex.</li> <li>New App Installer and App Manager over ADB.</li> <li>New pages for calls, SMS, contacts and the photo gallery.</li> <li>Media controller and notification panels on the desktop. On Windows the player can sit in the Windows 11 taskbar and show the music of Windows itself.</li> <li>Hotkeys you can change, and tabs like in a browser.</li></ul>
                 </div>
-
-                <!-- v1.8 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v1.8</h2>
-                        </div>
-                        <div class="vc-date">July 2026</div>
-
-                        <div class="vc-section">
-                            <h3>📋 What's New</h3>
-                            <p>This release focuses on expanding File Sharing capabilities, improving media controls, and expanding the main interface for a more consistent user experience.</p>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>✨ New Features</h3>
-                            <ul>
-                                <li>Introduced a redesigned File Sharing system with HTTP and FTP support, shared folder permissions, multiple folder sharing, and dedicated Send and Receive pages.</li>
-                                <li>Added enhanced audio and media controls, including Screen Audio Control, separate volume controls, direct volume value input, and additional Media Controller options.</li>
-                                <li>Expanded the main interface with improved wallpaper information and a more consistent user experience.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>⚡ Improvements</h3>
-                            <ul>
-                                <li>Improved application performance, startup reliability, UI consistency, animations, and overall responsiveness.</li>
-                                <li>Reduced Notification Listener and Media Session Listener initialization delays.</li>
-                                <li>Refined Device Configuration and various user interface components.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🐞 Bug Fixes</h3>
-                            <ul>
-                                <li>Fixed a critical File Sharing issue that prevented certain files, including HTML and text files, from opening correctly after sharing. (Closes #31)</li>
-                                <li>Resolved multiple UI inconsistencies and minor stability issues throughout the application.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                            <a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.8" target="_blank"
-                                class="gh-release-btn">
-                                View Release 1.8 &rarr;
-                            </a>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Improvements</h3></div>
+                    <ul><li>Packages for Windows, Linux and macOS.</li> <li>The companion app comes with the desktop app and is installed from there.</li> <li>Checks of the packages before a release.</li></ul>
                 </div>
-
-                <!-- v1.7 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v1.7</h2>
-                        </div>
-                        <div class="vc-date">July 2026</div>
-
-                        <div class="vc-section">
-                            <h3>📋 What's New (since v1.6.1)</h3>
-                            <p>This release focuses on improving the overall stability, performance, and usability of
-                                ADB Device Manager. Numerous internal optimizations and workflow improvements have been
-                                made to provide a faster, smoother, and more reliable experience.</p>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>📱 Device Management</h3>
-                            <ul>
-                                <li>Improved new device setup workflow</li>
-                                <li>Improved device detection and synchronization</li>
-                                <li>Improved USB connection handling</li>
-                                <li>Enhanced multi-device management</li>
-                                <li>Improved overall connection reliability</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🏝️ Media Island</h3>
-                            <ul>
-                                <li>Added Media Island size presets (Island, Large, Medium, Small)</li>
-                                <li>Redesigned Media Island controller interface</li>
-                                <li>Improved Media Island animations and transitions</li>
-                                <li>Optimized media playback backend</li>
-                                <li>Improved media session synchronization</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🔔 Notifications</h3>
-                            <ul>
-                                <li>Added a new system-level Toast notification interface</li>
-                                <li>Toast notifications now display the connected device name</li>
-                                <li>Improved notification synchronization</li>
-                                <li>Enhanced notification rendering and responsiveness</li>
-                                <li>Improved notification icons and overall appearance</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>📁 File Sharing</h3>
-                            <ul>
-                                <li>Improved file sharing performance and stability</li>
-                                <li>Increased file transfer speed</li>
-                                <li>Redesigned file sharing web interface</li>
-                                <li>Added drag-and-drop file upload support</li>
-                                <li>Improved Android file sharing</li>
-                                <li>Fixed multiple issues in the file manager</li>
-                                <li>Improved overall file sharing workflow</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>⌨️ Hotkey Manager</h3>
-                            <ul>
-                                <li>Redesigned Hotkey Manager</li>
-                                <li>Added runtime enable/disable controls for hotkeys</li>
-                                <li>Expanded available hotkey categories</li>
-                                <li>Improved hotkey management experience</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>⚙️ Backend &amp; Performance</h3>
-                            <ul>
-                                <li>Optimized backend architecture</li>
-                                <li>Improved communication between application components</li>
-                                <li>Reduced application storage usage</li>
-                                <li>Optimized cache management</li>
-                                <li>Reduced overall application size</li>
-                                <li>Improved service stability</li>
-                                <li>Improved continuous application workflow</li>
-                                <li>Fixed multiple backend and service-related issues</li>
-                                <li>Fixed numerous stability issues throughout the application</li>
-                                <li>General performance improvements</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🔄 Updated Components</h3>
-                            <ul>
-                                <li>Upgraded ADB to <strong>36.0</strong></li>
-                                <li>Upgraded Scrcpy to <strong>4.0</strong></li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                            <a href="https://github.com/Shrey113/Adb-Device-Manager/releases" target="_blank"
-                                class="gh-release-btn">
-                                View Release 1.7 &rarr;
-                            </a>
-                        </div>
-                    </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a><a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.2.0">View Release 2.0</a></p>
+            </section>
+            <section class="doc-section" id="v1-9">
+                <h2>v1.9</h2>
+                <p class="section-intro">December 2026</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>What's new</h3></div>
+                    <p>This release is about stability and the look of the app.</p>
                 </div>
-
-                <!-- v1.6 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v1.6</h2>
-                        </div>
-                        <div class="vc-date">April 2026</div>
-
-                        <div class="vc-section">
-                            <h3>🚀 Init ADB-Device-Manager v1.6</h3>
-                            <p><strong>Android DEX Manager — Major Upgrade</strong></p>
-                            <p>This release brings a significant upgrade to the Android DEX Manager experience,
-                                delivering a more refined UI, improved multi-app handling, and a smoother overall
-                                workflow.</p>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>✨ Highlights</h3>
-                            <div style="margin-bottom: 20px;">
-                                <h4>🖥️ Redesigned Home Screen</h4>
-                                <p>A cleaner, more structured interface for better usability and faster access to core
-                                    features.</p>
-                                <img src="https://github.com/user-attachments/assets/0d4822a8-a98a-4c43-9a3d-a9189afb03b8"
-                                    alt="Home Screen" style="width: 100%; border-radius: 12px; margin: 12px 0;">
-                            </div>
-                            <div>
-                                <h4>📱 Improved Multi-App Experience</h4>
-                                <p>Run and manage multiple Android apps simultaneously with better stability and window
-                                    handling.</p>
-                                <img src="https://github.com/user-attachments/assets/9c526fe4-90f4-4e1b-badd-0e496673f158"
-                                    alt="Multi-App Experience"
-                                    style="width: 100%; border-radius: 12px; margin: 12px 0;">
-                            </div>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🔧 What’s Included</h3>
-                            <ul>
-                                <li>Enhanced Android DEX Manager integration</li>
-                                <li>Improved window and app handling</li>
-                                <li>Better UI responsiveness and layout</li>
-                                <li>Stability improvements across core flows</li>
-                                <li>Internal system refinements for smoother performance</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>💡 Explore More</h3>
-                            <p>If you're looking for a more advanced or command-driven experience, check out the full
-                                Android DEX project:
-                                <a href="https://github.com/Shrey113/Android-Dex" target="_blank"
-                                    style="color: var(--accent-change);">Android-Dex</a>
-                            </p>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>⚡ Summary</h3>
-                            <p>A cleaner UI, better multi-app handling, and a stronger foundation — this update moves
-                                Android DEX Manager closer to a true desktop experience.</p>
-                            <p><em>Built for performance. Designed for simplicity.</em></p>
-                        </div>
-
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                            <a href="https://github.com/Shrey113/Adb-Device-Manager/releases" target="_blank"
-                                class="gh-release-btn">
-                                View Release 1.6 &rarr;
-                            </a>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>New features</h3></div>
+                    <ul><li>Desktop Mode launcher (Alt + Shift + D) with search, favorites first and right-click actions.</li> <li>Process Manager to stop a single stream.</li> <li>Panels on the desktop now work the same way on Windows, Linux and macOS.</li></ul>
                 </div>
-
-                <!-- v1.5 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v1.5</h2>
-                        </div>
-                        <div class="vc-date">February 2026</div>
-
-                        <div class="vc-section">
-                            <h3>📱 Android Stream (Non-ADB* Control Architecture same as Scrcpy)</h3>
-                            <p style="margin-bottom: 10px;">Version 1.5 introduces a new Android-side streaming engine
-                                called <strong>Android Stream</strong>. Unlike traditional ADB-based control, this
-                                system operates independently of ADB and provides a full real-time streaming and control
-                                pipeline.</p>
-                            <h4 style="margin-top: 16px; margin-bottom: 8px;">Key Capabilities</h4>
-                            <ul>
-                                <li>Real-time screen capture using <strong>MediaProjection API</strong></li>
-                                <li>Internal audio capture (Android 11+)</li>
-                                <li>Hardware-accelerated H.264 video encoding</li>
-                                <li>Low-latency audio/video transmission</li>
-                                <li>Full remote input control via <strong>Accessibility Service API</strong></li>
-                            </ul>
-                            <p style="margin-top: 12px; margin-bottom: 8px;">This allows:</p>
-                            <ul>
-                                <li>Screen streaming</li>
-                                <li>Audio streaming</li>
-                                <li>Video decoding on Windows</li>
-                                <li>Remote touch and key injection</li>
-                                <li>App-level interaction (ADB Required)</li>
-                            </ul>
-                            <p style="margin-top: 12px;">All handled directly from the Android side without requiring
-                                ADB* to remain connected.</p>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🔗 Separate Lightweight Project for Android Stream</h3>
-                            <ul>
-                                <li>If you prefer using only the streaming component as a standalone application, you
-                                    can check out the dedicated project here: <a
-                                        href="https://github.com/Shrey113/App-Scrcpy" target="_blank"
-                                        style="color: var(--accent-change);">App-Scrcpy</a></li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🔧 Backend &amp; Network Improvements</h3>
-                            <ul>
-                                <li>Improved device IP detection</li>
-                                <li>Fixed VMware network IP debugging issues</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>⚡ Performance Improvements</h3>
-                            <ul>
-                                <li>Improved connection stability</li>
-                                <li>Faster device handshake and session initialization</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                            <a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.5"
-                                target="_blank" class="gh-release-btn">
-                                View Release 1.5 &rarr;
-                            </a>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Improvements</h3></div>
+                    <ul><li>Better handling of several devices over USB, Wi-Fi and App Mode.</li> <li>New dialogs for Android Dex, Keyboard Config and Device Setup.</li> <li>The companion app works without a sign-in.</li></ul>
                 </div>
-
-                <!-- v1.4 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v1.4</h2>
-                        </div>
-                        <div class="vc-date">February 2026</div>
-
-                        <div class="vc-section">
-                            <h3>🔄 Linux Migration Update</h3>
-                            <p style="margin-bottom: 10px;">This release completes the migration of the project to a
-                                Linux environment. The codebase has been updated and optimized to ensure proper
-                                compatibility and stable performance on Linux systems.</p>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>✅ Changes</h3>
-                            <ul>
-                                <li>Migrated core application logic to Linux.</li>
-                                <li>Updated file path and environment handling.</li>
-                                <li>Improved ADB integration on Linux.</li>
-                                <li>Removed Windows-specific dependencies.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>⚠️ Important Note</h3>
-                            <ul>
-                                <li>This is the first official Linux version of the project.</li>
-                                <li>Some features may still have minor bugs during the transition from Windows to Linux.
-                                </li>
-                                <li>Please report any issues to help improve stability in future releases.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🧪 Testing</h3>
-                            <ul>
-                                <li>Verified device detection and ADB communication.</li>
-                                <li>Tested across Linux systems for consistent performance from VM.</li>
-                            </ul>
-                            <p style="margin-top: 12px;">This version focuses primarily on Linux compatibility and
-                                foundational stability.</p>
-                        </div>
-
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                            <a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.4"
-                                target="_blank" class="gh-release-btn">
-                                View Release 1.4 &rarr;
-                            </a>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Bug fixes</h3></div>
+                    <ul><li>Alt + 1 to Alt + 9 no longer trigger more than once.</li></ul>
                 </div>
-
-                <!-- v1.3 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v1.3</h2>
-                        </div>
-                        <div class="vc-date">February 2026</div>
-
-                        <div class="vc-section">
-                            <h3>📂 Cross-Device File Management</h3>
-                            <ul>
-                                <li>Windows app now provides controlled access to the full file system for the Android
-                                    app.</li>
-                                <li>Users can <strong>approve or reject</strong> file access requests.</li>
-                                <li>Two access modes available: <strong>Read-Only</strong> and <strong>Full
-                                        Control</strong>.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🔌 USB-Only Full ADB System Support</h3>
-                            <ul>
-                                <li>Full system functionality now works entirely over <strong>USB</strong>.</li>
-                                <li>All <strong>ADB features</strong> and <strong>Desktop / DeX mode</strong> can run
-                                    via USB.</li>
-                                <li>No dependency on Wi-Fi or same network interface when using USB (*For ADB only).
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🖥️ Android DeX</h3>
-                            <ul>
-                                <li>Migrated core logic to <strong>Kotlin</strong> for better maintainability.</li>
-                                <li>Added <strong>game controller support</strong>.</li>
-                                <li>Enhanced UI for better DeX management.</li>
-                                <li>Added <strong>“Why this permission is needed”</strong> explanation for each
-                                    permission request.</li>
-                                <li>Created a separate server project for standalone use: <a
-                                        href="https://github.com/Shrey113/Android-Dex" target="_blank"
-                                        style="color: var(--accent-change);">Android-Dex</a></li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🐞 Bug Fixes & Improvements</h3>
-                            <ul>
-                                <li><strong>Windows Context Menu:</strong> Fixed issue where <strong>“Share with Android
-                                        Device”</strong> appeared but had no effect (Issue #7).</li>
-                                <li><strong>Android DeX:</strong> Fixed notification remove action not working. Improved
-                                    Windows ↔ Android connection method.</li>
-                                <li><strong>App Connection & Sync:</strong> Improved stability. Fixed notification and
-                                    media control issues caused by Windows IP detection.</li>
-                                <li>⚠️ Known issue: VMware Network Adapter <strong>VMnet8 / VMnet</strong> may still
-                                    cause connection problems (Planned to be fully resolved in the next version).</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🔐 User Trust & Permission Control</h3>
-                            <ul>
-                                <li>During ADB installation, users can now choose: Install <strong>with all permissions
-                                        granted</strong> or Install <strong>without auto-granting permissions</strong>.
-                                </li>
-                                <li>Improves transparency and user control over permissions.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                            <a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.3"
-                                target="_blank" class="gh-release-btn">
-                                View Release 1.3 &rarr;
-                            </a>
-                        </div>
-                    </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a><a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.9">View Release 1.9</a></p>
+            </section>
+            <section class="doc-section" id="v1-8">
+                <h2>v1.8</h2>
+                <p class="section-intro">July 2026</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>What's new</h3></div>
+                    <p>This release focuses on expanding File Sharing capabilities, improving media controls, and expanding the main interface for a more consistent user experience.</p>
                 </div>
-
-                <!-- v1.2 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v1.2</h2>
-                        </div>
-                        <div class="vc-date">February 2026</div>
-
-                        <div class="vc-section">
-                            <h3>🪄 Desktop Mode Enhancements</h3>
-                            <ul>
-                                <li>Introduced <strong>dynamic window resizing</strong> for smoother multitasking</li>
-                                <li>Added <strong>display scaling support</strong> for better clarity on all screen
-                                    sizes</li>
-                            </ul>
-                            <img src="https://github.com/user-attachments/assets/2a7bd47d-c733-4123-892b-8326bfa35eb5"
-                                alt="Desktop Mode Preview" style="width: 100%; border-radius: 12px; margin: 12px 0;">
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>📺 Android TV Control Add-On</h3>
-                            <ul>
-                                <li>Built-in <strong>Android TV remote control</strong> directly inside the app</li>
-                                <li>Seamlessly <strong>stream photos and videos</strong> from your phone to Android TV
-                                </li>
-                                <li>Optimized for a smooth, low-latency experience</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>⚡ Scrcpy Control Upgrade</h3>
-                            <ul>
-                                <li>Extended support to cover <strong>most major scrcpy features</strong></li>
-                                <li>Improved <strong>backend data structure and storage handling</strong></li>
-                                <li>Faster, more stable, and easier-to-manage scrcpy controls</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🐞 Bug Fixes & System Improvements</h3>
-                            <ul>
-                                <li><strong>Installation & Permission Handling (#11):</strong> Windows installation now
-                                    correctly requires Administrator privileges, automatically creating firewall rules
-                                    and granting permissions once.</li>
-                                <li><strong>User Trust & Privacy Improvements (#9):</strong> Added Anonymous / Guest
-                                    Mode; Google sign-in is now optional, allowing access to core features without an
-                                    account.</li>
-                                <li><strong>Overall Improvements:</strong> Improved stability, performance, and cleaner
-                                    internal architecture.</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                            <a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.2"
-                                target="_blank" class="gh-release-btn">
-                                View Release 1.2 &rarr;
-                            </a>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>New features</h3></div>
+                    <ul><li>Introduced a redesigned File Sharing system with HTTP and FTP support, shared folder permissions, multiple folder sharing, and dedicated Send and Receive pages.</li> <li>Added enhanced audio and media controls, including Screen Audio Control, separate volume controls, direct volume value input, and additional Media Controller options.</li> <li>Expanded the main interface with improved wallpaper information and a more consistent user experience.</li></ul>
                 </div>
-
-                <!-- v1.1 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v1.1</h2>
-                        </div>
-                        <div class="vc-date">December 2025</div>
-
-                        <div class="vc-section">
-                            <h3>🎵 Media Controls Improved</h3>
-                            <ul>
-                                <li>Cleaner and more responsive playback actions</li>
-                                <li><strong>Dynamic Island–style live media UI</strong> — Shows real-time song status
-                                    and controls, similar to Android/iOS live media views</li>
-                                <li><strong>Resizable widget with switch / compact mode</strong> — Easily resize the
-                                    media control and switch between compact and expanded views</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>📊 Core System Improvements (At a Glance)</h3>
-                            <table style="width: 100%; border-collapse: collapse; margin-top: 12px;">
-                                <thead>
-                                    <tr
-                                        style="background: rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.1);">
-                                        <th style="padding: 8px; text-align: left; font-weight: 600;">Area</th>
-                                        <th style="padding: 8px; text-align: left; font-weight: 600;">What's Improved
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                        <td style="padding: 8px;">Performance</td>
-                                        <td style="padding: 8px;">Faster & smoother Android app</td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                        <td style="padding: 8px;">Images & Videos</td>
-                                        <td style="padding: 8px;">Faster access, streaming-ready video</td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                        <td style="padding: 8px;">Contacts</td>
-                                        <td style="padding: 8px;">Better access & sync readiness</td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                                        <td style="padding: 8px;">SMS</td>
-                                        <td style="padding: 8px;">More reliable message handling</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="padding: 8px;">Notifications</td>
-                                        <td style="padding: 8px;">Improved grouped notifications</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <!-- Actions -->
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                            <a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.1"
-                                target="_blank" class="gh-release-btn">
-                                View Release 1.1 &rarr;
-                            </a>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Improvements</h3></div>
+                    <ul><li>Improved application performance, startup reliability, UI consistency, animations, and overall responsiveness.</li> <li>Reduced Notification Listener and Media Session Listener initialization delays.</li> <li>Refined Device Configuration and various user interface components.</li></ul>
                 </div>
-
-                <!-- v1.0 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v1.0</h2>
-                        </div>
-                        <div class="vc-date">December 2025</div>
-
-                        <div class="vc-section">
-                            <h3>🛡️ Security & Privacy</h3>
-                            <ul>
-                                <li>Stronger <strong>Android data privacy</strong> focus</li>
-                                <li>Reduced permission surface</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🎨 UI & UX</h3>
-                            <ul>
-                                <li>Improved <strong>Desktop</strong> & <strong>Android UI</strong></li>
-                                <li>🌙 Dark Mode & ☀️ Light Mode</li>
-                                <li>Cleaner onboarding flow</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>📱 Android Permissions</h3>
-                            <ul>
-                                <li><strong>Notification Access</strong> — For notification sync</li>
-                                <li><strong>All Files Access</strong> — Wallpaper features only</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>📱 App Mode</h3>
-                            <ul>
-                                <li>SMS, file manager & call history improvements</li>
-                                <li>Privacy-first design</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🖥️ Desktop Mode</h3>
-                            <ul>
-                                <li>Better ADB handling & stability</li>
-                                <li>Improved SMS sync & faster performance</li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🛠 Developers</h3>
-                            <ul>
-                                <li><a href="https://shrey113.github.io/Adb-Device-Manager/pages/Developers.html"
-                                        target="_blank" style="color: var(--accent-change);">Developer Docs →</a></li>
-                            </ul>
-                        </div>
-
-                        <!-- Actions -->
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                            <a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.0"
-                                target="_blank" class="gh-release-btn">
-                                View Release 1.0 &rarr;
-                            </a>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Bug fixes</h3></div>
+                    <ul><li>Fixed a critical File Sharing issue that prevented certain files, including HTML and text files, from opening correctly after sharing. (Closes #31)</li> <li>Resolved multiple UI inconsistencies and minor stability issues throughout the application.</li></ul>
                 </div>
-
-                <!-- v0.9 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v0.9</h2>
-                        </div>
-                        <div class="vc-date">November 2025</div>
-
-                        <div class="vc-section">
-                            <h3>🚀 Platform-Level Enhancements</h3>
-                            <ul>
-                                <li>
-                                    <strong>Android Desktop (Dex-like) Mode:</strong>
-                                    Introduced a dedicated desktop-grade execution layer built on
-                                    custom virtual displays, enabling per-app window isolation,
-                                    independent lifecycle management, and desktop-style input routing.
-                                </li>
-                                <li>
-                                    <strong>Performance Profiles:</strong>
-                                    Implemented selectable rendering pipelines (Fast / Balanced / High-Quality)
-                                    to dynamically adjust encoding, resolution scaling, and frame pacing.
-                                </li>
-                                <li>
-                                    <strong>Advanced Virtual Display Stack:</strong>
-                                    Expanded input injection, window control, and surface management
-                                    using low-latency ADB streams.
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="vc-section">
-                            <h3>🛠 Stability & Refinements</h3>
-                            <ul>
-                                <li>Reduced UI thread contention and optimized Flutter render scheduling.</li>
-                                <li>Improved Wi-Fi ADB handshake reliability under unstable network conditions.</li>
-                                <li>Multiple internal crash fixes and memory-safety improvements.</li>
-                            </ul>
-                        </div>
-
-                        <!-- Actions -->
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                            <a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.0.9"
-                                target="_blank" class="gh-release-btn">
-                                View Release 0.9 &rarr;
-                            </a>
-                        </div>
-                    </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a><a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.8">View Release 1.8</a></p>
+            </section>
+            <section class="doc-section" id="v1-7">
+                <h2>v1.7</h2>
+                <p class="section-intro">July 2026</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>What's new (since v1.6.1)</h3></div>
+                    <p>This release focuses on improving the overall stability, performance, and usability of ADB Device Manager. Numerous internal optimizations and workflow improvements have been made to provide a faster, smoother, and more reliable experience.</p>
                 </div>
-
-                <!-- v0.8 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v0.8</h2>
-                        </div>
-                        <div class="vc-date">November 2025</div>
-
-                        <div class="vc-section">
-                            <h3>✨ Core Architecture Expansion</h3>
-                            <ul>
-                                <li>
-                                    <strong>Dual-Mode Architecture:</strong>
-                                    Formal separation between pure ADB control mode and App-assisted
-                                    synchronization mode for scalable feature growth.
-                                </li>
-                                <li>
-                                    <strong>System Utilities Suite:</strong>
-                                    Added calls, SMS, media session control, file management,
-                                    and real-time notification mirroring.
-                                </li>
-                                <li>
-                                    <strong>Multi-Device Stability:</strong>
-                                    Reworked device registry and connection lifecycle handling
-                                    to support concurrent devices with fewer race conditions.
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Actions -->
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                            <a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.0.8"
-                                target="_blank" class="gh-release-btn">
-                                View Release 0.8 &rarr;
-                            </a>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Device management</h3></div>
+                    <ul><li>Improved new device setup workflow</li> <li>Improved device detection and synchronization</li> <li>Improved USB connection handling</li> <li>Enhanced multi-device management</li> <li>Improved overall connection reliability</li></ul>
                 </div>
-
-                <!-- v0.7 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v0.7</h2>
-                        </div>
-                        <div class="vc-date">September 2025</div>
-                        <div class="vc-section">
-                            <h3>📺 Display & Interaction Layer</h3>
-                            <ul>
-                                <li>Integrated <strong>scrcpy</strong> as the primary low-latency display backend.</li>
-                                <li>Implemented dynamic resolution scaling and orientation awareness.</li>
-                                <li>Initial keyboard and mouse input forwarding pipeline.</li>
-                            </ul>
-                        </div>
-                        <div class="vc-section">
-                            <h3>🔗 Device Services</h3>
-                            <ul>
-                                <li>Introduced contacts and call-log synchronization.</li>
-                                <li>Improved USB authorization and device trust detection.</li>
-                                <li>Stabilized ADB reconnect behavior during cable re-plug events.</li>
-                            </ul>
-                        </div>
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Media Island</h3></div>
+                    <ul><li>Added Media Island size presets (Island, Large, Medium, Small)</li> <li>Redesigned Media Island controller interface</li> <li>Improved Media Island animations and transitions</li> <li>Optimized media playback backend</li> <li>Improved media session synchronization</li></ul>
                 </div>
-
-                <!-- v0.6 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v0.6</h2>
-                        </div>
-                        <div class="vc-date">July 2025</div>
-                        <div class="vc-section">
-                            <h3>📁 Data & Transfer Systems</h3>
-                            <ul>
-                                <li>Added bidirectional file transfer with progress tracking.</li>
-                                <li>Introduced background task queue for long-running ADB operations.</li>
-                                <li>Handled partial failures and transfer resume logic.</li>
-                            </ul>
-                        </div>
-                        <div class="vc-section">
-                            <h3>🧩 Device Intelligence</h3>
-                            <ul>
-                                <li>Device metadata inspection (model, ABI, Android version, SDK).</li>
-                                <li>Cached device profiles for faster reconnect.</li>
-                            </ul>
-                        </div>
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Notifications</h3></div>
+                    <ul><li>Added a new system-level Toast notification interface</li> <li>Toast notifications now display the connected device name</li> <li>Improved notification synchronization</li> <li>Enhanced notification rendering and responsiveness</li> <li>Improved notification icons and overall appearance</li></ul>
                 </div>
-
-                <!-- v0.5 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v0.5</h2>
-                        </div>
-                        <div class="vc-date">May 2025</div>
-                        <div class="vc-section">
-                            <h3>🧪 Public Alpha Milestone</h3>
-                            <ul>
-                                <li>First stable multi-session ADB connection layer.</li>
-                                <li>Implemented command execution sandbox with error isolation.</li>
-                                <li>Introduced logging, diagnostics, and crash reporting hooks.</li>
-                            </ul>
-                        </div>
-                        <div class="vc-section">
-                            <h3>🎨 UI Foundation</h3>
-                            <ul>
-                                <li>Early Flutter desktop shell with modular navigation.</li>
-                                <li>Separated UI state from ADB backend services.</li>
-                            </ul>
-                        </div>
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>File sharing</h3></div>
+                    <ul><li>Improved file sharing performance and stability</li> <li>Increased file transfer speed</li> <li>Redesigned file sharing web interface</li> <li>Added drag-and-drop file upload support</li> <li>Improved Android file sharing</li> <li>Fixed multiple issues in the file manager</li> <li>Improved overall file sharing workflow</li></ul>
                 </div>
-
-                <!-- v0.4 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v0.4</h2>
-                        </div>
-                        <div class="vc-date">March 2025</div>
-                        <div class="vc-section">
-                            <h3>🖥 Device Management Core</h3>
-                            <ul>
-                                <li>Introduced persistent device registry.</li>
-                                <li>Implemented robust connect / disconnect state machine.</li>
-                                <li>Handled offline, unauthorized, and recovery states.</li>
-                            </ul>
-                        </div>
-                        <div class="vc-section">
-                            <h3>⚙️ Reliability</h3>
-                            <ul>
-                                <li>Graceful handling of ADB daemon restarts.</li>
-                                <li>Reduced UI freezes during device polling.</li>
-                            </ul>
-                        </div>
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Hotkey manager</h3></div>
+                    <ul><li>Redesigned Hotkey Manager</li> <li>Added runtime enable/disable controls for hotkeys</li> <li>Expanded available hotkey categories</li> <li>Improved hotkey management experience</li></ul>
                 </div>
-
-                <!-- v0.3 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v0.3</h2>
-                        </div>
-                        <div class="vc-date">January 2025</div>
-                        <div class="vc-section">
-                            <h3>🔄 Backend Architecture</h3>
-                            <ul>
-                                <li>Re-architected backend into service-oriented modules.</li>
-                                <li>Introduced centralized command dispatcher.</li>
-                                <li>Added structured event bus for device updates.</li>
-                            </ul>
-                        </div>
-                        <div class="vc-section">
-                            <h3>🔔 Notification Bridge</h3>
-                            <ul>
-                                <li>Prototype Android-to-desktop notification sync.</li>
-                                <li>Basic filtering and categorization support.</li>
-                            </ul>
-                        </div>
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Backend &amp; performance</h3></div>
+                    <ul><li>Optimized backend architecture</li> <li>Improved communication between application components</li> <li>Reduced application storage usage</li> <li>Optimized cache management</li> <li>Reduced overall application size</li> <li>Improved service stability</li> <li>Improved continuous application workflow</li> <li>Fixed multiple backend and service-related issues</li> <li>Fixed numerous stability issues throughout the application</li> <li>General performance improvements</li></ul>
                 </div>
-
-                <!-- v0.2 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v0.2</h2>
-                        </div>
-                        <div class="vc-date">December 2024</div>
-                        <div class="vc-section">
-                            <h3>🔌 Connectivity Foundations</h3>
-                            <ul>
-                                <li>Initial ADB pairing and onboarding workflow.</li>
-                                <li>USB device discovery and authorization detection.</li>
-                                <li>Manual TCP/IP connection support.</li>
-                            </ul>
-                        </div>
-                        <div class="vc-section">
-                            <h3>🏗 Core Services</h3>
-                            <ul>
-                                <li>Bootstrapped backend service manager.</li>
-                                <li>Defined internal APIs for future modules.</li>
-                            </ul>
-                        </div>
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Updated components</h3></div>
+                    <ul><li>Upgraded ADB to <strong>36.0</strong></li> <li>Upgraded Scrcpy to <strong>4.0</strong></li></ul>
                 </div>
-
-                <!-- v0.1 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v0.1</h2>
-                        </div>
-                        <div class="vc-date">November 2024</div>
-                        <div class="vc-section">
-                            <h3>🌱 Project Bootstrap</h3>
-                            <ul>
-                                <li>Repository initialized and project structure defined.</li>
-                                <li>Technology stack finalized (Flutter, ADB, native bridges).</li>
-                                <li>Early proof-of-concept ADB command execution.</li>
-                            </ul>
-                        </div>
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                        </div>
-                    </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a><a href="https://github.com/Shrey113/Adb-Device-Manager/releases">View Release 1.7</a></p>
+            </section>
+            <section class="doc-section" id="v1-6">
+                <h2>v1.6</h2>
+                <p class="section-intro">April 2026</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Init ADB-Device-Manager v1.6</h3></div>
+                    <p><strong>Android DEX Manager — Major Upgrade</strong></p><p>This release brings a significant upgrade to the Android DEX Manager experience, delivering a more refined UI, improved multi-app handling, and a smoother overall workflow.</p>
                 </div>
-
-                <!-- v0.0 -->
-                <div class="timeline-group">
-                    <div class="timeline-marker"></div>
-                    <div class="version-card">
-                        <div class="vc-header">
-                            <h2>v0.0</h2>
-                        </div>
-                        <div class="vc-date">October 2024</div>
-                        <div class="vc-section">
-                            <h3>🧠 Concept & Research</h3>
-                            <ul>
-                                <li>Explored limitations of existing Android desktop solutions.</li>
-                                <li>Defined long-term vision for unified Android-to-desktop control.</li>
-                                <li>Evaluated ADB, scrcpy, and virtual display capabilities.</li>
-                            </ul>
-                        </div>
-                        <div class="vc-actions">
-                            <div class="contributor-meta">
-                                <span>Released by</span>
-                                <a href="https://github.com/Shrey113" target="_blank"
-                                    class="contributor-link">Shrey113</a>
-                            </div>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Highlights</h3></div>
+                    <div><h4> Redesigned Home Screen</h4> <p>A cleaner, more structured interface for better usability and faster access to core features.</p> <img alt="Home Screen" class="shot" loading="lazy" src="https://github.com/user-attachments/assets/0d4822a8-a98a-4c43-9a3d-a9189afb03b8"/></div><div><h4> Improved Multi-App Experience</h4> <p>Run and manage multiple Android apps simultaneously with better stability and window handling.</p> <img alt="Multi-App Experience" class="shot" loading="lazy" src="https://github.com/user-attachments/assets/9c526fe4-90f4-4e1b-badd-0e496673f158"/></div>
                 </div>
-
-
-            </div>
-
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>What’s included</h3></div>
+                    <ul><li>Enhanced Android DEX Manager integration</li> <li>Improved window and app handling</li> <li>Better UI responsiveness and layout</li> <li>Stability improvements across core flows</li> <li>Internal system refinements for smoother performance</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Explore more</h3></div>
+                    <p>If you're looking for a more advanced or command-driven experience, check out the full Android DEX project: <a href="https://github.com/Shrey113/Android-Dex" target="_blank">Android-Dex</a></p>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Summary</h3></div>
+                    <p>A cleaner UI, better multi-app handling, and a stronger foundation — this update moves Android DEX Manager closer to a true desktop experience.</p><p><em>Built for performance. Designed for simplicity.</em></p>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a><a href="https://github.com/Shrey113/Adb-Device-Manager/releases">View Release 1.6</a></p>
+            </section>
+            <section class="doc-section" id="v1-5">
+                <h2>v1.5</h2>
+                <p class="section-intro">February 2026</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Android stream (Non-ADB* control architecture same as Scrcpy)</h3></div>
+                    <p>Version 1.5 introduces a new Android-side streaming engine called <strong>Android Stream</strong>. Unlike traditional ADB-based control, this system operates independently of ADB and provides a full real-time streaming and control pipeline.</p><h4>Key capabilities</h4><ul><li>Real-time screen capture using <strong>MediaProjection API</strong></li> <li>Internal audio capture (Android 11+)</li> <li>Hardware-accelerated H.264 video encoding</li> <li>Low-latency audio/video transmission</li> <li>Full remote input control via <strong>Accessibility Service API</strong></li></ul><p>This allows:</p><ul><li>Screen streaming</li> <li>Audio streaming</li> <li>Video decoding on Windows</li> <li>Remote touch and key injection</li> <li>App-level interaction (ADB Required)</li></ul><p>All handled directly from the Android side without requiring ADB* to remain connected.</p>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Separate lightweight project for Android stream</h3></div>
+                    <ul><li>If you prefer using only the streaming component as a standalone application, you can check out the dedicated project here: <a href="https://github.com/Shrey113/App-Scrcpy" target="_blank">App-Scrcpy</a></li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Backend &amp; network improvements</h3></div>
+                    <ul><li>Improved device IP detection</li> <li>Fixed VMware network IP debugging issues</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Performance improvements</h3></div>
+                    <ul><li>Improved connection stability</li> <li>Faster device handshake and session initialization</li></ul>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a><a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.5">View Release 1.5</a></p>
+            </section>
+            <section class="doc-section" id="v1-4">
+                <h2>v1.4</h2>
+                <p class="section-intro">February 2026</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Linux migration update</h3></div>
+                    <p>This release completes the migration of the project to a Linux environment. The codebase has been updated and optimized to ensure proper compatibility and stable performance on Linux systems.</p>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Changes</h3></div>
+                    <ul><li>Migrated core application logic to Linux.</li> <li>Updated file path and environment handling.</li> <li>Improved ADB integration on Linux.</li> <li>Removed Windows-specific dependencies.</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Important note</h3></div>
+                    <ul><li>This is the first official Linux version of the project.</li> <li>Some features may still have minor bugs during the transition from Windows to Linux. </li> <li>Please report any issues to help improve stability in future releases.</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Testing</h3></div>
+                    <ul><li>Verified device detection and ADB communication.</li> <li>Tested across Linux systems for consistent performance from VM.</li></ul><p>This version focuses primarily on Linux compatibility and foundational stability.</p>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a><a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.4">View Release 1.4</a></p>
+            </section>
+            <section class="doc-section" id="v1-3">
+                <h2>v1.3</h2>
+                <p class="section-intro">February 2026</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Cross-Device file management</h3></div>
+                    <ul><li>Windows app now provides controlled access to the full file system for the Android app.</li> <li>Users can <strong>approve or reject</strong> file access requests.</li> <li>Two access modes available: <strong>Read-Only</strong> and <strong>Full Control</strong>.</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>USB-Only full ADB system support</h3></div>
+                    <ul><li>Full system functionality now works entirely over <strong>USB</strong>.</li> <li>All <strong>ADB features</strong> and <strong>Desktop / DeX mode</strong> can run via USB.</li> <li>No dependency on Wi-Fi or same network interface when using USB (*For ADB only). </li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Android DeX</h3></div>
+                    <ul><li>Migrated core logic to <strong>Kotlin</strong> for better maintainability.</li> <li>Added <strong>game controller support</strong>.</li> <li>Enhanced UI for better DeX management.</li> <li>Added <strong>“Why this permission is needed”</strong> explanation for each permission request.</li> <li>Created a separate server project for standalone use: <a href="https://github.com/Shrey113/Android-Dex" target="_blank">Android-Dex</a></li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Bug fixes &amp; improvements</h3></div>
+                    <ul><li><strong>Windows Context Menu:</strong> Fixed issue where <strong>“Share with Android Device”</strong> appeared but had no effect (Issue #7).</li> <li><strong>Android DeX:</strong> Fixed notification remove action not working. Improved Windows ↔ Android connection method.</li> <li><strong>App Connection &amp; Sync:</strong> Improved stability. Fixed notification and media control issues caused by Windows IP detection.</li> <li> Known issue: VMware Network Adapter <strong>VMnet8 / VMnet</strong> may still cause connection problems (Planned to be fully resolved in the next version).</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>User trust &amp; permission control</h3></div>
+                    <ul><li>During ADB installation, users can now choose: Install <strong>with all permissions granted</strong> or Install <strong>without auto-granting permissions</strong>. </li> <li>Improves transparency and user control over permissions.</li></ul>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a><a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.3">View Release 1.3</a></p>
+            </section>
+            <section class="doc-section" id="v1-2">
+                <h2>v1.2</h2>
+                <p class="section-intro">February 2026</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Desktop mode enhancements</h3></div>
+                    <ul><li>Introduced <strong>dynamic window resizing</strong> for smoother multitasking</li> <li>Added <strong>display scaling support</strong> for better clarity on all screen sizes</li></ul><img alt="Desktop Mode Preview" class="shot" loading="lazy" src="https://github.com/user-attachments/assets/2a7bd47d-c733-4123-892b-8326bfa35eb5" style="width: 100%; border-radius: 12px; margin: 12px 0;"/>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Android TV control Add-On</h3></div>
+                    <ul><li>Built-in <strong>Android TV remote control</strong> directly inside the app</li> <li>Seamlessly <strong>stream photos and videos</strong> from your phone to Android TV </li> <li>Optimized for a smooth, low-latency experience</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Scrcpy control upgrade</h3></div>
+                    <ul><li>Extended support to cover <strong>most major scrcpy features</strong></li> <li>Improved <strong>backend data structure and storage handling</strong></li> <li>Faster, more stable, and easier-to-manage scrcpy controls</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Bug fixes &amp; system improvements</h3></div>
+                    <ul><li><strong>Installation &amp; Permission Handling (#11):</strong> Windows installation now correctly requires Administrator privileges, automatically creating firewall rules and granting permissions once.</li> <li><strong>User Trust &amp; Privacy Improvements (#9):</strong> Added Anonymous / Guest Mode; Google sign-in is now optional, allowing access to core features without an account.</li> <li><strong>Overall Improvements:</strong> Improved stability, performance, and cleaner internal architecture.</li></ul>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a><a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.2">View Release 1.2</a></p>
+            </section>
+            <section class="doc-section" id="v1-1">
+                <h2>v1.1</h2>
+                <p class="section-intro">December 2025</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Media controls improved</h3></div>
+                    <ul><li>Cleaner and more responsive playback actions</li> <li><strong>Dynamic Island–style live media UI</strong> — Shows real-time song status and controls, similar to Android/iOS live media views</li> <li><strong>Resizable widget with switch / compact mode</strong> — Easily resize the media control and switch between compact and expanded views</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Core system improvements (at a glance)</h3></div>
+                    <div class="table-wrapper"><table><thead> <tr> <th>Area</th> <th>What's Improved </th> </tr> </thead> <tbody> <tr> <td>Performance</td> <td>Faster &amp; smoother Android app</td> </tr> <tr> <td>Images &amp; Videos</td> <td>Faster access, streaming-ready video</td> </tr> <tr> <td>Contacts</td> <td>Better access &amp; sync readiness</td> </tr> <tr> <td>SMS</td> <td>More reliable message handling</td> </tr> <tr> <td>Notifications</td> <td>Improved grouped notifications</td> </tr> </tbody></table></div>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a><a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.1">View Release 1.1</a></p>
+            </section>
+            <section class="doc-section" id="v1-0">
+                <h2>v1.0</h2>
+                <p class="section-intro">December 2025</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Security &amp; privacy</h3></div>
+                    <ul><li>Stronger <strong>Android data privacy</strong> focus</li> <li>Reduced permission surface</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>UI &amp; UX</h3></div>
+                    <ul><li>Improved <strong>Desktop</strong> &amp; <strong>Android UI</strong></li> <li> Dark Mode &amp;  Light Mode</li> <li>Cleaner onboarding flow</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Android permissions</h3></div>
+                    <ul><li><strong>Notification Access</strong> — For notification sync</li> <li><strong>All Files Access</strong> — Wallpaper features only</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>App mode</h3></div>
+                    <ul><li>SMS, file manager &amp; call history improvements</li> <li>Privacy-first design</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Desktop mode</h3></div>
+                    <ul><li>Better ADB handling &amp; stability</li> <li>Improved SMS sync &amp; faster performance</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Developers</h3></div>
+                    <ul><li><a href="https://shrey113.github.io/Adb-Device-Manager/pages/Developers.html" target="_blank">Developer Docs →</a></li></ul>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a><a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.1.0">View Release 1.0</a></p>
+            </section>
+            <section class="doc-section" id="v0-9">
+                <h2>v0.9</h2>
+                <p class="section-intro">November 2025</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Platform-Level enhancements</h3></div>
+                    <ul><li> <strong>Android Desktop (Dex-like) Mode:</strong> Introduced a dedicated desktop-grade execution layer built on custom virtual displays, enabling per-app window isolation, independent lifecycle management, and desktop-style input routing. </li> <li> <strong>Performance Profiles:</strong> Implemented selectable rendering pipelines (Fast / Balanced / High-Quality) to dynamically adjust encoding, resolution scaling, and frame pacing. </li> <li> <strong>Advanced Virtual Display Stack:</strong> Expanded input injection, window control, and surface management using low-latency ADB streams. </li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Stability &amp; refinements</h3></div>
+                    <ul><li>Reduced UI thread contention and optimized Flutter render scheduling.</li> <li>Improved Wi-Fi ADB handshake reliability under unstable network conditions.</li> <li>Multiple internal crash fixes and memory-safety improvements.</li></ul>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a><a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.0.9">View Release 0.9</a></p>
+            </section>
+            <section class="doc-section" id="v0-8">
+                <h2>v0.8</h2>
+                <p class="section-intro">November 2025</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Core architecture expansion</h3></div>
+                    <ul><li> <strong>Dual-Mode Architecture:</strong> Formal separation between pure ADB control mode and App-assisted synchronization mode for scalable feature growth. </li> <li> <strong>System Utilities Suite:</strong> Added calls, SMS, media session control, file management, and real-time notification mirroring. </li> <li> <strong>Multi-Device Stability:</strong> Reworked device registry and connection lifecycle handling to support concurrent devices with fewer race conditions. </li></ul>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a><a href="https://github.com/Shrey113/Adb-Device-Manager/releases/tag/ADB-Device-Manager-v.0.8">View Release 0.8</a></p>
+            </section>
+            <section class="doc-section" id="v0-7">
+                <h2>v0.7</h2>
+                <p class="section-intro">September 2025</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Display &amp; interaction layer</h3></div>
+                    <ul><li>Integrated <strong>scrcpy</strong> as the primary low-latency display backend.</li> <li>Implemented dynamic resolution scaling and orientation awareness.</li> <li>Initial keyboard and mouse input forwarding pipeline.</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Device services</h3></div>
+                    <ul><li>Introduced contacts and call-log synchronization.</li> <li>Improved USB authorization and device trust detection.</li> <li>Stabilized ADB reconnect behavior during cable re-plug events.</li></ul>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a></p>
+            </section>
+            <section class="doc-section" id="v0-6">
+                <h2>v0.6</h2>
+                <p class="section-intro">July 2025</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Data &amp; transfer systems</h3></div>
+                    <ul><li>Added bidirectional file transfer with progress tracking.</li> <li>Introduced background task queue for long-running ADB operations.</li> <li>Handled partial failures and transfer resume logic.</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Device intelligence</h3></div>
+                    <ul><li>Device metadata inspection (model, ABI, Android version, SDK).</li> <li>Cached device profiles for faster reconnect.</li></ul>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a></p>
+            </section>
+            <section class="doc-section" id="v0-5">
+                <h2>v0.5</h2>
+                <p class="section-intro">May 2025</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Public Alpha milestone</h3></div>
+                    <ul><li>First stable multi-session ADB connection layer.</li> <li>Implemented command execution sandbox with error isolation.</li> <li>Introduced logging, diagnostics, and crash reporting hooks.</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>UI foundation</h3></div>
+                    <ul><li>Early Flutter desktop shell with modular navigation.</li> <li>Separated UI state from ADB backend services.</li></ul>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a></p>
+            </section>
+            <section class="doc-section" id="v0-4">
+                <h2>v0.4</h2>
+                <p class="section-intro">March 2025</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Device management core</h3></div>
+                    <ul><li>Introduced persistent device registry.</li> <li>Implemented robust connect / disconnect state machine.</li> <li>Handled offline, unauthorized, and recovery states.</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Reliability</h3></div>
+                    <ul><li>Graceful handling of ADB daemon restarts.</li> <li>Reduced UI freezes during device polling.</li></ul>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a></p>
+            </section>
+            <section class="doc-section" id="v0-3">
+                <h2>v0.3</h2>
+                <p class="section-intro">January 2025</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Backend architecture</h3></div>
+                    <ul><li>Re-architected backend into service-oriented modules.</li> <li>Introduced centralized command dispatcher.</li> <li>Added structured event bus for device updates.</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Notification bridge</h3></div>
+                    <ul><li>Prototype Android-to-desktop notification sync.</li> <li>Basic filtering and categorization support.</li></ul>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a></p>
+            </section>
+            <section class="doc-section" id="v0-2">
+                <h2>v0.2</h2>
+                <p class="section-intro">December 2024</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Connectivity foundations</h3></div>
+                    <ul><li>Initial ADB pairing and onboarding workflow.</li> <li>USB device discovery and authorization detection.</li> <li>Manual TCP/IP connection support.</li></ul>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Core services</h3></div>
+                    <ul><li>Bootstrapped backend service manager.</li> <li>Defined internal APIs for future modules.</li></ul>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a></p>
+            </section>
+            <section class="doc-section" id="v0-1">
+                <h2>v0.1</h2>
+                <p class="section-intro">November 2024</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Project bootstrap</h3></div>
+                    <ul><li>Repository initialized and project structure defined.</li> <li>Technology stack finalized (Flutter, ADB, native bridges).</li> <li>Early proof-of-concept ADB command execution.</li></ul>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a></p>
+            </section>
+            <section class="doc-section" id="v0-0">
+                <h2>v0.0</h2>
+                <p class="section-intro">October 2024</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Concept &amp; research</h3></div>
+                    <ul><li>Explored limitations of existing Android desktop solutions.</li> <li>Defined long-term vision for unified Android-to-desktop control.</li> <li>Evaluated ADB, scrcpy, and virtual display capabilities.</li></ul>
+                </div>
+                <p class="more">Released by <a href="https://github.com/Shrey113">Shrey113</a></p>
+            </section>
         </main>
     </div>
-</body>
 
+    <footer>
+            <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+            <nav aria-label="More"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Documentation</a><a href="../../pages/Developers_pages/changelog.html">Changelog</a><a href="../../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../../pages/support.html">Support</a><a href="../../security/transparency_model.html">Transparency</a><a href="../../pages/security_pages/app_terms.html">Terms</a></nav>
+        </footer>
+
+    <script>
+        // The page list is open on wide screens and folded on narrow ones
+        const toc = document.querySelector('.toc'), narrow = matchMedia('(max-width: 960px)');
+        const fit = () => { toc.open = !narrow.matches; };
+        narrow.addEventListener('change', fit); fit();
+        toc.addEventListener('click', e => { if (narrow.matches && e.target.closest('a')) toc.open = false; });
+        document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
+            navigator.clipboard.writeText(b.closest('.code').querySelector('code').innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 2000); });
+        }));
+        // Marks the section you are reading, on pages with their own list
+        const own = [...document.querySelectorAll('.sidebar a[href^="#"]')];
+        if (own.length) {
+            const mark = () => {
+                let now = null;
+                own.forEach(a => { const t = document.querySelector(a.hash); if (t && t.getBoundingClientRect().top < 200) now = a; });
+                own.forEach(a => a.classList.toggle('active', a === now));
+            };
+            addEventListener('scroll', mark, { passive: true }); mark();
+        }
+    </script>
+</body>
 </html>
