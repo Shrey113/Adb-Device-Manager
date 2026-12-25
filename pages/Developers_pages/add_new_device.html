@@ -4,202 +4,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Device Connectivity — ADB Device Manager</title>
+    <title>ADB Device Manager: device connectivity</title>
     <link rel="icon" type="image/x-icon" href="../../images/app_icon_100.ico">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="../head.css">
-    <link rel="stylesheet" href="add_new_device.css">
+    <meta name="theme-color" content="#0e1819">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../../site/theme.js"></script>
+    <link rel="stylesheet" href="../../site/theme.css">
+    <link rel="stylesheet" href="../../site/home.css">
+    <link rel="stylesheet" href="../../site/docs.css">
 </head>
 
-<body>
-    <div class="page-background"></div>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../../index.html"><img src="../../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Docs</a><a href="../../pages/support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../../index.html#download">Download</a>
+    </header>
 
-    <div class="docs-container featured-page">
-        <!-- Navigation Header -->
-        <header class="page-nav">
-            <button class="back-btn" onclick="window.location.href='../Developers.html'" title="Return to Hub">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M19 12H5M12 19l-7-7 7-7" />
-                </svg>
-                <span>Developers Hub</span>
-            </button>
-            <div class="nav-breadcrumbs">
-                <span class="crumb-root">Core Modules</span>
-                <span class="crumb-sep">/</span>
-                <span class="crumb-current">Connection</span>
-            </div>
-        </header>
-
-        <main class="main-content">
-            <!-- Hero Section -->
-            <div class="hero-section">
-                <div class="hero-content">
-                    <h1>Device<br>Connectivity</h1>
-                    <p class="hero-desc">
-                        Connect a phone with <strong>ADB</strong>, with the <strong>companion app</strong>, or with both.
-                    </p>
-                    <div class="tech-stack-pills">
-                        <span class="pill">mDNS</span>
-                        <span class="pill">TCP/IP</span>
-                    </div>
+    <div class="docs-container dev">
+        <aside class="sidebar"><nav class="sidebar-nav" aria-label="Developer pages"><details class="toc" open><summary>Developer pages</summary><div class="nav-section"><a class="nav-section-link" href="../Developers.html">All developer pages</a></div><div class="nav-section"><span class="nav-section-link">Core modules</span><ul class="nav-subsection"><li><a href="add_new_device.html" class="here" aria-current="page">Add new device</a></li><li><a href="android_dex.html">Android Dex</a></li><li><a href="android_desktop.html">Desktop mode</a></li><li><a href="device_control.html">Device control</a></li><li><a href="device_camera.html">Device camera</a></li><li><a href="communication.html">Communication</a></li><li><a href="media_notification.html">Media and notifications</a></li></ul></div><div class="nav-section"><span class="nav-section-link">System reference</span><ul class="nav-subsection"><li><a href="data_models.html">Data models</a></li><li><a href="server_architecture.html">Server architecture</a></li><li><a href="changelog.html">Version history</a></li></ul></div></details></nav></aside>
+        <main class="docs-content" id="main">
+            <article class="intro-section"><h1>Device connectivity</h1><p class="intro-text">Connect a phone with <strong>ADB</strong>, with the <strong>companion app</strong>, or with both.</p><ul class="chips-text"><li>mDNS</li><li>TCP/IP</li></ul></article>
+            <section class="doc-section" id="adb-mode">
+                <h2>ADB mode</h2>
+                <p class="section-intro">Native Android Debug Bridge integration.</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Wireless pairing</h3><div class="feature-badges"><span class="tag">ADB mdns</span><span class="tag">Pairing Code</span></div></div>
+                    <p>Standard Android 11+ pairing using IP &amp; Pairing Code.</p>
                 </div>
-                <div class="hero-visual">
-                    <div class="connection-diagram">
-                        <div class="node pc-node">
-                            <span class="icon">💻</span>
-                            <span class="label">PC</span>
-                        </div>
-                        <div class="lines">
-                            <div class="line adb-line"><span>ADB</span></div>
-                            <div class="line app-line"><span>APP</span></div>
-                        </div>
-                        <div class="node android-node">
-                            <span class="icon">🤖</span>
-                            <span class="label">Android</span>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>QR Quick-Connect</h3><div class="feature-badges"><span class="tag">Android 11+</span><span class="tag">Fast</span></div></div>
+                    <p>Scan the code on the PC with the wireless debugging page of the phone.</p>
                 </div>
-            </div>
-
-            <!-- Protocols Grid -->
-            <div class="protocols-grid">
-
-                <!-- ADB TRACK -->
-                <section class="protocol-track adb-track">
-                    <div class="track-header">
-                        <div class="track-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
-                                <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
-                                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
-                                <line x1="12" y1="20" x2="12" y2="20"></line>
-                            </svg>
-                        </div>
-                        <div class="track-info">
-                            <h2>ADB Mode</h2>
-                            <p>Native Android Debug Bridge integration.</p>
-                        </div>
-                    </div>
-
-                    <div class="features-list">
-                        <!-- Wireless -->
-                        <div class="feature-card">
-                            <div class="card-icon">🔐</div>
-                            <div class="card-content">
-                                <h3>Wireless Pairing</h3>
-                                <p>Standard Android 11+ pairing using IP & Pairing Code.</p>
-                                <ul class="specs-list">
-                                    <span class="tag">ADB mdns</span>
-                                    <span class="tag">Pairing Code</span>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- QR -->
-                        <div class="feature-card">
-                            <div class="card-icon">📷</div>
-                            <div class="card-content">
-                                <h3>QR Quick-Connect</h3>
-                                <p>Scan the code on the PC with the wireless debugging page of the phone.</p>
-                                <div class="tag-row">
-                                    <span class="tag">Android 11+</span>
-                                    <span class="tag">Fast</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- USB -->
-                        <div class="feature-card">
-                            <div class="card-icon">🔌</div>
-                            <div class="card-content">
-                                <h3>USB Cable</h3>
-                                <p>Turn on USB debugging and allow the PC on the phone. The app finds the phone by itself.</p>
-                                <div class="tag-row">
-                                    <span class="tag">All Versions</span>
-                                    <span class="tag">Stable</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Developer Zone -->
-                    <div class="dev-terminal-wrapper">
-                        <div class="terminal-header">
-                            <span class="status-dot"></span>
-                            <span class="term-title">Developer Direct Connect</span>
-                        </div>
-                        <div class="terminal-body">
-                            <p class="comment"># Connect to a known address</p>
-                            <div class="code-line">
-                                <span class="cmd">adb connect</span>
-                                <span class="arg">&lt;device_ip_address&gt;</span>
-                            </div>
-                            <div class="assumption-box">
-                                <strong>⚠️ Pre-requisites:</strong>
-                                <ul>
-                                    <li>USB debugging is on</li>
-                                    <li>ADB over TCP/IP is on (port 5555)</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- APP TRACK -->
-                <section class="protocol-track app-track">
-                    <div class="track-header">
-                        <div class="track-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                            </svg>
-                        </div>
-                        <div class="track-info">
-                            <h2>App Mode</h2>
-                            <p>The companion app over your local network.</p>
-                        </div>
-                    </div>
-
-                    <div class="features-list">
-                        <!-- App Handshake -->
-                        <div class="feature-card highlighted">
-                            <div class="card-icon">🌐</div>
-                            <div class="card-content">
-                                <h3>Companion Bridge</h3>
-                                <p>The phone finds the PC and connects over HTTP, WebSocket and TCP.</p>
-                                <ul class="specs-list">
-                                    <span class="tag">Auto-Discovery</span>
-                                    <span class="tag">Auto-Connect</span>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- Get App -->
-                        <div class="feature-card">
-                            <div class="card-icon">📲</div>
-                            <div class="card-content">
-                                <h3>Installation</h3>
-                                <p>The desktop app installs the companion app over ADB, or shows a QR code for it.</p>
-                                <ul class="specs-list">
-                                    <span class="tag">ADB</span>
-                                    <span class="tag">QR-Code</span>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="info-widget">
-                        <div class="widget-icon">💡</div>
-                        <p><strong>Did you know?</strong> App Mode works without USB debugging. It is not encrypted, so use it
-                            only in networks you trust.</p>
-                    </div>
-                </section>
-
-            </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>USB cable</h3><div class="feature-badges"><span class="tag">All Versions</span><span class="tag">Stable</span></div></div>
+                    <p>Turn on USB debugging and allow the PC on the phone. The app finds the phone by itself.</p>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Developer direct connect</h3></div>
+                    <div class="code"><pre><code># Connect to a known address
+adb connect &lt;device_ip_address&gt;</code></pre></div><p><strong>Pre-requisites:</strong></p><ul><li>USB debugging is on</li><li>ADB over TCP/IP is on (port 5555)</li></ul>
+                </div>
+            </section>
+            <section class="doc-section" id="app-mode">
+                <h2>App mode</h2>
+                <p class="section-intro">The companion app over your local network.</p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Companion bridge</h3><div class="feature-badges"><span class="tag">Auto-Discovery</span><span class="tag">Auto-Connect</span></div></div>
+                    <p>The phone finds the PC and connects over HTTP, WebSocket and TCP.</p>
+                </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Installation</h3><div class="feature-badges"><span class="tag adb">ADB</span><span class="tag">QR-Code</span></div></div>
+                    <p>The desktop app installs the companion app over ADB, or shows a QR code for it.</p>
+                </div>
+<div class="alert-box"><div class="alert-title">Did you know?</div><div class="alert-text">App Mode works without USB debugging. It is not encrypted, so use it only in networks you trust.</div></div>
+            </section>
         </main>
     </div>
-</body>
 
+    <footer>
+            <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+            <nav aria-label="More"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Documentation</a><a href="../../pages/Developers_pages/changelog.html">Changelog</a><a href="../../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../../pages/support.html">Support</a><a href="../../security/transparency_model.html">Transparency</a><a href="../../pages/security_pages/app_terms.html">Terms</a></nav>
+        </footer>
+
+    <script>
+        // The page list is open on wide screens and folded on narrow ones
+        const toc = document.querySelector('.toc'), narrow = matchMedia('(max-width: 960px)');
+        const fit = () => { toc.open = !narrow.matches; };
+        narrow.addEventListener('change', fit); fit();
+        toc.addEventListener('click', e => { if (narrow.matches && e.target.closest('a')) toc.open = false; });
+        document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
+            navigator.clipboard.writeText(b.closest('.code').querySelector('code').innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 2000); });
+        }));
+        // Marks the section you are reading, on pages with their own list
+        const own = [...document.querySelectorAll('.sidebar a[href^="#"]')];
+        if (own.length) {
+            const mark = () => {
+                let now = null;
+                own.forEach(a => { const t = document.querySelector(a.hash); if (t && t.getBoundingClientRect().top < 200) now = a; });
+                own.forEach(a => a.classList.toggle('active', a === now));
+            };
+            addEventListener('scroll', mark, { passive: true }); mark();
+        }
+    </script>
+</body>
 </html>

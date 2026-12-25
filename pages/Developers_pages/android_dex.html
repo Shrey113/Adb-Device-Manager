@@ -4,197 +4,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Desktop Experience — ADB Device Manager</title>
+    <title>ADB Device Manager: Android Dex</title>
     <link rel="icon" type="image/x-icon" href="../../images/app_icon_100.ico">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="../head.css">
-    <link rel="stylesheet" href="android_dex.css">
+    <meta name="theme-color" content="#0e1819">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+    <script src="../../site/theme.js"></script>
+    <link rel="stylesheet" href="../../site/theme.css">
+    <link rel="stylesheet" href="../../site/home.css">
+    <link rel="stylesheet" href="../../site/docs.css">
 </head>
 
-<body>
-    <div class="page-background"></div>
+<body class="page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar solid">
+        <a class="brand" href="../../index.html"><img src="../../site/logo.png" alt="" width="36" height="36"><span>ADB Device Manager</span></a>
+        <nav aria-label="Page"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Docs</a><a href="../../pages/support.html">Support</a><a href="https://github.com/Shrey113/Adb-Device-Manager">GitHub</a></nav>
+        <button class="theme-switch" type="button" aria-label="Light or dark mode"></button>
+        <a class="btn small" href="../../index.html#download">Download</a>
+    </header>
 
-    <div class="docs-container dex-theme">
-        <!-- Navigation Header -->
-        <header class="page-nav">
-            <button class="back-btn" onclick="window.location.href='../Developers.html'" title="Return to Hub">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M19 12H5M12 19l-7-7 7-7" />
-                </svg>
-                <span>Developers Hub</span>
-            </button>
-            <div class="nav-breadcrumbs">
-                <span class="crumb-root">Core Modules</span>
-                <span class="crumb-sep">/</span>
-                <span class="crumb-current">Android Dex</span>
-            </div>
-        </header>
-
-        <main class="main-content">
-            <!-- Hero Section -->
-            <div class="hero-section">
-                <div class="hero-content">
-                    <h1>Desktop<br>Experience</h1>
-                    <p class="hero-desc">
-                        A desktop made of your phone apps, in its own window on the PC. It uses the separate project Android-Dex, or DeX from a Samsung phone.
-                    </p>
-                    <div class="tech-stack-pills">
-                        <span class="pill">Android-Dex</span>
-                        <span class="pill">Samsung DeX</span>
-                        <span class="pill">ADB Mode</span>
-                    </div>
+    <div class="docs-container dev">
+        <aside class="sidebar"><nav class="sidebar-nav" aria-label="Developer pages"><details class="toc" open><summary>Developer pages</summary><div class="nav-section"><a class="nav-section-link" href="../Developers.html">All developer pages</a></div><div class="nav-section"><span class="nav-section-link">Core modules</span><ul class="nav-subsection"><li><a href="add_new_device.html">Add new device</a></li><li><a href="android_dex.html" class="here" aria-current="page">Android Dex</a></li><li><a href="android_desktop.html">Desktop mode</a></li><li><a href="device_control.html">Device control</a></li><li><a href="device_camera.html">Device camera</a></li><li><a href="communication.html">Communication</a></li><li><a href="media_notification.html">Media and notifications</a></li></ul></div><div class="nav-section"><span class="nav-section-link">System reference</span><ul class="nav-subsection"><li><a href="data_models.html">Data models</a></li><li><a href="server_architecture.html">Server architecture</a></li><li><a href="changelog.html">Version history</a></li></ul></div></details></nav></aside>
+        <main class="docs-content" id="main">
+            <article class="intro-section"><h1>Desktop experience</h1><p class="intro-text">A desktop made of your phone apps, in its own window on the PC. It uses the separate project Android-Dex, or DeX from a Samsung phone.</p><ul class="chips-text"><li>Android-Dex</li><li>Samsung DeX</li><li>ADB mode</li></ul></article>
+            <section class="doc-section" id="how-it-starts">
+                <h2>How it starts</h2>
+                <p class="section-intro"></p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Choose the type</h3></div>
+                    <p>Default Android Dex works on most phones. Samsung Dex needs a Samsung phone with DeX.</p><p class="keys"><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>A</kbd></p>
                 </div>
-                <div class="hero-visual-dex">
-                    <div class="screen-frame">
-                        <div class="window-1"></div>
-                        <div class="window-2"></div>
-                        <div class="taskbar"></div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Get Android Dex</h3></div>
+                    <p>The first time, the app downloads it from its GitHub release page. Later it shows when there is a new version.</p><div class="code"><pre><code>github.com/Shrey113/Android-Dex</code></pre></div>
                 </div>
-            </div>
-
-            <!-- Workflow Visualizer: Vertical Tech Pipeline -->
-            <div class="workflow-container">
-                <h2 class="section-title">How It Starts</h2>
-                <div class="vertical-pipeline">
-                    <div class="v-step">
-                        <div class="v-marker"></div>
-                        <div class="v-content">
-                            <div class="step-header">
-                                <span class="step-num">01</span>
-                                <h3>Choose the Type</h3>
-                            </div>
-                            <p>Default Android Dex works on most phones. Samsung Dex needs a Samsung phone with DeX.</p>
-                            <div class="code-block-mini">
-                                <code>Alt + Shift + A</code>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="v-step">
-                        <div class="v-marker"></div>
-                        <div class="v-content">
-                            <div class="step-header">
-                                <span class="step-num">02</span>
-                                <h3>Get Android Dex</h3>
-                            </div>
-                            <p>The first time, the app downloads it from its GitHub release page. Later it shows when there is a new version.</p>
-                            <div class="code-block-mini">
-                                <code>github.com/Shrey113/Android-Dex</code>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="v-step">
-                        <div class="v-marker"></div>
-                        <div class="v-content">
-                            <div class="step-header">
-                                <span class="step-num">03</span>
-                                <h3>Default Android Dex</h3>
-                            </div>
-                            <p>The app starts Android Dex as its own program and tells it which phone to use.</p>
-                            <div class="code-block-mini">
-                                <code>--auto-start=&lt;device&gt;</code>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="v-step">
-                        <div class="v-marker"></div>
-                        <div class="v-content">
-                            <div class="step-header">
-                                <span class="step-num">04</span>
-                                <h3>Samsung Dex</h3>
-                            </div>
-                            <p>The app opens a virtual screen with scrcpy, and the phone shows DeX on it.</p>
-                            <div class="code-block-mini">
-                                <code>scrcpy -s &lt;device&gt; --new-display=1920x1080/200 --window-title="Samsung DeX (My phone)"</code>
-                            </div>
-                        </div>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Default Android Dex</h3></div>
+                    <p>The app starts Android Dex as its own program and tells it which phone to use.</p><div class="code"><pre><code>--auto-start=&lt;device&gt;</code></pre></div>
                 </div>
-            </div>
-
-            <!-- Technical Specifications Grid -->
-            <div class="features-grid spec-grid">
-
-                <!-- Screen Sizes -->
-                <div class="feature-card large-card perf-card">
-                    <div class="card-header">
-                        <span class="icon-box">🖥️</span>
-                        <h3>Screen Sizes for Samsung Dex</h3>
-                    </div>
-                    <table class="spec-table">
-                        <thead>
-                            <tr>
-                                <th>Size</th>
-                                <th>Good For</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>1600x900</strong></td>
-                                <td>Small screens</td>
-                            </tr>
-                            <tr>
-                                <td><strong>1920x1080</strong></td>
-                                <td>Full HD, the usual choice</td>
-                            </tr>
-                            <tr>
-                                <td><strong>2560x1440</strong></td>
-                                <td>QHD monitors</td>
-                            </tr>
-                            <tr>
-                                <td><strong>3840x2160</strong></td>
-                                <td>4K monitors and fast connections</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Your own size</strong></td>
-                                <td>Any width, height and text size</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Samsung Dex</h3></div>
+                    <p>The app opens a virtual screen with scrcpy, and the phone shows DeX on it.</p><div class="code"><pre><code>scrcpy -s &lt;device&gt; --new-display=1920x1080/200 --window-title="Samsung DeX (My phone)"</code></pre></div>
                 </div>
-
-                <!-- Shortcuts -->
-                <div class="feature-card input-map-card">
-                    <div class="card-header">
-                        <span class="icon-box">⌨️</span>
-                        <h3>Shortcuts</h3>
-                    </div>
-                    <div class="input-map">
-                        <div class="key-combo">
-                            <span class="k-box">Alt</span> + <span class="k-box">Shift</span> + <span class="k-box">A</span>
-                            <span class="arrow">➜</span>
-                            <span class="action">Open Android Dex</span>
-                        </div>
-                        <div class="key-combo">
-                            <span class="k-box">Alt</span> + <span class="k-box">Home</span>
-                            <span class="arrow">➜</span>
-                            <span class="action">Home</span>
-                        </div>
-                        <div class="key-combo">
-                            <span class="k-box">Alt</span> + <span class="k-box">Backspace</span>
-                            <span class="arrow">➜</span>
-                            <span class="action">Back</span>
-                        </div>
-                    </div>
+            </section>
+            <section class="doc-section" id="settings">
+                <h2>Settings</h2>
+                <p class="section-intro"></p>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Screen sizes for Samsung Dex</h3></div>
+                    <div class="table-wrapper"><table><thead><tr><th>Size</th><th>Good for</th></tr></thead><tbody><tr><td><strong>1600x900</strong></td><td>Small screens</td></tr><tr><td><strong>1920x1080</strong></td><td>Full HD, the usual choice</td></tr><tr><td><strong>2560x1440</strong></td><td>QHD monitors</td></tr><tr><td><strong>3840x2160</strong></td><td>4K monitors and fast connections</td></tr><tr><td><strong>Your own size</strong></td><td>Any width, height and text size</td></tr></tbody></table></div>
                 </div>
-
-                <!-- One phone, one session -->
-                <div class="feature-card desktop-integration">
-                    <div class="card-header">
-                        <span class="icon-box">📱</span>
-                        <h3>More Than One Phone</h3>
-                    </div>
-                    <p>Each phone has its own session, type and screen size. You can use Android Dex with several phones at the same time.</p>
-                    <div class="code-snippet-card">
-                        <code>useSamsungDex</code><br>
-                        <code>samsungDexResolution</code>
-                    </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>Shortcuts</h3></div>
+                    <div class="permission-item"><span class="keys"><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>A</kbd></span><span class="permission-reason">Open Android Dex</span></div><div class="permission-item"><span class="keys"><kbd>Alt</kbd> <kbd>Home</kbd></span><span class="permission-reason">Home</span></div><div class="permission-item"><span class="keys"><kbd>Alt</kbd> <kbd>Backspace</kbd></span><span class="permission-reason">Back</span></div>
                 </div>
-            </div>
+                <div class="feature-detail">
+                    <div class="feature-header"><h3>More than one phone</h3></div>
+                    <p>Each phone has its own session, type and screen size. You can use Android Dex with several phones at the same time.</p><div class="code"><pre><code>useSamsungDex
+samsungDexResolution</code></pre></div>
+                </div>
+            </section>
         </main>
     </div>
-</body>
 
+    <footer>
+            <p>Made by <a href="https://github.com/Shrey113">Shrey113</a>. Mirroring uses <a href="https://github.com/Genymobile/scrcpy">scrcpy</a></p>
+            <nav aria-label="More"><a href="../../pages/features.html">Features</a><a href="../../docs/Docs.html">Documentation</a><a href="../../pages/Developers_pages/changelog.html">Changelog</a><a href="../../pages/Developers.html">Developers</a><a href="https://github.com/Shrey113/Adb-Device-Manager/issues">Report a problem</a><a href="../../pages/support.html">Support</a><a href="../../security/transparency_model.html">Transparency</a><a href="../../pages/security_pages/app_terms.html">Terms</a></nav>
+        </footer>
+
+    <script>
+        // The page list is open on wide screens and folded on narrow ones
+        const toc = document.querySelector('.toc'), narrow = matchMedia('(max-width: 960px)');
+        const fit = () => { toc.open = !narrow.matches; };
+        narrow.addEventListener('change', fit); fit();
+        toc.addEventListener('click', e => { if (narrow.matches && e.target.closest('a')) toc.open = false; });
+        document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
+            navigator.clipboard.writeText(b.closest('.code').querySelector('code').innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 2000); });
+        }));
+        // Marks the section you are reading, on pages with their own list
+        const own = [...document.querySelectorAll('.sidebar a[href^="#"]')];
+        if (own.length) {
+            const mark = () => {
+                let now = null;
+                own.forEach(a => { const t = document.querySelector(a.hash); if (t && t.getBoundingClientRect().top < 200) now = a; });
+                own.forEach(a => a.classList.toggle('active', a === now));
+            };
+            addEventListener('scroll', mark, { passive: true }); mark();
+        }
+    </script>
+</body>
 </html>
